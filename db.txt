@@ -1,6 +1,12 @@
 1.	Rotation
 
 
+
+
+
+
+
+
 #include<iostream>
 using namespace std;
 
@@ -138,7 +144,17 @@ int main()
 
 
 
+
+
+
+
 2 matrix
+
+
+
+
+
+
 
 
 #include<iostream>
@@ -308,7 +324,16 @@ int main()
 
 
 
+
+
+
+
 3 polynomial
+
+
+
+
+
 
 
 
@@ -455,7 +480,16 @@ int main()
 
 
 
+
+
+
+
+
 4 merge and sort linked list
+
+
+
+
 
 
 
@@ -607,7 +641,19 @@ int main()
 
 
 
+
+
+
+
+
 5 railway reservation
+
+
+
+
+
+
+
 
 
 
@@ -833,7 +879,17 @@ int main()
 
 
 
+
+
+
+
+
 6  8 queens 
+
+
+
+
+
 
 
 
@@ -1171,7 +1227,19 @@ int main()
 
 
 
+
+
+
+
+
+
+
 9 fcfs and sjf
+
+
+
+
+
 
 
 
@@ -1396,7 +1464,19 @@ int main()
 
 
 
+
+
+
+
+
+
 10 palindrome
+
+
+
+
+
+
 
 
 
@@ -1481,7 +1561,16 @@ int main()
 
 
 
+
+
+
+
+
 11 sentinel search
+
+
+
+
 
 
 
@@ -1639,7 +1728,19 @@ int main()
 
 
 
+
+
+
+
+
+
 12 merge sort
+
+
+
+
+
+
 
 
 
@@ -1748,7 +1849,20 @@ int main()
 
 
 
+
+
+
+
+
+
+
+
 13 hash linked list 
+
+
+
+
+
 
 
 
@@ -1840,7 +1954,20 @@ int main()
 
 
 
+
+
+
+
+
+
 14 hash linear probing
+
+
+
+
+
+
+
 
 
 

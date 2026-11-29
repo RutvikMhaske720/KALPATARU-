@@ -8,6 +8,12 @@ prefix_to_infix
 
 
 
+
+
+
+
+
+
 #include<iostream>
 #include<string>
 using namespace std;
@@ -114,7 +120,19 @@ cin>>prefix;
 
 
 
+
+
+
+
+
+
 Infix to postfix
+
+
+
+
+
+
 
 
 
@@ -290,9 +308,20 @@ int main(){
 
 
 
+
+
+
+
+
+
 Postfix evaluation
 
 postfix evaluation
+
+
+
+
+
 
 
 
@@ -636,7 +665,20 @@ int main()
 
 
 
+
+
+
+
+
+
+
 Output  restricted duque
+
+
+
+
+
+
 
 
 
@@ -837,10 +879,14 @@ int main()
 
 
 
+
+
 Bubble sort
 
 
 Bubble sort
+
+
 
 
 
@@ -927,7 +973,17 @@ int main()
 
 
 
+
+
+
+
+
 Insertion sort
+
+
+
+
+
 
 
 
@@ -1110,10 +1166,23 @@ int main()
 
 
 
+
+
+
+
+
+
 Linear search
 
 
 Linear search
+
+
+
+
+
+
+
 
 
 
@@ -1198,11 +1267,23 @@ int main()
 
 
 
+
+
+
+
+
+
+
 Binary search
 
 
 
 Binary search 
+
+
+
+
+
 
 
 

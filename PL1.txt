@@ -1,6 +1,19 @@
 
 
+
+
+
+
+
+
  1.Adharcard system
+
+
+
+
+
+
+
 
 
 #include<iostream>
@@ -358,9 +371,23 @@ int main()
 
 
 
+
+
+
+
+
+
+
+
 2. Customer system
 
 Customer system 
+
+
+
+
+
+
 
 
 
@@ -644,10 +671,25 @@ int main()
 
 
 
+
+
+
+
+
+
+
 3.placement system
 
 
 placement system 
+
+
+
+
+
+
+
+
 
 
 
@@ -1074,10 +1116,22 @@ int main()
 
 
 
+
+
+
+
+
+
 4. Railway reservation system
 
 
 Railway reservation system 
+
+
+
+
+
+
 
 
 
@@ -1404,10 +1458,23 @@ int main()
 
 
 
+
+
+
+
+
+
+
+
+
 Billing system
 
 
 Billing system 
+
+
+
+
 
 
 
@@ -1772,11 +1839,17 @@ int main()
 
 
 
+
+
+
 Merge and sort
 
 
 
 Sort and merge 
+
+
+
 
 
 
@@ -2168,11 +2241,26 @@ int main()
 }
 
 
+
+
+
+
+
+
+
+
+
+
 Addition polynomial
 
 
 
 Addition of polynomial 
+
+
+
+
+
 
 
 
