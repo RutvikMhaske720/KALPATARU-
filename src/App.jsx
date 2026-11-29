@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { coaText } from './data/coaData';
+import { pl1Text, pl2Text, pl3Text } from './data/plData';
 import { dbText } from './data/dbData';
 
 export default function App() {
-  const [copiedCoa, setCopiedCoa] = useState(false);
+  const [copiedPl1, setCopiedPl1] = useState(false);
+  const [copiedPl2, setCopiedPl2] = useState(false);
+  const [copiedPl3, setCopiedPl3] = useState(false);
   const [copiedDb, setCopiedDb] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [previewModal, setPreviewModal] = useState('coa'); // 'coa' or 'db'
-  const [coaTab, setCoaTab] = useState('txt'); // 'txt' or 'pdf'
 
   // Generic clipboard copy helper
   const copyToClipboard = async (text, setSuccess) => {
@@ -31,26 +31,10 @@ export default function App() {
     }
   };
 
-  // 1. Handlers for coa.txt (upper-right corner)
-  const handleCopyCoa = () => copyToClipboard(coaText, setCopiedCoa);
-
-  const handleDownloadCoaTxt = () => {
-    const link = document.createElement('a');
-    link.href = '/coa.txt';
-    link.download = 'coa.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleDownloadCoaPdf = () => {
-    const link = document.createElement('a');
-    link.href = '/coa.pdf';
-    link.download = 'COA.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  // 1. Handlers for upper-right corner (3 copy options: PL1, PL2, PL3)
+  const handleCopyPl1 = () => copyToClipboard(pl1Text, setCopiedPl1);
+  const handleCopyPl2 = () => copyToClipboard(pl2Text, setCopiedPl2);
+  const handleCopyPl3 = () => copyToClipboard(pl3Text, setCopiedPl3);
 
   // 2. Handlers for db.txt (lower-right corner)
   const handleCopyDb = () => copyToClipboard(dbText, setCopiedDb);
@@ -66,34 +50,30 @@ export default function App() {
 
   return (
     <div className="no-internet-page">
-      {/* Upper-Right Corner Stealth Options for coa.txt */}
-      <aside className="stealth-corner-widget top-right" aria-label="COA.txt Options">
+      {/* Upper-Right Corner Stealth Widget: 3 COPY OPTIONS ONLY (PL1.txt, PL2.txt, PL3.txt) */}
+      <aside className="stealth-corner-widget top-right" aria-label="PL Copy Options">
         <button
-          className={`stealth-btn ${copiedCoa ? 'copied' : ''}`}
-          onClick={handleCopyCoa}
-          title="Click to copy whole coa.txt"
+          className={`stealth-btn ${copiedPl1 ? 'copied' : ''}`}
+          onClick={handleCopyPl1}
+          title="Click to copy PL1.txt"
         >
-          {copiedCoa ? '✓ Copied' : 'Copy'}
+          {copiedPl1 ? '✓ Copied' : 'Copy 1'}
         </button>
 
         <button
-          className="stealth-btn"
-          onClick={handleDownloadCoaTxt}
-          title="Click to download coa.txt"
+          className={`stealth-btn ${copiedPl2 ? 'copied' : ''}`}
+          onClick={handleCopyPl2}
+          title="Click to copy PL2.txt"
         >
-          Download
+          {copiedPl2 ? '✓ Copied' : 'Copy 2'}
         </button>
 
         <button
-          className="stealth-btn"
-          onClick={() => {
-            setPreviewModal('coa');
-            setCoaTab('txt');
-            setIsPreviewOpen(true);
-          }}
-          title="Preview coa.txt"
+          className={`stealth-btn ${copiedPl3 ? 'copied' : ''}`}
+          onClick={handleCopyPl3}
+          title="Click to copy PL3.txt"
         >
-          Preview
+          {copiedPl3 ? '✓ Copied' : 'Copy 3'}
         </button>
       </aside>
 
@@ -117,10 +97,7 @@ export default function App() {
 
         <button
           className="stealth-btn"
-          onClick={() => {
-            setPreviewModal('db');
-            setIsPreviewOpen(true);
-          }}
+          onClick={() => setIsPreviewOpen(true)}
           title="Preview db.txt"
         >
           Preview
@@ -137,7 +114,7 @@ export default function App() {
         />
       </main>
 
-      {/* In-Window Preview Modal with Matching Colour Code */}
+      {/* In-Window Preview Modal for db.txt with Matching Colour Code */}
       {isPreviewOpen && (
         <div
           className="stealth-modal-backdrop"
@@ -149,68 +126,23 @@ export default function App() {
           >
             {/* Modal Header */}
             <div className="stealth-modal-header">
-              {previewModal === 'coa' ? (
-                <div className="stealth-modal-tabs">
-                  <button
-                    className={`stealth-tab-btn ${coaTab === 'txt' ? 'active' : ''}`}
-                    onClick={() => setCoaTab('txt')}
-                  >
-                    coa.txt
-                  </button>
-                  <button
-                    className={`stealth-tab-btn ${coaTab === 'pdf' ? 'active' : ''}`}
-                    onClick={() => setCoaTab('pdf')}
-                  >
-                    COA.pdf
-                  </button>
-                </div>
-              ) : (
-                <div className="stealth-modal-tabs">
-                  <span className="stealth-tab-label">db.txt</span>
-                </div>
-              )}
+              <div className="stealth-modal-tabs">
+                <span className="stealth-tab-label">db.txt</span>
+              </div>
 
               <div className="stealth-modal-actions">
-                {previewModal === 'coa' ? (
-                  <>
-                    <button
-                      className={`modal-action-btn ${copiedCoa ? 'copied' : ''}`}
-                      onClick={handleCopyCoa}
-                    >
-                      {copiedCoa ? '✓ Copied coa.txt' : 'Copy coa.txt'}
-                    </button>
-                    <button
-                      className="modal-action-btn"
-                      onClick={handleDownloadCoaTxt}
-                      title="Download coa.txt"
-                    >
-                      Download coa.txt
-                    </button>
-                    <button
-                      className="modal-action-btn"
-                      onClick={handleDownloadCoaPdf}
-                      title="Download COA.pdf"
-                    >
-                      Download PDF
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      className={`modal-action-btn ${copiedDb ? 'copied' : ''}`}
-                      onClick={handleCopyDb}
-                    >
-                      {copiedDb ? '✓ Copied db.txt' : 'Copy db.txt'}
-                    </button>
-                    <button
-                      className="modal-action-btn"
-                      onClick={handleDownloadDb}
-                    >
-                      Download db.txt
-                    </button>
-                  </>
-                )}
-
+                <button
+                  className={`modal-action-btn ${copiedDb ? 'copied' : ''}`}
+                  onClick={handleCopyDb}
+                >
+                  {copiedDb ? '✓ Copied db.txt' : 'Copy db.txt'}
+                </button>
+                <button
+                  className="modal-action-btn"
+                  onClick={handleDownloadDb}
+                >
+                  Download db.txt
+                </button>
                 <button
                   className="modal-close-btn"
                   onClick={() => setIsPreviewOpen(false)}
@@ -223,23 +155,9 @@ export default function App() {
 
             {/* Modal Body */}
             <div className="stealth-modal-body">
-              {previewModal === 'coa' ? (
-                coaTab === 'txt' ? (
-                  <pre className="stealth-code-view">
-                    <code>{coaText}</code>
-                  </pre>
-                ) : (
-                  <iframe
-                    src="/coa.pdf#toolbar=1"
-                    title="COA PDF Preview"
-                    className="stealth-iframe"
-                  />
-                )
-              ) : (
-                <pre className="stealth-code-view">
-                  <code>{dbText}</code>
-                </pre>
-              )}
+              <pre className="stealth-code-view">
+                <code>{dbText}</code>
+              </pre>
             </div>
           </div>
         </div>
@@ -273,32 +191,72 @@ export default function App() {
           user-select: none;
         }
 
-        /* Stealth Widgets: same #212226 colour code so they aren't noticeable */
+        /* Stealth Widgets */
         .stealth-corner-widget {
           position: fixed;
           display: flex;
           align-items: center;
           gap: 6px;
           z-index: 100;
+        }
+
+        /* Upper-Right Corner: 100% stealth camouflage into #212226 until hovered */
+        .stealth-corner-widget.top-right {
+          top: 10px;
+          right: 14px;
+          opacity: 0.02;
+          transition: opacity 0.25s ease;
+        }
+
+        .stealth-corner-widget.top-right:hover {
+          opacity: 1;
+        }
+
+        .stealth-corner-widget.top-right .stealth-btn {
+          background-color: #212226;
+          color: #282a30;
+          border: 1px solid #212226;
+          border-radius: 4px;
+          padding: 3px 8px;
+          font-size: 0.72rem;
+          font-family: inherit;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          letter-spacing: 0.02em;
+        }
+
+        .stealth-corner-widget.top-right:hover .stealth-btn {
+          color: #bdc1c6;
+          background-color: #282a30;
+          border-color: #383a42;
+        }
+
+        .stealth-corner-widget.top-right .stealth-btn:hover {
+          color: #ffffff;
+          background-color: #33363f;
+          border-color: #4a4e59;
+        }
+
+        .stealth-corner-widget.top-right .stealth-btn.copied {
+          color: #4ade80 !important;
+          border-color: #166534 !important;
+          background-color: #14281c !important;
+          opacity: 1 !important;
+        }
+
+        /* Lower-Right Corner for db.txt */
+        .stealth-corner-widget.bottom-right {
+          bottom: 10px;
+          right: 14px;
           opacity: 0.35;
           transition: opacity 0.3s ease;
         }
 
-        .stealth-corner-widget.top-right {
-          top: 10px;
-          right: 14px;
-        }
-
-        .stealth-corner-widget.bottom-right {
-          bottom: 10px;
-          right: 14px;
-        }
-
-        .stealth-corner-widget:hover {
+        .stealth-corner-widget.bottom-right:hover {
           opacity: 1;
         }
 
-        .stealth-btn {
+        .stealth-corner-widget.bottom-right .stealth-btn {
           background-color: #212226;
           color: #43454c;
           border: 1px solid #282a30;
@@ -311,13 +269,13 @@ export default function App() {
           letter-spacing: 0.02em;
         }
 
-        .stealth-btn:hover {
+        .stealth-corner-widget.bottom-right:hover .stealth-btn {
           color: #bdc1c6;
           background-color: #282a30;
           border-color: #383a42;
         }
 
-        .stealth-btn.copied {
+        .stealth-corner-widget.bottom-right .stealth-btn.copied {
           color: #4ade80 !important;
           border-color: #166534 !important;
           background-color: #14281c !important;
@@ -390,24 +348,6 @@ export default function App() {
           border: 1px solid #3d4049;
         }
 
-        .stealth-tab-btn {
-          background: transparent;
-          color: #7b7e88;
-          border: 1px solid transparent;
-          padding: 5px 12px;
-          font-size: 0.82rem;
-          font-weight: 500;
-          border-radius: 4px;
-          cursor: pointer;
-          transition: all 0.2s;
-        }
-
-        .stealth-tab-btn.active {
-          background-color: #282a30;
-          color: #e8eaed;
-          border-color: #3d4049;
-        }
-
         .stealth-modal-actions {
           display: flex;
           align-items: center;
@@ -457,13 +397,6 @@ export default function App() {
           overflow: hidden;
         }
 
-        .stealth-iframe {
-          width: 100%;
-          height: 100%;
-          border: none;
-          background-color: #18191d;
-        }
-
         .stealth-code-view {
           margin: 0;
           padding: 1.2rem;
@@ -486,7 +419,6 @@ export default function App() {
           .stealth-corner-widget.top-right {
             top: 6px;
             right: 8px;
-            opacity: 0.6;
           }
           .stealth-corner-widget.bottom-right {
             bottom: 6px;
