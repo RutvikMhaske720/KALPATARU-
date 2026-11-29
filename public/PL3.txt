@@ -1,1 +1,1410 @@
-3rd part
+
+
+Fibonacci search
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Student
+{
+public:
+    int roll;
+    string name, dept;
+    float sgpa;
+
+    Student()
+    {
+        roll=0;
+        name="";
+        dept="";
+        sgpa=0;
+    }
+
+    void accept()
+    {
+        cout<<"\nEnter Roll No: ";
+        cin>>roll;
+
+        cout<<"Enter Name: ";
+        cin.ignore();
+        getline(cin,name);
+
+        cout<<"Enter SGPA: ";
+        cin>>sgpa;
+
+        cout<<"Enter Department: ";
+        cin.ignore();
+        getline(cin,dept);
+    }
+
+    void display()
+    {
+        cout<<"\nRoll No: "<<roll;
+        cout<<"\nName: "<<name;
+        cout<<"\nSGPA: "<<sgpa;
+        cout<<"\nDepartment: "<<dept;
+    }
+
+    int fibonacci_search(Student s[], int n)
+    {
+        string key="Computer";
+
+        int fib2=0, fib1=1;
+        int fib=fib2+fib1;
+
+        while(fib<n)
+        {
+            fib2=fib1;
+            fib1=fib;
+            fib=fib2+fib1;
+        }
+
+        int offset=-1;
+
+        while(fib>1)
+        {
+            int i=offset+fib2;
+
+            if(i>=n)
+                i=n-1;
+
+            if(s[i].dept<key)
+            {
+                fib=fib1;
+                fib1=fib2;
+                fib2=fib-fib1;
+                offset=i;
+            }
+            else if(s[i].dept>key)
+            {
+                fib=fib2;
+                fib1=fib1-fib2;
+                fib2=fib-fib1;
+            }
+            else
+            {
+                return i;
+            }
+        }
+
+        if(fib1 && offset+1<n && s[offset+1].dept==key)
+            return offset+1;
+
+        return -1;
+    }
+};
+
+int main()
+{
+    Student s[50],temp;
+    int n, pos;
+
+    cout<<"Enter number of students (minimum 15): ";
+    cin>>n;
+
+    if(n<15 || n>50)
+    {
+        cout<<"Invalid number of students!";
+        return 0;
+    }
+
+    // Accept student details
+    for(int i=0;i<n;i++)
+    {
+        cout<<"\nEnter Student "<<i+1<<" Details:";
+        s[i].accept();
+    }
+
+    // Bubble Sort by Department
+    for(int i=0;i<n-1;i++)
+    {
+        for(int j=0;j<n-i-1;j++)
+        {
+            if(s[j].dept>s[j+1].dept)
+            {
+                temp=s[j];
+                s[j]=s[j+1];
+                s[j+1]=temp;
+            }
+        }
+    }
+
+    // Fibonacci Search
+    pos=s[0].fibonacci_search(s,n);
+
+    if(pos==-1)
+    {
+        cout<<"\nStudent does not belong to Computer Department!";
+    }
+    else
+    {
+        cout<<"\nStudent belongs to Computer Department!";
+        cout<<"\nStudent Details:";
+        s[pos].display();
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+Linear probing 
+
+Linear probing 
+
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Hash
+{
+    int h[6];
+
+public:
+
+    Hash()
+    {
+        for(int i = 0; i < 6; i++)
+            h[i] = -1;
+    }
+
+    void insert(int key)
+    {
+        int index = key % 6;
+
+        while(h[index] != -1)
+        {
+            index = (index + 1) % 6;
+        }
+
+        h[index] = key;
+    }
+
+    void search(int key)
+    {
+        int index = key % 6;
+        int start = index;
+
+        while(h[index] != -1)
+        {
+            if(h[index] == key)
+            {
+                cout << "Key found at index " << index << endl;
+                return;
+            }
+
+            index = (index + 1) % 6;
+
+            if(index == start)
+                break;
+        }
+
+        cout << "Key not found" << endl;
+    }
+
+    void display()
+    {
+        cout << "\nHash Table:\n";
+
+        for(int i = 0; i < 6; i++)
+        {
+            cout << i << " : " << h[i] << endl;
+        }
+    }
+};
+
+int main()
+{
+    Hash obj;
+    int ch, key;
+
+    do
+    {
+        cout << "\n1. Insert";
+        cout << "\n2. Search";
+        cout << "\n3. Display";
+        cout << "\n4. Exit";
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch(ch)
+        {
+            case 1:
+                cout << "Enter key: ";
+                cin >> key;
+                obj.insert(key);
+                break;
+
+            case 2:
+                cout << "Enter key to search: ";
+                cin >> key;
+                obj.search(key);
+                break;
+
+            case 3:
+                obj.display();
+                break;
+        }
+
+    }while(ch != 4);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chasing hash
+
+Chaining without replacement 
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int data;
+    Node *next;
+
+    Node(int x)
+    {
+        data = x;
+        next = NULL;
+    }
+};
+
+class Hash
+{
+    Node *h[20];
+
+public:
+
+    Hash()
+    {
+        for(int i = 0; i < 20; i++)
+            h[i] = NULL;
+    }
+
+    void insert(int key)
+    {
+        int index = key % 20;
+
+        Node *newnode = new Node(key);
+
+        if(h[index] == NULL)
+        {
+            h[index] = newnode;
+        }
+        else
+        {
+            Node *temp = h[index];
+
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newnode;
+        }
+    }
+
+    void search(int key)
+    {
+        int index = key % 20;
+        Node *temp = h[index];
+
+        while(temp != NULL)
+        {
+            if(temp->data == key)
+            {
+                cout << "Key found" << endl;
+                return;
+            }
+
+            temp = temp->next;
+        }
+
+        cout << "Key not found" << endl;
+    }
+
+    void display()
+    {
+        for(int i = 0; i < 20; i++)
+        {
+            cout << i << " : ";
+
+            Node *temp = h[i];
+
+            while(temp != NULL)
+            {
+                cout << temp->data << " -> ";
+                temp = temp->next;
+            }
+
+            cout << "NULL" << endl;
+        }
+    }
+};
+
+int main()
+{
+    Hash obj;
+
+    int a[20] = {33,56,78,12,10,67,89,99,100,23,
+                 45,71,39,62,59,90,91,20,75,66};
+
+    for(int i = 0; i < 20; i++)
+        obj.insert(a[i]);
+
+    int ch, key;
+
+    do
+    {
+        cout << "\n1. Insert";
+        cout << "\n2. Search";
+        cout << "\n3. Display";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch(ch)
+        {
+            case 1:
+                cout << "Enter key: ";
+                cin >> key;
+                obj.insert(key);
+                break;
+
+            case 2:
+                cout << "Enter key to search: ";
+                cin >> key;
+                obj.search(key);
+                break;
+
+            case 3:
+                obj.display();
+                break;
+        }
+
+    }while(ch != 4);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Quadratic probing
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Hash
+{
+    int h[11];
+
+public:
+
+    Hash()
+    {
+        for(int i = 0; i < 11; i++)
+            h[i] = -1;
+    }
+
+    void insert(int key)
+    {
+        int index = key % 11;
+        int i = 0;
+
+        while(i < 11)
+        {
+            int pos = (index + i * i) % 11;
+
+            if(h[pos] == -1)
+            {
+                h[pos] = key;
+                return;
+            }
+
+            i++;
+        }
+
+        cout << "Hash table is full or no position found" << endl;
+    }
+
+    void search(int key)
+    {
+        int index = key % 11;
+        int i = 0;
+
+        while(i < 11)
+        {
+            int pos = (index + i * i) % 11;
+
+            if(h[pos] == key)
+            {
+                cout << "Key found at index " << pos << endl;
+                return;
+            }
+
+            if(h[pos] == -1)
+                break;
+
+            i++;
+        }
+
+        cout << "Key not found" << endl;
+    }
+
+    void display()
+    {
+        cout << "\nHash Table:\n";
+
+        for(int i = 0; i < 11; i++)
+        {
+            cout << i << " : " << h[i] << endl;
+        }
+    }
+};
+
+int main()
+{
+    Hash obj;
+
+    int a[11] = {25,15,10,5,11,19,16,36,42,28,32};
+
+    for(int i = 0; i < 11; i++)
+        obj.insert(a[i]);
+
+    int ch, key;
+
+    do
+    {
+        cout << "\n1. Insert";
+        cout << "\n2. Search";
+        cout << "\n3. Display";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch(ch)
+        {
+            case 1:
+                cout << "Enter key: ";
+                cin >> key;
+                obj.insert(key);
+                break;
+
+            case 2:
+                cout << "Enter key to search: ";
+                cin >> key;
+                obj.search(key);
+                break;
+
+            case 3:
+                obj.display();
+                break;
+        }
+
+    }while(ch != 4);
+
+    return 0;
+}
+ 
+
+
+
+
+
+
+
+
+
+Sudoku
+
+Sudoku 
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Sudoku
+{
+    int a[4][4];
+
+public:
+
+    // Constructor
+    Sudoku()
+    {
+        for(int i=0; i<4; i++)
+        {
+            for(int j=0; j<4; j++)
+            {
+                a[i][j]=0;
+            }
+        }
+    }
+
+    // Accept Sudoku
+    void accept()
+    {
+        cout<<"Enter Sudoku (use 0 for empty cells):\n";
+
+        for(int i=0; i<4; i++)
+        {
+            for(int j=0; j<4; j++)
+            {
+                cin>>a[i][j];
+            }
+        }
+    }
+
+    // Check whether number is safe
+    bool isSafe(int row, int col, int num)
+    {
+        // Check row and column
+        for(int i=0; i<4; i++)
+        {
+            if(a[row][i]==num || a[i][col]==num)
+                return false;
+        }
+
+        // Check 2x2 sub-grid
+        int r = row - row%2;
+        int c = col - col%2;
+
+        for(int i=r; i<r+2; i++)
+        {
+            for(int j=c; j<c+2; j++)
+            {
+                if(a[i][j]==num)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Solve Sudoku using backtracking
+    bool solve()
+    {
+        int row=-1, col=-1;
+        bool empty=false;
+
+        // Find empty cell
+        for(int i=0; i<4; i++)
+        {
+            for(int j=0; j<4; j++)
+            {
+                if(a[i][j]==0)
+                {
+                    row=i;
+                    col=j;
+                    empty=true;
+                    break;
+                }
+            }
+
+            if(empty)
+                break;
+        }
+
+        // No empty cell means solved
+        if(!empty)
+            return true;
+
+        // Try numbers from 1 to 4
+        for(int num=1; num<=4; num++)
+        {
+            if(isSafe(row,col,num))
+            {
+                a[row][col]=num;
+
+                if(solve())
+                    return true;
+
+                // Backtracking
+                a[row][col]=0;
+            }
+        }
+
+        return false;
+    }
+
+    // Display Sudoku
+    void display()
+    {
+        cout<<"\nSolved Sudoku:\n";
+
+        for(int i=0; i<4; i++)
+        {
+            for(int j=0; j<4; j++)
+            {
+                cout<<a[i][j]<<" ";
+            }
+            cout<<endl;
+        }
+    }
+};
+
+int main()
+{
+    Sudoku s;
+
+    s.accept();
+
+    if(s.solve())
+        s.display();
+    else
+        cout<<"\nNo solution exists!";
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+RR
+
+Round robin 
+
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class RoundRobin
+{
+    int at[5]={0,1,2,3,4};
+    int bt[5]={5,3,1,2,3};
+    int rem[5], ct[5], tat[5], wt[5];
+
+    int q[100];
+    int front, rear, count;
+
+public:
+
+    // Constructor
+    RoundRobin()
+    {
+        front=0;
+        rear=-1;
+        count=0;
+
+        for(int i=0; i<5; i++)
+        {
+            rem[i]=bt[i];
+        }
+    }
+
+    // Insert process
+    void insert(int x)
+    {
+        rear=(rear+1)%100;
+        q[rear]=x;
+        count++;
+    }
+
+    // Delete process
+    int remove()
+    {
+        int x=q[front];
+        front=(front+1)%100;
+        count--;
+        return x;
+    }
+
+    // Round Robin
+    void calculate()
+    {
+        int tq, time=0, done=0, next=0;
+
+        cout<<"Enter Time Quantum: ";
+        cin>>tq;
+
+        while(done<5)
+        {
+            // Add arrived processes
+            while(next<5 && at[next]<=time)
+            {
+                insert(next);
+                next++;
+            }
+
+            if(count==0)
+            {
+                time++;
+                continue;
+            }
+
+            int p=remove();
+
+            if(rem[p]>tq)
+            {
+                time=time+tq;
+                rem[p]=rem[p]-tq;
+            }
+            else
+            {
+                time=time+rem[p];
+                rem[p]=0;
+            }
+
+            // Add newly arrived processes
+            while(next<5 && at[next]<=time)
+            {
+                insert(next);
+                next++;
+            }
+
+            if(rem[p]==0)
+            {
+                ct[p]=time;
+                done++;
+            }
+            else
+            {
+                insert(p);
+            }
+        }
+
+        // Calculate TAT and WT
+        for(int i=0; i<5; i++)
+        {
+            tat[i]=ct[i]-at[i];
+            wt[i]=tat[i]-bt[i];
+        }
+    }
+
+    // Display
+    void display()
+    {
+        float avgTAT=0, avgWT=0;
+
+        cout<<"\nProcess\tAT\tBT\tCT\tTAT\tWT\n";
+
+        for(int i=0; i<5; i++)
+        {
+            cout<<"P"<<i+1<<"\t"
+                <<at[i]<<"\t"
+                <<bt[i]<<"\t"
+                <<ct[i]<<"\t"
+                <<tat[i]<<"\t"
+                <<wt[i]<<endl;
+
+            avgTAT=avgTAT+tat[i];
+            avgWT=avgWT+wt[i];
+        }
+
+        cout<<"\nAverage TAT = "<<avgTAT/5;
+        cout<<"\nAverage WT = "<<avgWT/5;
+    }
+};
+
+int main()
+{
+    RoundRobin r;
+
+    r.calculate();
+    r.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+Sparse matrix(transpose)
+
+
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+#define MAX 100
+
+class sparsematrix
+{
+public:
+    int r, c, v;
+
+    void input(int i, int j, int value)
+    {
+        r=i;
+        c=j;
+        v=value;
+    }
+
+    void display()
+    {
+        cout<<r<<"\t"<<c<<"\t"<<v<<endl;
+    }
+};
+
+// Read matrix and convert into triplet form
+int readmatrix(sparsematrix s[])
+{
+    int rows, cols, value;
+    int k=1;
+
+    cout<<"Enter rows: ";
+    cin>>rows;
+
+    cout<<"Enter columns: ";
+    cin>>cols;
+
+    cout<<"Enter matrix elements:\n";
+
+    for(int i=0; i<rows; i++)
+    {
+        for(int j=0; j<cols; j++)
+        {
+            cin>>value;
+
+            if(value!=0)
+            {
+                s[k].input(i,j,value);
+                k++;
+            }
+        }
+    }
+
+    s[0].input(rows,cols,k-1);
+
+    return k;
+}
+
+// Display triplet matrix
+void displaymatrix(sparsematrix s[], int n)
+{
+    cout<<"\nRow\tColumn\tValue\n";
+
+    for(int i=0; i<n; i++)
+    {
+        s[i].display();
+    }
+}
+
+// Simple transpose
+int transpose(sparsematrix s[], sparsematrix t[], int &steps)
+{
+    int rows=s[0].r;
+    int cols=s[0].c;
+    int terms=s[0].v;
+
+    int k=1;
+    steps=0;
+
+    t[0].input(cols,rows,terms);
+
+    for(int col=0; col<cols; col++)
+    {
+        for(int i=1; i<=terms; i++)
+        {
+            steps++;
+
+            if(s[i].c==col)
+            {
+                t[k].input(s[i].c,s[i].r,s[i].v);
+                k++;
+            }
+        }
+    }
+
+    return k;
+}
+
+// Fast transpose
+int fasttranspose(sparsematrix s[], sparsematrix ft[], int &steps)
+{
+    int cols=s[0].c;
+    int terms=s[0].v;
+
+    int count[MAX]={0};
+    int pos[MAX]={0};
+
+    steps=0;
+
+    ft[0].input(cols,s[0].r,terms);
+
+    if(terms==0)
+        return 1;
+
+    // Count non-zero elements in each column
+    for(int i=1; i<=terms; i++)
+    {
+        count[s[i].c]++;
+        steps++;
+    }
+
+    // Find starting positions
+    pos[0]=1;
+
+    for(int i=1; i<cols; i++)
+    {
+        pos[i]=pos[i-1]+count[i-1];
+        steps++;
+    }
+
+    // Place elements in correct positions
+    for(int i=1; i<=terms; i++)
+    {
+        int p=pos[s[i].c];
+
+        ft[p].input(s[i].c,s[i].r,s[i].v);
+
+        pos[s[i].c]++;
+        steps++;
+    }
+
+    return terms+1;
+}
+
+int main()
+{
+    sparsematrix s[MAX], t[MAX], ft[MAX];
+
+    int n, tcount, fcount;
+    int simpleSteps, fastSteps;
+
+    cout<<"Enter Sparse Matrix:\n";
+
+    n=readmatrix(s);
+
+    cout<<"\nOriginal Triplet Matrix:";
+    displaymatrix(s,n);
+
+    tcount=transpose(s,t,simpleSteps);
+
+    cout<<"\nSimple Transpose:";
+    displaymatrix(t,tcount);
+
+    fcount=fasttranspose(s,ft,fastSteps);
+
+    cout<<"\nFast Transpose:";
+    displaymatrix(ft,fcount);
+
+    cout<<"\nSimple Transpose Steps = "<<simpleSteps;
+    cout<<"\nFast Transpose Steps = "<<fastSteps;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sparse matrix(add ,mul)
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+#define MAX 100
+
+class sparsematrix
+{
+public:
+    int r,c,v;
+
+    void input(int i,int j,int value)
+    {
+        r=i;
+        c=j;
+        v=value;
+    }
+
+    void display()
+    {
+        cout<<r<<"\t"<<c<<"\t"<<v<<endl;
+    }
+};
+
+// Accept matrix and convert into triplet form
+int readmatrix(sparsematrix s[])
+{
+    int rows,cols,value;
+    int k=1;
+
+    cout<<"Enter rows: ";
+    cin>>rows;
+
+    cout<<"Enter columns: ";
+    cin>>cols;
+
+    cout<<"Enter matrix elements:\n";
+
+    for(int i=0;i<rows;i++)
+    {
+        for(int j=0;j<cols;j++)
+        {
+            cin>>value;
+
+            if(value!=0)
+            {
+                s[k].input(i,j,value);
+                k++;
+            }
+        }
+    }
+
+    s[0].input(rows,cols,k-1);
+
+    return k;
+}
+
+// Display triplet matrix
+void displaymatrix(sparsematrix s[],int n)
+{
+    cout<<"\nRow\tColumn\tValue\n";
+
+    for(int i=0;i<n;i++)
+    {
+        s[i].display();
+    }
+}
+
+// Simple transpose
+int transpose(sparsematrix s[],sparsematrix t[])
+{
+    int rows=s[0].r;
+    int cols=s[0].c;
+    int terms=s[0].v;
+
+    int k=1;
+
+    t[0].input(cols,rows,terms);
+
+    for(int col=0;col<cols;col++)
+    {
+        for(int i=1;i<=terms;i++)
+        {
+            if(s[i].c==col)
+            {
+                t[k].input(s[i].c,s[i].r,s[i].v);
+                k++;
+            }
+        }
+    }
+
+    return k;
+}
+
+// Addition of two sparse matrices
+int addition(sparsematrix a[],sparsematrix b[],sparsematrix c[])
+{
+    if(a[0].r!=b[0].r || a[0].c!=b[0].c)
+    {
+        cout<<"\nAddition is not possible!";
+        return 0;
+    }
+
+    int i=1,j=1,k=1;
+
+    while(i<=a[0].v && j<=b[0].v)
+    {
+        if(a[i].r==b[j].r && a[i].c==b[j].c)
+        {
+            int sum=a[i].v+b[j].v;
+
+            if(sum!=0)
+            {
+                c[k].input(a[i].r,a[i].c,sum);
+                k++;
+            }
+
+            i++;
+            j++;
+        }
+        else if(a[i].r<b[j].r ||
+               (a[i].r==b[j].r && a[i].c<b[j].c))
+        {
+            c[k].input(a[i].r,a[i].c,a[i].v);
+            k++;
+            i++;
+        }
+        else
+        {
+            c[k].input(b[j].r,b[j].c,b[j].v);
+            k++;
+            j++;
+        }
+    }
+
+    while(i<=a[0].v)
+    {
+        c[k].input(a[i].r,a[i].c,a[i].v);
+        k++;
+        i++;
+    }
+
+    while(j<=b[0].v)
+    {
+        c[k].input(b[j].r,b[j].c,b[j].v);
+        k++;
+        j++;
+    }
+
+    c[0].input(a[0].r,a[0].c,k-1);
+
+    return k;
+}
+
+// Multiplication using transpose of B
+int multiplication(sparsematrix a[],sparsematrix b[],sparsematrix c[])
+{
+    if(a[0].c!=b[0].r)
+    {
+        cout<<"\nMultiplication is not possible!";
+        return 0;
+    }
+
+    sparsematrix bt[MAX];
+
+    // Transpose matrix B
+    transpose(b,bt);
+
+    int k=1;
+
+    for(int i=1;i<=a[0].v;i++)
+    {
+        for(int j=1;j<=bt[0].v;j++)
+        {
+            if(a[i].c==bt[j].c)
+            {
+                int product=a[i].v*bt[j].v;
+
+                int resultR=a[i].r;
+                int resultC=bt[j].r;
+
+                int index=-1;
+
+                // Check whether position already exists
+                for(int x=1;x<k;x++)
+                {
+                    if(c[x].c==resultC && c[x].r==resultR)
+                    {
+                        index=x;
+                        break;
+                    }
+                }
+
+                if(index!=-1)
+                {
+                    c[index].v=c[index].v+product;
+                }
+                else
+                {
+                    c[k].input(resultR,resultC,product);
+                    k++;
+                }
+            }
+        }
+    }
+
+    c[0].input(a[0].r,b[0].c,k-1);
+
+    return k;
+}
+
+// Display normal matrix
+void displaynormal(sparsematrix s[])
+{
+    int a[MAX][MAX]={0};
+
+    for(int i=1;i<=s[0].v;i++)
+    {
+        a[s[i].r][s[i].c]=s[i].v;
+    }
+
+    cout<<"\nNormal Matrix:\n";
+
+    for(int i=0;i<s[0].r;i++)
+    {
+        for(int j=0;j<s[0].c;j++)
+        {
+            cout<<a[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+
+int main()
+{
+    sparsematrix a[MAX],b[MAX],c[MAX];
+
+    int counta,countb,countc;
+
+    cout<<"\nEnter Matrix A:\n";
+    counta=readmatrix(a);
+
+    cout<<"\nEnter Matrix B:\n";
+    countb=readmatrix(b);
+
+    cout<<"\nMatrix A:";
+    displaymatrix(a,counta);
+
+    cout<<"\nMatrix B:";
+    displaymatrix(b,countb);
+
+    // Addition
+    cout<<"\n----- ADDITION -----\n";
+
+    countc=addition(a,b,c);
+
+    if(countc!=0)
+    {
+        cout<<"\nAddition Result:";
+        displaymatrix(c,countc);
+        displaynormal(c);
+    }
+
+    // Multiplication
+    cout<<"\n----- MULTIPLICATION -----\n";
+
+    countc=multiplication(a,b,c);
+
+    if(countc!=0)
+    {
+        cout<<"\nMultiplication Result:";
+        displaymatrix(c,countc);
+        displaynormal(c);
+    }
+
+    return 0;
+}
+
+
+
