@@ -1,1 +1,1377 @@
-2nd part
+
+
+Prefix to infix
+
+
+prefix_to_infix
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+class stack_p{
+    public:
+    string *arr;
+    int top;
+    int size;
+
+    public:
+        stack_p(int s){
+            size=s;
+            arr=new string[size];
+            top=-1;
+        }
+
+        void push(string x){
+            if(top==size-1){
+                cout<<"stack overflow"<<endl;
+                return;
+            }
+            top++;
+            arr[top]=x;
+        }
+        void pop(){
+            if(top==-1){
+                cout<<"stack underflow :"<<endl;
+                return ;
+            }
+            top--;
+        }
+        string peek(){
+            if(top==-1){
+                cout<<"stack is empty :"<<endl;
+                return "";
+            }
+            return arr[top];
+        }
+        bool is_empty(){
+                return top==-1;
+        }
+        void display(){
+            if(top==-1){
+                cout<<"stack underflow or empty :"<<endl;
+                return ;
+            }
+            for(int i=top;i>=0;i--){
+                cout<<arr[i]<<" ";
+            }
+            cout<<endl;
+        }
+};
+
+
+string preTOinf(string prefix)
+{
+    stack_p s(prefix.length());
+    for(int i=prefix.length()-1;i>=0;i--){
+        char ch=prefix[i];
+
+        if(ch>=65 && ch<=90 || ch>=97 && ch<=122 || ch>=48 && ch<=57)
+        {
+            string operand="";
+            operand+=ch;
+            s.push(operand);
+        }else if(ch==43 || ch==45 || ch==42 || ch==47 || ch==37 || ch==94){
+            if(s.is_empty())
+            {
+                cout<<"Invalid  expression"<<endl;
+                return "";
+            }
+            string a=s.peek();
+            s.pop();
+            if(s.is_empty())
+            {
+                cout<<"Invalid  expression"<<endl;
+                return "";
+            }
+            string b=s.peek();
+            s.pop();
+
+            string result="("+ a + ch +b +")";
+            s.push(result);
+        }
+    }
+     return s.peek();
+}
+ 
+int main()
+{
+   string prefix;
+
+   cout<<"Enter the prefix  expression :"<<endl;
+cin>>prefix;
+
+    string infix=preTOinf(prefix);
+
+    cout<<"infix expression is :"<<endl<<infix;
+    return 0;
+}
+
+
+
+
+Infix to postfix
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+class stack_p{
+
+    char *arr;
+    int top;
+    int size;
+
+    public:
+
+        stack_p(int s){
+
+            size = s;
+            arr = new char[size];
+            top = -1;
+        }
+
+
+        void push(char x){
+
+            if(top == size - 1){
+
+                cout << "Stack Overflow" << endl;
+                return;
+            }
+
+            top++;
+            arr[top] = x;
+        }
+
+
+        void pop(){
+
+            if(top == -1){
+
+                cout << "Stack Underflow" << endl;
+                return;
+            }
+
+            top--;
+        }
+
+
+        char peek(){
+
+            if(top == -1){
+
+                return '\0';
+            }
+
+            return arr[top];
+        }
+
+
+        bool is_empty(){
+
+            return top == -1;
+        }
+};
+
+
+int precedence(char ch){
+
+    if(ch == '^'){
+        return 3;
+    }
+
+    if(ch == '*' || ch == '/' || ch == '%'){
+        return 2;
+    }
+
+    if(ch == '+' || ch == '-'){
+        return 1;
+    }
+
+    return 0;
+}
+
+
+string infixToPostfix(string infix){
+
+
+    stack_p s(infix.length());
+
+    string postfix = "";
+
+
+    for(int i = 0; i < infix.length(); i++){
+
+        char ch = infix[i];
+
+
+        if((ch >= 65 && ch <= 90) ||
+           (ch >= 97 && ch <= 122) ||
+           (ch >= 48 && ch <= 57)){
+
+            postfix += ch;
+        }
+
+
+        else if(ch == '('){
+
+            s.push(ch);
+        }
+
+
+        else if(ch == ')'){
+
+            while(!s.is_empty() && s.peek() != '('){
+
+                postfix += s.peek();
+                s.pop();
+            }
+            if(!s.is_empty()){
+
+                s.pop();
+            }
+        }
+
+
+        else{
+
+            while(!s.is_empty() &&
+                  s.peek() != '(' &&
+                  (precedence(s.peek()) > precedence(ch) ||
+                  (precedence(s.peek()) == precedence(ch) && ch != '^'))){
+
+                postfix += s.peek();
+                s.pop();
+            }
+
+            s.push(ch);
+        }
+    }
+
+
+    while(!s.is_empty()){
+
+        postfix += s.peek();
+        s.pop();
+    }
+
+
+    return postfix;
+}
+
+
+int main(){
+
+    string infix;
+
+    cout << "Enter infix expression: ";
+    cin >> infix;
+
+
+    string postfix = infixToPostfix(infix);
+
+
+    cout << "Postfix expression: " << postfix << endl;
+
+
+    return 0;
+}
+
+
+
+
+Postfix evaluation
+
+postfix evaluation
+
+
+
+
+#include <iostream>
+#include <string>
+#include <cmath>
+
+using namespace std;
+
+class stack_p
+{
+public:
+    int *arr;
+    int top;
+    int size;
+
+    stack_p(int s)
+    {
+        size=s;
+        arr=new int[size];
+        top=-1;
+    }
+
+    void push(int x)
+    {
+        if(top==size-1)
+        {
+            cout<<"stack overflow"<<endl;
+            return;
+        }
+
+        top++;
+        arr[top]=x;
+    }
+
+    void pop()
+    {
+        if(top==-1)
+        {
+            cout<<"stack underflow"<<endl;
+            return;
+        }
+
+        top--;
+    }
+
+    int peek()
+    {
+        if(top == -1)
+        {
+            cout<<"stack is empty"<<endl;
+            return -1;
+        }
+
+        return arr[top];
+    }
+
+    bool is_empty()
+    {
+        return top==-1;
+    }
+};
+
+
+int post_eva(string postfix)
+{
+    stack_p s(postfix.length());
+
+    for(int i=0;i<postfix.length();i++)
+    {
+        char ch=postfix[i];
+
+        if(ch>=48 && ch<=57)
+        {
+            s.push(ch-48);
+        }
+
+        else
+        {
+            if(s.is_empty())
+            {
+                cout << "Invalid  expression" << endl;
+                return -1;
+            }
+
+            int a = s.peek();
+            s.pop();
+
+            if(s.is_empty())
+            {
+                cout << "Invalid  expression" << endl;
+                return -1;
+            }
+
+            int b = s.peek();
+            s.pop();
+
+            int result;
+
+            if(ch == '+')
+                result = b + a;
+
+            else if(ch == '-')
+                result = b - a;
+
+            else if(ch == '*')
+                result = b * a;
+
+            else if(ch == '/')
+                result = b / a;
+
+            else if(ch == '%')
+                result = b % a;
+
+            else if(ch == '^')
+                result = pow(b, a);
+
+            else
+            {
+                cout << "Invalid operator" << endl;
+                return -1;
+            }
+
+            s.push(result);
+        }
+    }
+
+    return s.peek();
+}
+
+
+int main()
+{
+    string postfix;
+
+    cout<<"Enter the postfix expression :"<<endl;
+    cin>>postfix;
+
+    int ans=post_eva(postfix);
+
+    cout<<"answer is : "<<ans<<endl;
+
+    return 0;
+}
+
+
+
+Input restricted deque
+
+
+Input restricted deque 
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+#define SIZE 5
+
+class Deque
+{
+    private:
+        int id[SIZE];
+        string name[SIZE], product[SIZE];
+        int front, rear;
+
+    public:
+
+        Deque()
+        {
+            front = -1;
+            rear = -1;
+        }
+
+        // Insert customer at Rear
+        void insert_rear()
+        {
+            if((front == 0 && rear == SIZE-1) ||
+               (front == rear+1))
+            {
+                cout<<"Billing Queue Overflow!";
+                return;
+            }
+
+            int x;
+            string n, p;
+
+            cout<<"Enter Customer ID: ";
+            cin>>x;
+
+            cout<<"Enter Customer Name: ";
+            cin>>n;
+
+            cout<<"Enter Product Name: ";
+            cin>>p;
+
+            if(front == -1)
+            {
+                front = rear = 0;
+            }
+            else
+            {
+                rear = (rear+1)%SIZE;
+            }
+
+            id[rear] = x;
+            name[rear] = n;
+            product[rear] = p;
+        }
+
+        // Delete customer from Front
+        void delete_front()
+        {
+            if(front == -1)
+            {
+                cout<<"Billing Queue Underflow!";
+                return;
+            }
+
+            cout<<"\nDeleted Customer Details:";
+            cout<<"\nID: "<<id[front];
+            cout<<"\nName: "<<name[front];
+            cout<<"\nProduct: "<<product[front];
+
+            if(front == rear)
+            {
+                front = rear = -1;
+            }
+            else
+            {
+                front = (front+1)%SIZE;
+            }
+        }
+
+        // Delete customer from Rear
+        void delete_rear()
+        {
+            if(front == -1)
+            {
+                cout<<"Billing Queue Underflow!";
+                return;
+            }
+
+            cout<<"\nDeleted Customer Details:";
+            cout<<"\nID: "<<id[rear];
+            cout<<"\nName: "<<name[rear];
+            cout<<"\nProduct: "<<product[rear];
+
+            if(front == rear)
+            {
+                front = rear = -1;
+            }
+            else
+            {
+                rear = (rear-1+SIZE)%SIZE;
+            }
+        }
+
+        // Display customers
+        void display()
+        {
+            if(front == -1)
+            {
+                cout<<"Billing Queue is Empty!";
+                return;
+            }
+
+            cout<<"\n\nBilling Queue Details:\n";
+
+            int i = front;
+
+            while(true)
+            {
+                cout<<"\nCustomer ID: "<<id[i];
+                cout<<"\nCustomer Name: "<<name[i];
+                cout<<"\nProduct: "<<product[i];
+                cout<<"\n-------------------";
+
+                if(i == rear)
+                    break;
+
+                i = (i+1)%SIZE;
+            }
+        }
+};
+
+int main()
+{
+    Deque d;
+    int choice;
+
+    do
+    {
+        cout<<"\n\nSHOPPING MALL BILLING QUEUE";
+        cout<<"\n1. Insert Customer at Rear";
+        cout<<"\n2. Delete Customer from Front";
+        cout<<"\n3. Delete Customer from Rear";
+        cout<<"\n4. Display Billing Queue";
+        cout<<"\n5. Exit";
+
+        cout<<"\nEnter your choice: ";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                d.insert_rear();
+                break;
+
+            case 2:
+                d.delete_front();
+                break;
+
+            case 3:
+                d.delete_rear();
+                break;
+
+            case 4:
+                d.display();
+                break;
+
+            case 5:
+                break;
+
+            default:
+                cout<<"Invalid Choice!";
+        }
+
+    }while(choice != 5);
+
+    return 0;
+}
+
+
+
+
+
+
+Output  restricted duque
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+#define SIZE 5
+
+class Deque
+{
+    private:
+        int id[SIZE];
+        string name[SIZE], product[SIZE];
+        int front, rear;
+
+    public:
+
+        Deque()
+        {
+            front = -1;
+            rear = -1;
+        }
+
+        // Insert customer at Front
+        void insert_front()
+        {
+            if((front == 0 && rear == SIZE-1) ||
+               (front == rear+1))
+            {
+                cout<<"Service Queue Overflow!";
+                return;
+            }
+
+            int x;
+            string n, p;
+
+            cout<<"Enter Customer ID: ";
+            cin>>x;
+
+            cout<<"Enter Customer Name: ";
+            cin>>n;
+
+            cout<<"Enter Product Name: ";
+            cin>>p;
+
+            if(front == -1)
+            {
+                front = rear = 0;
+            }
+            else
+            {
+                front = (front-1+SIZE)%SIZE;
+            }
+
+            id[front] = x;
+            name[front] = n;
+            product[front] = p;
+        }
+
+        // Insert customer at Rear
+        void insert_rear()
+        {
+            if((front == 0 && rear == SIZE-1) ||
+               (front == rear+1))
+            {
+                cout<<"Service Queue Overflow!";
+                return;
+            }
+
+            int x;
+            string n, p;
+
+            cout<<"Enter Customer ID: ";
+            cin>>x;
+
+            cout<<"Enter Customer Name: ";
+            cin>>n;
+
+            cout<<"Enter Product Name: ";
+            cin>>p;
+
+            if(front == -1)
+            {
+                front = rear = 0;
+            }
+            else
+            {
+                rear = (rear+1)%SIZE;
+            }
+
+            id[rear] = x;
+            name[rear] = n;
+            product[rear] = p;
+        }
+
+        // Delete customer from Front
+        void delete_front()
+        {
+            if(front == -1)
+            {
+                cout<<"Service Queue Underflow!";
+                return;
+            }
+
+            cout<<"\nServed Customer Details:";
+            cout<<"\nID: "<<id[front];
+            cout<<"\nName: "<<name[front];
+            cout<<"\nProduct: "<<product[front];
+
+            if(front == rear)
+            {
+                front = rear = -1;
+            }
+            else
+            {
+                front = (front+1)%SIZE;
+            }
+        }
+
+        // Display customers
+        void display()
+        {
+            if(front == -1)
+            {
+                cout<<"Service Queue is Empty!";
+                return;
+            }
+
+            cout<<"\n\nService Queue Details:\n";
+
+            int i = front;
+
+            while(true)
+            {
+                cout<<"\nCustomer ID: "<<id[i];
+                cout<<"\nCustomer Name: "<<name[i];
+                cout<<"\nProduct: "<<product[i];
+                cout<<"\n-------------------";
+
+                if(i == rear)
+                    break;
+
+                i = (i+1)%SIZE;
+            }
+        }
+};
+
+int main()
+{
+    Deque d;
+    int choice;
+
+    do
+    {
+        cout<<"\n\nSHOPPING MALL SERVICE QUEUE";
+        cout<<"\n1. Insert Customer at Front";
+        cout<<"\n2. Insert Customer at Rear";
+        cout<<"\n3. Delete Customer from Front";
+        cout<<"\n4. Display Service Queue";
+        cout<<"\n5. Exit";
+
+        cout<<"\nEnter your choice: ";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                d.insert_front();
+                break;
+
+            case 2:
+                d.insert_rear();
+                break;
+
+            case 3:
+                d.delete_front();
+                break;
+
+            case 4:
+                d.display();
+                break;
+
+            case 5:
+                break;
+
+            default:
+                cout<<"Invalid Choice!";
+        }
+
+    }while(choice != 5);
+
+    return 0;
+}
+
+
+
+
+
+
+Bubble sort
+
+
+Bubble sort
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+    int roll;
+    char name[30];
+    float sgpa;
+    char dept[20];
+
+public:
+
+    void accept()
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter SGPA: ";
+        cin >> sgpa;
+
+        cout << "Enter Department: ";
+        cin >> dept;
+    }
+
+    void display()
+    {
+        cout << roll << "\t"
+             << name << "\t"
+             << sgpa << "\t"
+             << dept << endl;
+    }
+
+    void bubbleSort(Student s[], int n)
+    {
+        Student temp;
+
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - i - 1; j++)
+            {
+                if (s[j].roll > s[j + 1].roll)
+                {
+                    temp = s[j];
+                    s[j] = s[j + 1];
+                    s[j + 1] = temp;
+                }
+            }
+
+            cout << "\nAfter Pass " << i + 1 << ":\n";
+            cout << "Roll\tName\tSGPA\tDept\n";
+
+            for (int k = 0; k < n; k++)
+            {
+                s[k].display();
+            }
+        }
+    }
+};
+
+int main()
+{
+    Student s[15];
+
+    for (int i = 0; i < 15; i++)
+    {
+        cout << "\nStudent " << i + 1;
+        s[i].accept();
+    }
+
+    s[0].bubbleSort(s, 15);
+
+    return 0;
+}
+
+
+
+
+
+Insertion sort
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+    int roll;
+    char name[30];
+    float sgpa;
+    char dept[20];
+
+public:
+
+    void accept()
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter SGPA: ";
+        cin >> sgpa;
+
+        cout << "Enter Department: ";
+        cin >> dept;
+    }
+
+    void display()
+    {
+        cout << roll << "\t"
+             << name << "\t"
+             << sgpa << "\t"
+             << dept << endl;
+    }
+
+    void insertionSort(Student s[], int n)
+    {
+        Student temp;
+        int j;
+
+        for (int i = 1; i < n; i++)
+        {
+            temp = s[i];
+            j = i - 1;
+
+            while (j >= 0 && s[j].name > temp.name)
+            {
+                s[j + 1] = s[j];
+                j--;
+            }
+
+            s[j + 1] = temp;
+        }
+    }
+};
+
+int main()
+{
+    Student s[15];
+
+    cout << "Enter details of 15 students:\n";
+
+    for (int i = 0; i < 15; i++)
+    {
+        cout << "\nStudent " << i + 1;
+        s[i].accept();
+    }
+
+    s[0].insertionSort(s, 15);
+
+    cout << "\nSorted Student List:\n";
+    cout << "Roll\tName\tSGPA\tDept\n";
+
+    for (int i = 0; i < 15; i++)
+    {
+        s[i].display();
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+Quick sort
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class QuickSort
+{
+    int a[50], n;
+
+public:
+
+    QuickSort()
+    {
+        n=0;
+    }
+
+    void accept()
+    {
+        cout<<"Enter number of elements: ";
+        cin>>n;
+
+        cout<<"Enter elements: ";
+        for(int i=0; i<n; i++)
+        {
+            cin>>a[i];
+        }
+    }
+
+    void quicksort(int low, int high)
+    {
+        int pivot, i, j, temp;
+
+        if(low < high)
+        {
+            pivot = a[low];
+            i = low + 1;
+            j = high;
+
+            while(i <= j)
+            {
+                while(i <= high && a[i] > pivot)
+                    i++;
+
+                while(a[j] < pivot)
+                    j--;
+
+                if(i < j)
+                {
+                    temp = a[i];
+                    a[i] = a[j];
+                    a[j] = temp;
+                }
+            }
+
+            temp = a[low];
+            a[low] = a[j];
+            a[j] = temp;
+
+            quicksort(low, j-1);
+            quicksort(j+1, high);
+        }
+    }
+
+    void display()
+    {
+        cout<<"\nSorted elements: ";
+        for(int i=0; i<n; i++)
+        {
+            cout<<a[i]<<" ";
+        }
+    }
+};
+
+int main()
+{
+    QuickSort q;
+
+    q.accept();
+    q.quicksort(0, 4);  // Replace 4 with n-1
+    q.display();
+
+    return 0;
+}
+
+
+
+
+
+Linear search
+
+
+Linear search
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Student
+{
+    int roll;
+    char name[30];
+    float sgpa;
+    char dept[20];
+
+public:
+
+    void accept()
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter SGPA: ";
+        cin >> sgpa;
+
+        cout << "Enter Department: ";
+        cin >> dept;
+    }
+
+    void display()
+    {
+        cout << "\nRoll No: " << roll;
+        cout << "\nName: " << name;
+        cout << "\nSGPA: " << sgpa;
+        cout << "\nDepartment: " << dept << endl;
+    }
+
+    float getSGPA()
+    {
+        return sgpa;
+    }
+};
+
+int main()
+{
+    Student s[15];
+    float key;
+    int found = 0;
+
+    cout << "Enter details of 15 students:\n";
+
+    for (int i = 0; i < 15; i++)
+    {
+        cout << "\nStudent " << i + 1;
+        s[i].accept();
+    }
+
+    cout << "\nEnter SGPA to search: ";
+    cin >> key;
+
+    cout << "\nStudents with SGPA " << key << ":\n";
+
+    for (int i = 0; i < 15; i++)
+    {
+        if (s[i].getSGPA() == key)
+        {
+            s[i].display();
+            found = 1;
+        }
+    }
+
+    if (found == 0)
+    {
+        cout << "Student not found!";
+    }
+
+    return 0;
+}
+
+
+
+
+Binary search
+
+
+
+Binary search 
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Student
+{
+    public:
+        int roll;
+        string name;
+        float sgpa;
+        string dept;
+
+        Student()
+        {
+            roll = 0;
+            name = "";
+            sgpa = 0;
+            dept = "";
+        }
+
+        // Accept student details
+        void accept()
+        {
+            cout<<"\nEnter Roll Number: ";
+            cin>>roll;
+
+            cout<<"Enter Name: ";
+            cin.ignore();
+            getline(cin,name);
+
+            cout<<"Enter SGPA: ";
+            cin>>sgpa;
+
+            cout<<"Enter Department: ";
+            cin.ignore();
+            getline(cin,dept);
+        }
+
+        // Display student details
+        void display()
+        {
+            cout<<"\nRoll Number: "<<roll;
+            cout<<"\nName: "<<name;
+            cout<<"\nSGPA: "<<sgpa;
+            cout<<"\nDepartment: "<<dept;
+            cout<<"\n----------------------";
+        }
+
+        // Non-recursive Binary Search
+        void binary_search(Student s[], int n)
+        {
+            string key;
+
+            cout<<"\nEnter Student Name to Search: ";
+            getline(cin,key);
+
+            int low = 0;
+            int high = n-1;
+            int mid;
+            int flag = -1;
+
+            while(low <= high)
+            {
+                mid = (low+high)/2;
+
+                if(s[mid].name == key)
+                {
+                    flag = mid;
+                    break;
+                }
+                else if(key > s[mid].name)
+                {
+                    low = mid+1;
+                }
+                else
+                {
+                    high = mid-1;
+                }
+            }
+
+            if(flag == -1)
+            {
+                cout<<"\nStudent Not Found!";
+            }
+            else
+            {
+                cout<<"\nStudent Found!";
+
+                int first = flag;
+                int last = flag;
+
+                while(first > 0 && s[first-1].name == key)
+                {
+                    first--;
+                }
+
+                while(last < n-1 && s[last+1].name == key)
+                {
+                    last++;
+                }
+
+                cout<<"\nMatching Student Records:";
+
+                for(int i=first; i<=last; i++)
+                {
+                    s[i].display();
+                }
+            }
+        }
+};
+
+int main()
+{
+    Student s[50], temp;
+    int n;
+
+    cout<<"Enter number of students (minimum 15): ";
+    cin>>n;
+
+    if(n<15 || n>50)
+    {
+        cout<<"Invalid number of students!";
+        return 0;
+    }
+
+    // Accept student records
+    for(int i=0; i<n; i++)
+    {
+        cout<<"\nEnter Details of Student "<<i+1;
+        s[i].accept();
+    }
+
+    // Sort students alphabetically
+    for(int i=0; i<n-1; i++)
+    {
+        for(int j=0; j<n-i-1; j++)
+        {
+            if(s[j].name > s[j+1].name)
+            {
+                temp = s[j];
+                s[j] = s[j+1];
+                s[j+1] = temp;
+            }
+        }
+    }
+
+    // Display sorted records
+    cout<<"\n\nStudents Sorted Alphabetically:\n";
+
+    for(int i=0; i<n; i++)
+    {
+        s[i].display();
+    }
+
+    // Call Binary Search function
+    s[0].binary_search(s,n);
+
+    return 0;
+}
+
+
+
+
+
+
+
+

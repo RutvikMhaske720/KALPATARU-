@@ -1,683 +1,1940 @@
-#1a
+1.	Rotation
+
+
+#include<iostream>
+using namespace std;
+
+class rotation
+{
+    int arr[100], n, k;
+
+public:
+    rotation()
+    {
+        n = 0;
+        k = 0;
+
+        for(int i = 0; i < 100; i++)
+        {
+            arr[i] = 0;
+        }
+    }
+
+    void input()
+    {
+        cout<<"Enter the size of array :"<<endl;
+        cin>>n;
+
+        if(n <= 0 || n > 100)
+        {
+            cout<<"Invalid array size"<<endl;
+            n = 0;
+            return;
+        }
+
+        cout<<"Enter the elements :"<<endl;
+        for(int i = 0; i < n; i++)
+        {
+            cin>>arr[i];
+        }
+
+        cout<<"Enter the elements for rotation :"<<endl;
+        cin>>k;
+
+        if(k < 0)
+        {
+            cout<<"Invalid rotation count"<<endl;
+            k = 0;
+        }
+
+        k = k % n;
+    }
+
+    void display()
+    {
+        for(int i = 0; i < n; i++)
+        {
+            cout<<arr[i]<<" ";
+        }
+        cout<<endl;
+    }
+
+    void leftR()
+    {
+        if(n == 0)
+            return;
+        for(int i = 0; i < k; i++)
+        {
+            int temp = arr[0];
+
+            for(int j = 0; j < n-1; j++)
+            {
+                arr[j] = arr[j+1];
+            }
+
+            arr[n-1] = temp;
+        }
+        display();
+    }
+
+    void rightR()
+    {
+        if(n == 0)
+            return;
+        for(int i = 0; i < k; i++)
+        {
+            int temp = arr[n-1];
+
+            for(int j = n-1; j > 0; j--)
+            {
+                arr[j] = arr[j-1];
+            }
+
+            arr[0] = temp;
+        }
+        display();
+    }
+};
+
+int main()
+{
+    rotation s;
+    int choice;
+    do
+    {
+        cout<<"\n1. Left Rotation";
+        cout<<"\n2. Right Rotation";
+        cout<<"\n3. Exit"<<endl;
+
+        cout<<"Enter your choice :";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                s.input();
+                s.leftR();
+                break;
+
+            case 2:
+                s.input();
+                s.rightR();
+                break;
+
+            case 3:
+                break;
+
+            default:
+                cout<<"Invalid choice"<<endl;
+                break;
+        }
+
+    }while(choice != 3);
+
+    return 0;
+}
+
+
+
+
+
+2 matrix
+
+
+#include<iostream>
+using namespace std;
+
+class arr
+{
+    int a[10][10], r, c;
+
+public:
+
+    arr()
+    {
+        r = 0;
+        c = 0;
+    }
+
+    void input()
+    {
+        cout<<"Enter the number of rows :"<<endl;
+        cin>>r;
+
+        cout<<"Enter the number of columns :"<<endl;
+        cin>>c;
+
+        if(r <= 0 || r > 10 || c <= 0 || c > 10)
+        {
+            cout<<"Invalid matrix size"<<endl;
+            r = 0;
+            c = 0;
+            return;
+        }
+
+        cout<<"Enter the elements :"<<endl;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                cin>>a[i][j];
+            }
+        }
+    }
+
+    void display()
+    {
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                cout<<a[i][j]<<" ";
+            }
+            cout<<endl;
+        }
+        cout<<endl;
+    }
+
+    void addition(arr m1, arr m2)
+    {
+        if(m1.r == 0 || m2.r == 0)
+        {
+            cout<<"Invalid matrix"<<endl;
+            return;
+        }
+
+        if(m1.r != m2.r || m1.c != m2.c)
+        {
+            cout<<"Invalid matrix for addition"<<endl;
+            return;
+        }
+
+        r = m1.r;
+        c = m1.c;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                a[i][j] = m1.a[i][j] + m2.a[i][j];
+            }
+        }
+
+        display();
+    }
+
+    void mul(arr m1, arr m2)
+    {
+        if(m1.r == 0 || m2.r == 0)
+        {
+            cout<<"Invalid matrix"<<endl;
+            return;
+        }
+
+        if(m1.c != m2.r)
+        {
+            cout<<"Invalid matrix for multiplication"<<endl;
+            return;
+        }
+
+        r = m1.r;
+        c = m2.c;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                a[i][j] = 0;
+
+                for(int k = 0; k < m1.c; k++)
+                {
+                    a[i][j] += m1.a[i][k] * m2.a[k][j];
+                }
+            }
+        }
+
+        display();
+    }
+};
+
+int main()
+{
+    arr m1, m2, result;
+    int choice;
+
+    do
+    {
+        cout<<"\n1. Addition";
+        cout<<"\n2. Multiplication";
+        cout<<"\n3. Exit"<<endl;
+
+        cout<<"Enter your choice :";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                cout<<"Enter the 1st matrix :"<<endl;
+                m1.input();
+
+                cout<<"Enter the 2nd matrix :"<<endl;
+                m2.input();
+
+                result.addition(m1, m2);
+                break;
+            case 2:
+                cout<<"Enter the 1st matrix :"<<endl;
+                m1.input();
+
+                cout<<"Enter the 2nd matrix :"<<endl;
+                m2.input();
+
+                result.mul(m1, m2);
+                break;
+            case 3:
+                break;
+
+            default:
+                cout<<"Invalid choice"<<endl;
+        }
+
+    }while(choice != 3);
+    return 0;
+}
+
+
+
+
+
+
+3 polynomial
+
+
+
+#include<iostream>
+using namespace std;
+
+class node
+{
+public:
+    int coeff, pow;
+    node *next;
+
+    node(int c, int p)
+    {
+        coeff = c;
+        pow = p;
+        next = NULL;
+    }
+};
+
+class Polynomial
+{
+    node *head;
+
+public:
+
+    Polynomial()
+    {
+        head = NULL;
+    }
+
+    void insert(int c, int p)
+    {
+        node *temp = new node(c,p);
+
+        if(head == NULL)
+            head = temp;
+        else
+        {
+            node *t = head;
+
+            while(t->next != NULL)
+                t = t->next;
+
+            t->next = temp;
+        }
+    }
+
+    void input()
+    {
+        int n,c,p;
+
+        cout<<"Enter number of terms: ";
+        cin>>n;
+
+        for(int i=0; i<n; i++)
+        {
+            cout<<"Enter coefficient and power: ";
+            cin>>c>>p;
+            insert(c,p);
+        }
+    }
+
+    void add(Polynomial p1, Polynomial p2)
+    {
+        node *a = p1.head;
+        node *b = p2.head;
+
+        while(a != NULL && b != NULL)
+        {
+            if(a->pow == b->pow)
+            {
+                insert(a->coeff + b->coeff, a->pow);
+                a = a->next;
+                b = b->next;
+            }
+            else if(a->pow > b->pow)
+            {
+                insert(a->coeff, a->pow);
+                a = a->next;
+            }
+            else
+            {
+                insert(b->coeff, b->pow);
+                b = b->next;
+            }
+        }
+
+        while(a != NULL)
+        {
+            insert(a->coeff, a->pow);
+            a = a->next;
+        }
+
+        while(b != NULL)
+        {
+            insert(b->coeff, b->pow);
+            b = b->next;
+        }
+    }
+
+    void display()
+    {
+        node *t = head;
+
+        while(t != NULL)
+        {
+            cout<<t->coeff<<"x^"<<t->pow;
+
+            if(t->next != NULL)
+                cout<<" + ";
+
+            t = t->next;
+        }
+
+        cout<<endl;
+    }
+};
+
+int main()
+{
+    Polynomial p1,p2,p3;
+
+    cout<<"Enter first polynomial:\n";
+    p1.input();
+
+    cout<<"Enter second polynomial:\n";
+    p2.input();
+
+    cout<<"\nFirst polynomial: ";
+    p1.display();
+
+    cout<<"Second polynomial: ";
+    p2.display();
+
+    p3.add(p1,p2);
+
+    cout<<"Addition: ";
+    p3.display();
+
+    return 0;
+}
+
+
+
+
+4 merge and sort linked list
+
+
+
+#include<iostream>
+using namespace std;
+
+class node
+{
+public:
+    int data;
+    node *prev, *next;
+
+    node(int x)
+    {
+        data = x;
+        prev = next = NULL;
+    }
+};
+
+class DLL
+{
+    node *head;
+
+public:
+
+    DLL()
+    {
+        head = NULL;
+    }
+
+    void insert(int x)
+    {
+        node *temp = new node(x);
+
+        if(head == NULL)
+            head = temp;
+        else
+        {
+            node *t = head;
+
+            while(t->next != NULL)
+                t = t->next;
+
+            t->next = temp;
+            temp->prev = t;
+        }
+    }
+
+    void input()
+    {
+        int n, x;
+
+        cout<<"Enter number of nodes: ";
+        cin>>n;
+
+        for(int i=0; i<n; i++)
+        {
+            cout<<"Enter data: ";
+            cin>>x;
+            insert(x);
+        }
+    }
+
+    void merge(DLL l1, DLL l2)
+    {
+        node *a = l1.head;
+        node *b = l2.head;
+
+        while(a != NULL || b != NULL)
+        {
+            if(a != NULL)
+            {
+                insert(a->data);
+                a = a->next;
+            }
+
+            if(b != NULL)
+            {
+                insert(b->data);
+                b = b->next;
+            }
+        }
+    }
+
+    void sort()
+    {
+        node *i, *j;
+        int temp;
+
+        for(i = head; i != NULL; i = i->next)
+        {
+            for(j = i->next; j != NULL; j = j->next)
+            {
+                if(i->data > j->data)
+                {
+                    temp = i->data;
+                    i->data = j->data;
+                    j->data = temp;
+                }
+            }
+        }
+    }
+
+    void display()
+    {
+        node *t = head;
+
+        while(t != NULL)
+        {
+            cout<<t->data<<" ";
+            t = t->next;
+        }
+
+        cout<<endl;
+    }
+};
+
+int main()
+{
+    DLL l1, l2, l3;
+
+    cout<<"Enter first linked list:\n";
+    l1.input();
+
+    cout<<"Enter second linked list:\n";
+    l2.input();
+
+    cout<<"\nFirst linked list: ";
+    l1.display();
+
+    cout<<"Second linked list: ";
+    l2.display();
+
+    l3.merge(l1,l2);
+
+    cout<<"\nAfter alternate merging: ";
+    l3.display();
+
+    l3.sort();
+
+    cout<<"After sorting: ";
+    l3.display();
+
+    return 0;
+}
+
+
+
+
+
+
+5 railway reservation
+
+
+
+#include<iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int seat;
+    string name;
+    Node *next;
+
+    Node(int s, string n)
+    {
+        seat = s;
+        name = n;
+        next = NULL;
+    }
+};
+
+class Railway
+{
+    Node *head;
+    int count;
+
+public:
+
+    Railway()
+    {
+        head = NULL;
+        count = 0;
+    }
+
+    // Book Ticket
+    void book(int s, string n)
+    {
+        if(count == 5)
+        {
+            cout<<"All seats booked!"<<endl;
+            return;
+        }
+
+        Node *temp = head;
+
+        if(head != NULL)
+        {
+            do
+            {
+                if(temp->seat == s)
+                {
+                    cout<<"Seat already booked!"<<endl;
+                    return;
+                }
+
+                temp = temp->next;
+
+            }while(temp != head);
+        }
+
+        Node *newNode = new Node(s,n);
+
+        if(head == NULL)
+        {
+            head = newNode;
+            newNode->next = head;
+        }
+        else
+        {
+            temp = head;
+
+            while(temp->next != head)
+                temp = temp->next;
+
+            temp->next = newNode;
+            newNode->next = head;
+        }
+
+        count++;
+
+        cout<<"Ticket booked!"<<endl;
+    }
+
+    // Cancel Ticket
+    void cancel()
+    {
+        if(head == NULL)
+        {
+            cout<<"No tickets booked!"<<endl;
+            return;
+        }
+
+        int s;
+        cout<<"Enter seat number: ";
+        cin>>s;
+
+        Node *temp = head;
+        Node *prev = NULL;
+
+        do
+        {
+            if(temp->seat == s)
+            {
+                if(temp == head)
+                {
+                    if(head->next == head)
+                        head = NULL;
+                    else
+                    {
+                        Node *last = head;
+
+                        while(last->next != head)
+                            last = last->next;
+
+                        head = head->next;
+                        last->next = head;
+                    }
+                }
+                else
+                    prev->next = temp->next;
+
+                delete temp;
+                count--;
+
+                cout<<"Ticket cancelled!"<<endl;
+                return;
+            }
 
+            prev = temp;
+            temp = temp->next;
 
+        }while(temp != head);
 
-A = [[2, 3], [4, 5]]
-B = [[1, 0], [2, 1]]
+        cout<<"Seat not found!"<<endl;
+    }
 
+    // Display Tickets
+    void display()
+    {
+        if(head == NULL)
+        {
+            cout<<"No tickets booked!"<<endl;
+            return;
+        }
 
-def addition(A, B):
-    return [[A[i][j] + B[i][j] for j in range(2)] for i in range(2)]
+        Node *temp = head;
 
+        cout<<"\nBooked Tickets:\n";
 
-def multiplication(A, B):
-    C = [[0, 0], [0, 0]]
+        do
+        {
+            cout<<temp->seat<<"  "<<temp->name<<endl;
+            temp = temp->next;
 
-    for i in range(2):
-        for j in range(2):
-            for k in range(2):
-                C[i][j] += A[i][k] * B[k][j]
+        }while(temp != head);
+    }
+};
 
-    return C
+int main()
+{
+    Railway r;
 
+    int n, s, choice;
+    string name;
 
-def scalar(A, n):
-    return [[A[i][j] * n for j in range(2)] for i in range(2)]
+    cout<<"Enter number of passengers (1-5): ";
+    cin>>n;
+
+    if(n < 1 || n > 5)
+    {
+        cout<<"Invalid number!";
+        return 0;
+    }
+
+    for(int i = 0; i < n; i++)
+    {
+        cout<<"Enter seat number: ";
+        cin>>s;
+
+        cout<<"Enter passenger name: ";
+        cin>>name;
+
+        r.book(s,name);
+    }
+
+    do
+    {
+        cout<<"\n1. Cancel Ticket";
+        cout<<"\n2. Display Tickets";
+        cout<<"\n3. Exit";
+
+        cout<<"\nEnter choice: ";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                r.cancel();
+                break;
+
+            case 2:
+                r.display();
+                break;
+
+            case 3:
+                cout<<"Thank You!";
+                break;
+
+            default:
+                cout<<"Invalid choice!";
+        }
+
+    }while(choice != 3);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+6  8 queens 
+
+
+
+
+#include<iostream>
+#include<cstdlib>
+using namespace std;
+
+class Stack
+{
+    int a[8], top;
+
+public:
+
+    Stack()
+    {
+        top = -1;
+    }
+
+    void push(int x)
+    {
+        if(top == 7)
+            cout<<"Stack Overflow";
+        else
+            a[++top] = x;
+    }
 
+    void pop()
+    {
+        if(top == -1)
+            cout<<"Stack Underflow";
+        else
+            top--;
+    }
 
-print("Matrix A:", A)
-print("Matrix B:", B)
-print("Addition:", addition(A, B))
-print("Multiplication:", multiplication(A, B))
-print("Scalar Multiplication:", scalar(A, 3))
+    int peek()
+    {
+        if(top == -1)
+            return -1;
+        else
+            return a[top];
+    }
+
+    bool safe(int row, int col)
+    {
+        for(int i=0; i<row; i++)
+        {
+            if(a[i] == col ||
+               abs(a[i]-col) == abs(i-row))
+                return false;
+        }
 
+        return true;
+    }
 
+    bool solve(int row)
+    {
+        if(row == 8)
+            return true;
+        else
+        {
+            for(int col=0; col<8; col++)
+            {
+                if(safe(row,col))
+                {
+                    push(col);
 
-#1b
+                    if(solve(row+1))
+                        return true;
+                    else
+                        pop();
+                }
+            }
+        }
 
+        return false;
+    }
 
+    void display()
+    {
+        for(int i=0; i<8; i++)
+        {
+            for(int j=0; j<8; j++)
+            {
+                if(a[i] == j)
+                    cout<<"Q ";
+                else
+                    cout<<". ";
+            }
 
-import numpy as np
+            cout<<endl;
+        }
+    }
+};
 
+int main()
+{
+    Stack s;
 
-A = np.array([[4, 1, 0],
-              [2, 3, 0],
-              [0, 0, 5]], dtype=float)
+    if(s.solve(0))
+    {
+        cout<<"Solution of 8 Queens:\n";
+        cout<<"Stack top element: "<<s.peek()<<endl;
+        s.display();
+    }
+    else
+        cout<<"No solution found!";
 
+    return 0;
+}
 
-values, vectors = np.linalg.eig(A)
 
-print("Original Matrix A:")
-print(A)
 
-print("\nEigenvalues:")
-print(values)
 
-print("\nEigenvectors:")
-print(vectors)
 
 
-P = vectors
-D = np.diag(values)
-P_inv = np.linalg.inv(P)
 
-print("\nDiagonal Matrix D:")
-print(D)
 
 
-print("\nReconstructed Matrix (P * D * P inverse):")
-print(np.round(P @ D @ P_inv, 2))
+7 tower of hanoi
 
-A1 = np.linalg.matrix_power(A, 5)
 
 
-A2 = P @ np.diag(values**5) @ P_inv
+#include <iostream>
+using namespace std;
 
-print("\nA^5 using Direct Method:")
-print(np.round(A1, 2))
+class Tower
+{
+public:
+    Tower()
+    {
+    }
 
-print("\nA^5 using Diagonalization:")
-print(np.round(A2.real, 2))
+    void solve(int n, char source, char aux, char dest)
+    {
+        if(n == 1)
+        {
+            cout << "Move disk 1 from " << source << " to " << dest << endl;
+            return;
+        }
 
+        solve(n-1, source, dest, aux);
 
+        cout << "Move disk " << n << " from "
+             << source << " to " << dest << endl;
 
+        solve(n-1, aux, source, dest);
+    }
+};
 
+int main()
+{
+    int n;
 
-#2a
+    cout << "Enter number of disks: ";
+    cin >> n;
 
+    if(n <= 0)
+    {
+        cout << "Invalid number of disks";
+        return 0;
+    }
 
+    Tower t;
+    t.solve(n, 'A', 'B', 'C');
 
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import binom, norm
+    return 0;
+}
 
 
-n = 10
-p = 0.4
 
-k = np.arange(11)
-y = binom.pmf(k, n, p)
 
-print("Binomial Distribution:")
-for i in range(11):
-    print("P(X =", i, ") =", round(y[i], 4))
 
-data = np.random.binomial(n, p, 10000)
 
-print("\nTheoretical mean:", n*p)
-print("Simulated mean:", round(np.mean(data), 4))
-print("Theoretical variance:", n*p*(1-p))
-print("Simulated variance:", round(np.var(data), 4))
 
+8 priority queue
 
-x = np.linspace(-4, 4, 400)
-z = norm.pdf(x, 0, 1)
 
-prob = norm.cdf(1) - norm.cdf(-1)
 
-print("\nNormal Distribution:")
-print("P(-1 < X < 1):", round(prob, 4))
+#include<iostream>
+#include<string>
+using namespace std;
 
+class PriorityQueue
+{
+    int id[5], priority[5], n;
+    string name[5];
+
+public:
+    PriorityQueue()
+    {
+        n = 0;
+    }
+
+    void enqueue(int x, string s, int p)
+    {
+        if(n == 5)
+            cout<<"Queue Overflow"<<endl;
+
+        else
+        {
+            int i = n-1;
+
+            while(i >= 0 && priority[i] > p)
+            {
+                id[i+1] = id[i];
+                name[i+1] = name[i];
+                priority[i+1] = priority[i];
+                i--;
+            }
 
-plt.subplot(1, 2, 1)
-plt.bar(k, y)
-plt.title("Binomial Distribution")
-plt.xlabel("Successes")
-plt.ylabel("Probability")
+            id[i+1] = x;
+            name[i+1] = s;
+            priority[i+1] = p;
 
-plt.subplot(1, 2, 2)
-plt.plot(x, z)
-plt.fill_between(x, z, where=(x >= -1) & (x <= 1), alpha=0.3)
-plt.title("Normal Distribution")
-plt.xlabel("X")
-plt.ylabel("Density")
+            n++;
 
-plt.tight_layout()
-plt.show()
+            cout<<"Patient Added Successfully"<<endl;
+        }
+    }
 
+    void dequeue()
+    {
+        if(n == 0)
+            cout<<"Queue Underflow"<<endl;
+
+        else
+        {
+            cout<<"Treated Patient: "<<name[0]<<endl;
+            cout<<"Patient ID: "<<id[0]<<endl;
 
+            for(int i = 0; i < n-1; i++)
+            {
+                id[i] = id[i+1];
+                name[i] = name[i+1];
+                priority[i] = priority[i+1];
+            }
 
+            n--;
+        }
+    }
 
+    void peek()
+    {
+        if(n == 0)
+            cout<<"Queue is Empty"<<endl;
 
-#2c
+        else
+        {
+            cout<<"Next Patient: "<<name[0]<<endl;
+            cout<<"Patient ID: "<<id[0]<<endl;
+            cout<<"Priority: "<<priority[0]<<endl;
+        }
+    }
 
+    void display()
+    {
+        if(n == 0)
+            cout<<"Queue is Empty"<<endl;
 
+        else
+        {
+            cout<<"Patient ID\tName\t\tPriority"<<endl;
 
+            for(int i = 0; i < n; i++)
+            {
+                cout<<id[i]<<"\t\t";
+                cout<<name[i]<<"\t\t";
+                cout<<priority[i]<<endl;
+            }
+        }
+    }
+};
 
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import norm
+int main()
+{
+    PriorityQueue q;
+    int ch, id, p;
+    string name;
 
+    do
+    {
+        cout<<"\n1. Enqueue";
+        cout<<"\n2. Dequeue";
+        cout<<"\n3. Peek";
+        cout<<"\n4. Display";
+        cout<<"\n5. Exit";
 
-pop = np.random.uniform(0, 1, 100000)
+        cout<<"\nEnter Choice: ";
+        cin>>ch;
 
+        switch(ch)
+        {
+            case 1:
+                cout<<"Enter Patient ID: ";
+                cin>>id;
 
-means = []
-for i in range(1000):
-    sample = np.random.choice(pop, 30)
-    means.append(np.mean(sample))
+                cout<<"Enter Patient Name: ";
+                cin>>name;
 
+                cout<<"Enter Priority: ";
+                cin>>p;
 
-m = np.mean(means) 
-s = np.std(means) 
-se = np.std(pop) / np.sqrt(30) 
+                q.enqueue(id, name, p);
+                break;
 
+            case 2:
+                q.dequeue();
+                break;
 
-print(len(means))
+            case 3:
+                q.peek();
+                break;
 
+            case 4:
+                q.display();
+                break;
 
-print("Population mean: ",round(np.mean(pop),4))
-print("Population std dev:     ",round(np.std(pop),4))    
-print("Mean of 1000 sample means:  ",round(m,4))
-print("Std dev of 1000 sample means: ",round(s,4))
-print("Theoretical standard error: ",round(se,4))
+            case 5:
+                cout<<"Program Ended";
+                break;
 
+            default:
+                cout<<"Invalid Choice";
+                break;
+        }
 
-x = np.linspace(min(means), max(means), 500)
+    }while(ch != 5);
 
-plt.hist(means, bins=30, density=True, alpha=0.6,
-         color="skyblue", edgecolor="white",
-         label="Sampling distribution of the mean (simulated)")
+    return 0;
+}
 
-plt.plot(x, norm.pdf(x, m, s), "r", linewidth=2,
-         label="Normal curve predicted by CLT")
 
-plt.title("Central Limit Theorem: Uniform population -> Normal sampling distribution")
-plt.xlabel("Sample mean")
-plt.ylabel("Density")
-plt.legend()
-plt.grid(alpha=0.3)
-plt.show()
+
+
 
 
+9 fcfs and sjf
 
 
 
 
 
+#include<iostream>
+using namespace std;
 
+class Scheduling
+{
+    int bt[10], n;
+    int q[10], front, rear;
 
-#3a
+public:
 
+    Scheduling()
+    {
+        n = 0;
+        front = -1;
+        rear = -1;
+    }
 
+    // Input
+    void input()
+    {
+        cout<<"Enter number of processes: ";
+        cin>>n;
 
+        if(n <= 0 || n > 10)
+        {
+            cout<<"Invalid number of processes!";
+            n = 0;
+            return;
+        }
 
-import numpy as np
-from scipy.stats import norm
+        for(int i = 0; i < n; i++)
+        {
+            cout<<"Enter burst time of P"<<i+1<<": ";
+            cin>>bt[i];
 
-def z_test(data, mu):
-    n = len(data)
-    x = np.mean(data)
-    s = np.std(data, ddof=1)
+            if(bt[i] <= 0)
+            {
+                cout<<"Invalid burst time!";
+                n = 0;
+                return;
+            }
+        }
+    }
 
-    z = (x - mu) / (s / np.sqrt(n))
-    p = 2 * (1 - norm.cdf(abs(z)))
+    // Enqueue
+    void enqueue(int x)
+    {
+        if(rear == 9)
+        {
+            cout<<"Queue Overflow!"<<endl;
+        }
+        else
+        {
+            if(front == -1)
+                front = 0;
+
+            rear++;
+            q[rear] = x;
+        }
+    }
+
+    // Dequeue
+    int dequeue()
+    {
+        if(front == -1 || front > rear)
+        {
+            cout<<"Queue Underflow!"<<endl;
+            return -1;
+        }
+
+        int x = q[front];
+
+        if(front == rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+        else
+        {
+            front++;
+        }
+
+        return x;
+    }
+
+    // FCFS Scheduling
+    void FCFS()
+    {
+        int wt[10], tat[10];
+        int time = 0;
+        int totalWT = 0, totalTAT = 0;
+
+        front = -1;
+        rear = -1;
+
+        for(int i = 0; i < n; i++)
+            enqueue(i);
+
+        cout<<"\n--- FCFS Scheduling ---\n";
+        cout<<"Process\tBT\tWT\tTAT\n";
+
+        while(front != -1)
+        {
+            int i = dequeue();
+
+            if(i == -1)
+                break;
+
+            wt[i] = time;
+            tat[i] = wt[i] + bt[i];
+
+            time = time + bt[i];
+
+            totalWT += wt[i];
+            totalTAT += tat[i];
 
-    print("n                  :", n)
-    print("Sample Mean        :", round(x, 4))
-    print("Hypothesized Mean  :", mu)
-    print("Z-statistic        :", round(z, 4))
-    print("p-value            :", round(p, 6))
-    print("alpha              :", 0.05)
+            cout<<"P"<<i+1<<"\t"
+                <<bt[i]<<"\t"
+                <<wt[i]<<"\t"
+                <<tat[i]<<endl;
+        }
 
-    if p <= 0.05:
-        print("Conclusion         : Reject H0")
-        print("\nWe REJECT the claim that mean fill volume is 50 ml.")
-    else:
-        print("Conclusion         : Fail to Reject H0")
-        print("\nWe DO NOT REJECT the claim that mean fill volume is 50 ml.")
+        cout<<"Average WT: "<<(float)totalWT/n<<endl;
+        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
+    }
 
+    // SJF Non-Preemptive
+    void SJF()
+    {
+        int b[10], p[10];
+        int wt[10], tat[10];
 
-np.random.seed(1)
-data = np.random.normal(50.6, 2.0, 40)
+        int time = 0;
+        int totalWT = 0, totalTAT = 0;
 
-z_test(data, 50)
+        front = -1;
+        rear = -1;
 
+        // Copy data
+        for(int i = 0; i < n; i++)
+        {
+            b[i] = bt[i];
+            p[i] = i;
+        }
 
+        // Sort burst time
+        for(int i = 0; i < n-1; i++)
+        {
+            for(int j = 0; j < n-i-1; j++)
+            {
+                if(b[j] > b[j+1])
+                {
+                    int temp = b[j];
+                    b[j] = b[j+1];
+                    b[j+1] = temp;
 
+                    temp = p[j];
+                    p[j] = p[j+1];
+                    p[j+1] = temp;
+                }
+            }
+        }
 
+        // Insert sorted processes into queue
+        for(int i = 0; i < n; i++)
+            enqueue(p[i]);
 
+        cout<<"\n--- SJF Non-Preemptive ---\n";
+        cout<<"Process\tBT\tWT\tTAT\n";
 
-#3d
+        while(front != -1)
+        {
+            int i = dequeue();
 
+            if(i == -1)
+                break;
 
+            wt[i] = time;
+            tat[i] = wt[i] + bt[i];
 
+            time = time + bt[i];
 
+            totalWT += wt[i];
+            totalTAT += tat[i];
 
-import numpy as np
-from scipy.stats import f
+            cout<<"P"<<i+1<<"\t"
+                <<bt[i]<<"\t"
+                <<wt[i]<<"\t"
+                <<tat[i]<<endl;
+        }
 
-def f_test(A, B):
-    v1 = np.var(A, ddof=1)
-    v2 = np.var(B, ddof=1)
+        cout<<"Average WT: "<<(float)totalWT/n<<endl;
+        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
+    }
+};
 
-    n1 = len(A)
-    n2 = len(B)
+int main()
+{
+    Scheduling s;
 
-    if v1 >= v2:
-        F = v1 / v2
-        df1 = n1 - 1
-        df2 = n2 - 1
-    else:
-        F = v2 / v1
-        df1 = n2 - 1
-        df2 = n1 - 1
+    s.input();
 
-    p = 2 * min(f.cdf(F, df1, df2), 1 - f.cdf(F, df1, df2))
-    critical = f.ppf(0.975, df1, df2)
+    if(s.input, true)
+    {
+        // No operation
+    }
 
-    print("Variance 1       :", round(v1, 4))
-    print("Variance 2       :", round(v2, 4))
-    print("F-statistic      :", round(F, 4))
-    print("df1, df2         :", (df1, df2))
-    print("Critical F       :", round(critical, 4))
-    print("p-value          :", round(p, 6))
+    s.FCFS();
+    s.SJF();
 
-    if F > critical:
-        print("Conclusion       : Reject H0 (variances differ)")
-    else:
-        print("Conclusion       : Fail to Reject H0 (variances equal)")
+    return 0;
+}
 
 
-A = [10.2, 9.8, 10.5, 10.1, 9.9, 10.3, 10.0]
-B = [9.5, 10.6, 9.2, 10.8, 9.4, 10.9, 9.1]
 
-f_test(A, B)
 
 
 
 
+10 palindrome
 
 
 
+#include<iostream>
+#include<string>
+using namespace std;
 
-#4b
+class Deque
+{
+    char a[100];
+    int front, rear;
 
+public:
+    Deque()
+    {
+        front = -1;
+        rear = -1;
+    }
 
+    void insertRear(char x)
+    {
+        if(rear == 99)
+        {
+            cout<<"Deque Overflow"<<endl;
+            return;
+        }
+        else
+        {
+            if(front == -1)
+                front = 0;
 
+            a[++rear] = x;
+        }
+    }
 
+    bool checkPalindrome(string s)
+    {
+        if(s.length() > 100)
+            return false;
 
-import numpy as np
-import matplotlib.pyplot as plt
+        if(s.length() == 0)
+            return true;    
 
+        for(int i = 0; i < s.length(); i++)
+        {
+            insertRear(s[i]);
+        }
 
-def validate(P):
-    if P.shape[0] != P.shape[1] or not np.allclose(P.sum(axis=1), 1):
-        raise ValueError("Invalid Matrix")
-    return P
+        while(front < rear)
+        {
+            if(a[front] != a[rear])
+                return false;
+            else
+            {
+                front++;
+                rear--;
+            }
+        }
 
+        return true;
+    }
+};
 
-def transition(P, n):
-    return np.linalg.matrix_power(validate(P), n)
+int main()
+{
+    Deque d;
+    string s;
 
+    cout<<"Enter a string: ";
+    cin>>s;
 
-P = np.array([
-    [0.7, 0.2, 0.1],
-    [0.1, 0.6, 0.3],
-    [0.4, 0.2, 0.4]
-])
+    if(d.checkPalindrome(s))
+        cout<<"String is Palindrome";
+    else
+        cout<<"String is Not Palindrome";
 
-names = ["Sunny", "Cloudy", "Rainy"]
+    return 0;
+}
 
 
-for n in [1, 2, 5, 10, 20]:
-    print("\nP^", n, ":\n", np.round(transition(P, n), 4))
 
 
-for i in range(3):
-    values = [transition(P, n)[0][i] for n in range(1, 21)]
-    plt.plot(range(1, 21), values, marker="o", label=names[i])
 
-plt.xlabel("Steps")
-plt.ylabel("Probability")
-plt.title("Transition Probability from Sunny")
-plt.legend()
-plt.grid()
-plt.show()
 
+11 sentinel search
 
 
 
 
+#include<iostream>
+#include<string>
+using namespace std;
 
-#4d
+class PhoneBook
+{
+    string name[50], mobile[50];
+    int n;
 
+public:
 
+    PhoneBook()
+    {
+        n = 0;
+    }
 
+    int sentinelSearch(string key)
+    {
+        if(n == 0)
+            return -1;
 
+        string last = name[n-1];
 
-import numpy as np
+        name[n-1] = key;
 
-# Historical Weather Data
-weather = [
-    "Sunny", "Cloudy", "Rainy", "Rainy",
-    "Cloudy", "Sunny", "Cloudy", "Rainy",
-    "Sunny", "Sunny", "Cloudy", "Rainy",
-    "Rainy", "Cloudy", "Sunny", "Cloudy"
-]
+        int i = 0;
 
+        while(name[i] != key)
+        {
+            i++;
+        }
 
-counts = {}
+        name[n-1] = last;
 
-for i in range(2, len(weather)):
-    pair = (weather[i-2], weather[i-1])
-    next_state = weather[i]
+        if(i < n-1 || last == key)
+            return i;
+        else
+            return -1;
+    }
 
-    if pair not in counts:
-        counts[pair] = {}
+    void insertFriend(string x, string m)
+    {
+        if(n == 50)
+            cout<<"Phone Book is Full"<<endl;
+        else if(sentinelSearch(x) != -1)
+            cout<<"Friend Already Exists"<<endl;
+        else
+        {
+            int i = n-1;
 
-    if next_state not in counts[pair]:
-        counts[pair][next_state] = 0
+            while(i >= 0 && name[i] > x)
+            {
+                name[i+1] = name[i];
+                mobile[i+1] = mobile[i];
+                i--;
+            }
 
-    counts[pair][next_state] += 1
+            name[i+1] = x;
+            mobile[i+1] = m;
 
+            n++;
 
-print("Learned transition probabilities:")
+            cout<<"Friend Added Successfully"<<endl;
+        }
+    }
 
-for pair, states in counts.items():
-    total = sum(states.values())
-    print("\n", pair, "->")
+    void searchFriend(string x)
+    {
+        int pos = sentinelSearch(x);
 
-    for state, count in states.items():
-        p = count / total
-        print(" ", state, ":", round(p * 100, 2), "%")
+        if(pos == -1)
+            cout<<"Friend Not Found"<<endl;
+        else
+        {
+            cout<<"Friend Found"<<endl;
+            cout<<"Name: "<<name[pos]<<endl;
+            cout<<"Mobile: "<<mobile[pos]<<endl;
+        }
+    }
 
+    void display()
+    {
+        if(n == 0)
+            cout<<"Phone Book is Empty"<<endl;
+        else
+        {
+            cout<<"\nName\t\tMobile Number\n";
 
-current = (weather[-2], weather[-1])
+            for(int i=0; i<n; i++)
+            {
+                cout<<name[i]<<"\t\t"<<mobile[i]<<endl;
+            }
+        }
+    }
+};
 
-if current in counts:
-    states = list(counts[current].keys())
-    total = sum(counts[current].values())
+int main()
+{
+    PhoneBook p;
+    int ch;
+    string x, m;
 
-    probabilities = [counts[current][s] / total for s in states]
+    do
+    {
+        cout<<"\n1. Insert Friend";
+        cout<<"\n2. Search Friend";
+        cout<<"\n3. Display Phone Book";
+        cout<<"\n4. Exit";
 
-    rng = np.random.default_rng(42)
-    prediction = rng.choice(states, p=probabilities)
+        cout<<"\nEnter Choice: ";
+        cin>>ch;
 
-    print("\nPrevious two states:", current)
-    print("Predicted next state:", prediction)
-else:
-    print("Insufficient data for this pair.")
+        switch(ch)
+        {
+            case 1:
+                cout<<"Enter Friend Name: ";
+                cin>>x;
 
+                cout<<"Enter Mobile Number: ";
+                cin>>m;
 
+                p.insertFriend(x,m);
+                break;
 
+            case 2:
+                cout<<"Enter Name to Search: ";
+                cin>>x;
 
+                p.searchFriend(x);
+                break;
 
+            case 3:
+                p.display();
+                break;
+
+            case 4:
+                cout<<"Program Ended";
+                break;
+
+            default:
+                cout<<"Invalid Choice";
+        }
+
+    }while(ch != 4);
+
+    return 0;
+}
+
+
+
+
+
 
+12 merge sort
 
 
 
-#5a
 
+#include<iostream>
+using namespace std;
 
+class MergeSort
+{
+    float a[50], temp[50];
+    int n;
+public:
 
+    MergeSort()
+    {
+        n = 0;
+    }
 
+    void input()
+    {
+        cout<<"Enter number of students: ";
+        cin>>n;
+        if(n <= 0 || n > 50)
+        {
+            cout<<"Invalid number of students"<<endl;
+            n = 0;
+        }
+        else
+        {
+            for(int i=0; i<n; i++)
+            {
+                cout<<"Enter percentage of student "<<i+1<<": ";
+                cin>>a[i];
+            }
+        }
+    }
 
+    void merge(int low, int mid, int high)
+    {
+        int i = low;
+        int j = mid+1;
+        int k = low;
 
+        while(i <= mid && j <= high)
+        {
+            if(a[i] <= a[j])
+                temp[k++] = a[i++];
+            else
+                temp[k++] = a[j++];
+        }
 
-import numpy as np
-import matplotlib.pyplot as plt
+        while(i <= mid)
+            temp[k++] = a[i++];
+        while(j <= high)
+            temp[k++] = a[j++];
+        for(int i=low; i<=high; i++)
+            a[i] = temp[i];
+    }
 
+    void sort(int low, int high)
+    {
+        if(low < high)
+        {
+            int mid = (low+high)/2;
+            sort(low, mid);
+            sort(mid+1, high);
+            merge(low, mid, high);
+        }
+    }
 
-x = [2, 4, 6, 8, 10, 3, 7, 5, 9, 1]
-y = [50, 60, 68, 82, 90, 55, 75, 65, 88, 40]
+    void display()
+    {
+        if(n == 0)
+            cout<<"No data available"<<endl;
+        else
+        {
+            cout<<"\nPercentages in Ascending Order:\n";
+            for(int i=0; i<n; i++)
+                cout<<a[i]<<" "; 
+            cout<<endl;
+        }
+    }
 
+    void performSort()
+    {
+        if(n > 0)
+            sort(0, n-1);
+    }
+};
 
-x_mean = np.mean(x)
-y_mean = np.mean(y)
+int main()
+{
+    MergeSort m;
 
+    m.input();
 
-a = np.sum((np.array(x) - x_mean) * (np.array(y) - y_mean))
-b = np.sqrt(np.sum((np.array(x) - x_mean)**2))
-c = np.sqrt(np.sum((np.array(y) - y_mean)**2))
+    m.performSort();
 
-r = a / (b * c)
+    m.display();
 
-print("Pearson correlation coefficient:", round(r, 4))
+    return 0;
+}
 
-if r > 0.7:
-    print("Interpretation: strong positive")
-elif r > 0.3:
-    print("Interpretation: moderate positive")
-elif r > -0.3:
-    print("Interpretation: weak/no linear")
-elif r > -0.7:
-    print("Interpretation: moderate negative")
-else:
-    print("Interpretation: strong negative")
 
 
-m, c = np.polyfit(x, y, 1)
 
-plt.scatter(x, y, color="teal", label="Data points")
-plt.plot(x, np.array(x)*m + c, "r--", label="Best-fit line")
 
-plt.title(f"Hours Studied vs Marks Obtained (r = {r:.3f})")
-plt.xlabel("Hours Studied")
-plt.ylabel("Marks Obtained")
-plt.legend()
-plt.grid()
-plt.show()
 
+13 hash linked list 
 
 
 
 
+#include<iostream>
+using namespace std;
 
-#5d
+class Node
+{
+public:
+    int data;
+    Node *next;
 
+    Node()
+    {
+        data = 0;
+        next = NULL;
+    }
+};
 
+class HashTable
+{
+    Node *table[12];
 
+public:
 
+    // Default Constructor
+    HashTable()
+    {
+        for(int i = 0; i < 12; i++)
+        {
+            table[i] = NULL;
+        }
+    }
 
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error, r2_score
+    void insert(int key)
+    {
+        int index = key % 12;
 
+        Node *newNode = new Node;
+        newNode->data = key;
 
-np.random.seed(42)
-n = 120
+        // Insert at beginning
+        newNode->next = table[index];
+        table[index] = newNode;
+    }
 
-size = np.random.randint(500, 4000, n)
-bedrooms = np.random.randint(1, 6, n)
-bathrooms = np.random.randint(1, 4, n)
-distance = np.random.randint(1, 30, n)
+    void display()
+    {
+        cout<<"\nHash Table:\n";
 
-price = 3000*bedrooms + 5000*bathrooms + 200*size - 1500*distance + np.random.randint(-10000, 10000, n)
+        for(int i = 0; i < 12; i++)
+        {
+            cout<<i<<" -> ";
 
-data = pd.DataFrame({
-    "Size_sqft": size,
-    "Bedrooms": bedrooms,
-    "Bathrooms": bathrooms,
-    "Distance_km": distance,
-    "Price": price
-})
+            Node *temp = table[i];
 
-print("Sample Dataset:")
-print(data.head())
+            while(temp != NULL)
+            {
+                cout<<temp->data<<" -> ";
+                temp = temp->next;
+            }
 
+            cout<<"NULL"<<endl;
+        }
+    }
+};
 
-X = data[["Size_sqft", "Bedrooms", "Bathrooms", "Distance_km"]]
-y = data["Price"]
+int main()
+{
+    HashTable h;
 
+    int a[12] = {10, 5, 4, 14, 15, 20,
+                 1, 11, 6, 16, 36, 28};
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+    for(int i = 0; i < 12; i++)
+    {
+        h.insert(a[i]);
+    }
 
+    h.display();
 
-model = LinearRegression()
-model.fit(X_train, y_train)
+    return 0;
+}
 
 
-y_pred = model.predict(X_test)
 
 
-mse = mean_squared_error(y_test, y_pred)
-r2 = r2_score(y_test, y_pred)
 
-print("\nCoefficients:", np.round(model.coef_, 2))
-print("Intercept:", round(model.intercept_, 2))
-print("Mean Squared Error:", round(mse, 2))
-print("R2 Score:", round(r2, 4))
 
-print("\nRegression Equation:")
-print("Price =", round(model.intercept_, 2),
-      "+", round(model.coef_[0], 2), "* Size",
-      "+", round(model.coef_[1], 2), "* Bedrooms",
-      "+", round(model.coef_[2], 2), "* Bathrooms",
-      "+", round(model.coef_[3], 2), "* Distance")
 
+14 hash linear probing
 
-plt.figure(figsize=(12, 5))
 
 
-plt.subplot(1, 2, 1)
-plt.scatter(y_test, y_pred, color="steelblue", alpha=0.7)
-plt.plot([y.min(), y.max()], [y.min(), y.max()], "r--", lw=2)
-plt.xlabel("Actual Price")
-plt.ylabel("Predicted Price")
-plt.title("Actual vs Predicted Price")
 
+#include<iostream>
+using namespace std;
 
-plt.subplot(1, 2, 2)
-plt.scatter(y_pred, y_test-y_pred, color="seagreen", alpha=0.7)
-plt.axhline(0, color="red", linestyle="--")
-plt.xlabel("Predicted Price")
-plt.ylabel("Residual")
-plt.title("Residual Plot")
+class HashTable
+{
+    int a[9];
 
-plt.tight_layout()
-plt.show()
+public:
 
+    HashTable()
+    {
+        for(int i = 0; i < 9; i++)
+        {
+            a[i] = -1;
+        }
+    }
 
+    void insert(int key)
+    {
+        int index = key % 9;
+        int i = index;
 
+        while(a[i] != -1)
+        {
+            i = (i + 1) % 9;
 
+            if(i == index)
+            {
+                cout << "Hash Table is Full!" << endl;
+                return;
+            }
+        }
 
+        a[i] = key;
+    }
 
+    void display()
+    {
+        cout << "\nHash Table:\n";
 
+        for(int i = 0; i < 9; i++)
+        {
+            cout << i << " -> ";
 
-#6a
+            if(a[i] == -1)
+                cout << "EMPTY";
+            else
+                cout << a[i];
 
+            cout << endl;
+        }
+    }
+};
 
+int main()
+{
+    HashTable h;
+    int n, key;
 
+    cout << "Enter number of medicines: ";
+    cin >> n;
 
+    if(n < 1 || n > 9)
+    {
+        cout << "Invalid number";
+        return 0;
+    }
 
+    for(int i = 0; i < n; i++)
+    {
+        cout << "Enter medicine key: ";
+        cin >> key;
 
+        if(key < 0)
+        {
+            cout << "Enter non-negative key" << endl;
+            i--;
+        }
+        else
+        {
+            h.insert(key);
+        }
+    }
 
+    h.display();
 
+    return 0;
+}
 
-import numpy as np
-import matplotlib.pyplot as plt
 
-x = [1, 2, 3, 4, 5]
-y = [2, 4, 1, 3, 7]
-x_new = 2.5
 
 
-def lagrange(x, y, value):
-    result = 0
 
-    for i in range(len(x)):
-        term = y[i]
-
-        for j in range(len(x)):
-            if i != j:
-                term = term * (value - x[j]) / (x[i] - x[j])
-
-        result = result + term
-
-    return result
-
-
-y_new = lagrange(x, y, x_new)
-
-print("Interpolated value:", round(y_new, 4))
-
-
-x_range = np.linspace(min(x), max(x), 200)
-y_range = [lagrange(x, y, i) for i in x_range]
-
-plt.scatter(x, y, color="red", label="Known points")
-plt.plot(x_range, y_range, color="blue", label="Interpolation curve")
-plt.scatter(x_new, y_new, color="green", marker="x", s=100,
-            label="Interpolated point")
-
-plt.title("Lagrange Interpolation")
-plt.xlabel("x")
-plt.ylabel("y")
-plt.legend()
-plt.grid()
-plt.show()
-
-
-
-
-
-
-
-
-
-#6b
-
-
-
-
-
-
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-x = [1, 2, 3, 4]
-y = [1, 4, 9, 16]
-
-def divided_diff(x, y):
-    n = len(x)
-    table = [[0]*n for i in range(n)]
-
-    for i in range(n):
-        table[i][0] = y[i]
-
-    for j in range(1, n):
-        for i in range(n-j):
-            table[i][j] = (table[i+1][j-1] - table[i][j-1]) / (x[i+j] - x[i])
-
-    return table
-
-def newton(x, y, value):
-    table = divided_diff(x, y)
-    result = table[0][0]
-    product = 1
-
-    for i in range(1, len(x)):
-        product *= (value - x[i-1])
-        result += table[0][i] * product
-
-    return result
-
-table = divided_diff(x, y)
-
-for row in table:
-    print(["%.4f" % v for v in row])
-
-value = 2.5
-answer = newton(x, y, value)
-print("Interpolated value:", round(answer, 4))
-
-x_range = np.linspace(min(x), max(x), 200)
-y_range = [newton(x, y, i) for i in x_range]
-
-plt.scatter(x, y, color="red", label="Known points")
-plt.plot(x_range, y_range, color="purple", label="Newton curve")
-plt.scatter(value, answer, color="green", marker="x", s=100)
-
-plt.title("Newton's Divided-Difference Interpolation")
-plt.xlabel("x")
-plt.ylabel("y")
-plt.legend()
-plt.grid()
-plt.show()

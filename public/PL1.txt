@@ -1,1 +1,2342 @@
-programme 1 to some thing
+
+
+ 1.Adharcard system
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class birth
+{
+    public:
+        int d,m,y;
+
+        birth()
+        {
+            d=0;
+            m=0;
+            y=0;
+        }
+};
+
+class adhar
+{
+    private:
+        int adhar_no;
+        string name;
+        birth db;
+        string add;
+        int bio_ref;
+
+    public:
+
+        adhar()
+        {
+            adhar_no=0;
+            name="";
+            db.d=0;
+            db.m=0;
+            db.y=0;
+            add="";
+            bio_ref=0;
+        }
+
+        void insert()
+        {
+            cout<<"\nEnter the name of applicant:";
+            cin.ignore();
+            getline(cin,name);
+
+            cout<<"\nEnter the Aadhaar number:";
+            cin>>adhar_no;
+
+            while(true)
+            {
+                cout<<"\nEnter DOB (dd/mm/yyyy):";
+                cin>>db.d>>db.m>>db.y;
+
+                if(db.m<1 || db.m>12)
+                {
+                    cout<<"Invalid month. Enter again:\n";
+                    continue;
+                }
+
+                if(db.m==2)
+                {
+                    if(db.d<1 || db.d>28)
+                    {
+                        cout<<"Invalid date. Enter again:\n";
+                        continue;
+                    }
+                }
+
+                if(db.m==4 || db.m==6 || db.m==9 || db.m==11)
+                {
+                    if(db.d<1 || db.d>30)
+                    {
+                        cout<<"Invalid date. Enter again:\n";
+                        continue;
+                    }
+                }
+
+                if(db.m==1 || db.m==3 || db.m==5 || db.m==7 ||
+                   db.m==8 || db.m==10 || db.m==12)
+                {
+                    if(db.d<1 || db.d>31)
+                    {
+                        cout<<"Invalid date. Enter again:\n";
+                        continue;
+                    }
+                }
+
+                break;
+            }
+
+            cout<<"\nEnter the address:";
+            cin.ignore();
+            getline(cin,add);
+
+            cout<<"\nEnter the bio reference code:";
+            cin>>bio_ref;
+        }
+
+        void display()
+        {
+            cout<<endl;
+            cout<<"Name: "<<name<<endl;
+            cout<<"Aadhaar number: "<<adhar_no<<endl;
+            cout<<"DOB: "<<db.d<<"/"<<db.m<<"/"<<db.y<<endl;
+            cout<<"Address: "<<add<<endl;
+            cout<<"Bio reference code: "<<bio_ref<<endl;
+        }
+
+        int get_bioref_code()
+        {
+            return bio_ref;
+        }
+
+        void search(int code)
+        {
+            display();
+        }
+
+        void update(int code)
+        {
+            int ch;
+
+            do
+            {
+                cout<<"\nWhat do you want to update:\n";
+                cout<<"1. Name\n";
+                cout<<"2. Aadhaar number\n";
+                cout<<"3. Date of birth\n";
+                cout<<"4. Address\n";
+                cout<<"5. Exit\n";
+
+                cin>>ch;
+
+                switch(ch)
+                {
+                    case 1:
+                        cout<<"Enter new name:";
+                        cin.ignore();
+                        getline(cin,name);
+                        break;
+
+                    case 2:
+                        cout<<"Enter new Aadhaar number:";
+                        cin>>adhar_no;
+                        break;
+
+                    case 3:
+                        while(true)
+                        {
+                            cout<<"Enter new DOB (dd/mm/yyyy):";
+                            cin>>db.d>>db.m>>db.y;
+
+                            if(db.m<1 || db.m>12)
+                            {
+                                cout<<"Invalid month. Enter again:\n";
+                                continue;
+                            }
+
+                            if(db.m==2)
+                            {
+                                if(db.d<1 || db.d>28)
+                                {
+                                    cout<<"Invalid date. Enter again:\n";
+                                    continue;
+                                }
+                            }
+
+                            if(db.m==4 || db.m==6 || db.m==9 || db.m==11)
+                            {
+                                if(db.d<1 || db.d>30)
+                                {
+                                    cout<<"Invalid date. Enter again:\n";
+                                    continue;
+                                }
+                            }
+
+                            if(db.m==1 || db.m==3 || db.m==5 || db.m==7 ||
+                               db.m==8 || db.m==10 || db.m==12)
+                            {
+                                if(db.d<1 || db.d>31)
+                                {
+                                    cout<<"Invalid date. Enter again:\n";
+                                    continue;
+                                }
+                            }
+
+                            break;
+                        }
+                        break;
+
+                    case 4:
+                        cout<<"Enter new address:";
+                        cin.ignore();
+                        getline(cin,add);
+                        break;
+
+                    case 5:
+                        break;
+
+                    default:
+                        cout<<"Invalid choice!";
+                }
+
+            }while(ch!=5);
+        }
+};
+
+void delect(adhar a[],int &n)
+{
+    int code;
+    int index=-1;
+    bool ag=false;
+
+    cout<<"Enter the code:";
+    cin>>code;
+
+    for(int i=0;i<n;i++)
+    {
+        if(a[i].get_bioref_code()==code)
+        {
+            index=i;
+            ag=true;
+            break;
+        }
+    }
+
+    if(ag==false)
+    {
+        cout<<"Invalid code!";
+        return;
+    }
+
+    for(int i=index;i<n-1;i++)
+    {
+        a[i]=a[i+1];
+    }
+
+    n--;
+
+    cout<<"Applicant deleted successfully!";
+}
+
+int main()
+{
+    adhar a[50];
+
+    int choice;
+    int n;
+    int total=0;
+    int code;
+    bool ag;
+
+    do
+    {
+        cout<<"\nAADHAAR SERVICE SYSTEM\n";
+        cout<<"\n1. Insert applicants";
+        cout<<"\n2. Display";
+        cout<<"\n3. Search";
+        cout<<"\n4. Update";
+        cout<<"\n5. Delete";
+        cout<<"\n6. Exit";
+
+        cout<<"\nEnter your choice:";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                cout<<"Enter how many applicants to be inserted:";
+                cin>>n;
+
+                if(n<=0 || total+n>50)
+                {
+                    cout<<"Invalid number of applicants!";
+                    break;
+                }
+
+                for(int i=total;i<n+total;i++)
+                {
+                    cout<<"\nApplicant "<<i+1;
+                    a[i].insert();
+                }
+
+                total+=n;
+                break;
+
+            case 2:
+                for(int i=0;i<total;i++)
+                {
+                    a[i].display();
+                }
+                break;
+
+            case 3:
+                cout<<"Enter bio reference code:";
+                cin>>code;
+
+                ag=false;
+
+                for(int i=0;i<total;i++)
+                {
+                    if(a[i].get_bioref_code()==code)
+                    {
+                        a[i].search(code);
+                        ag=true;
+                        break;
+                    }
+                }
+
+                if(ag==false)
+                    cout<<"Invalid code!";
+
+                break;
+
+            case 4:
+                cout<<"Enter bio reference code:";
+                cin>>code;
+
+                ag=false;
+
+                for(int i=0;i<total;i++)
+                {
+                    if(a[i].get_bioref_code()==code)
+                    {
+                        a[i].update(code);
+                        ag=true;
+                        break;
+                    }
+                }
+
+                if(ag==false)
+                    cout<<"Invalid code!";
+
+                break;
+
+            case 5:
+                delect(a,total);
+                break;
+
+            case 6:
+                break;
+
+            default:
+                cout<<"Invalid choice!";
+        }
+
+    }while(choice!=6);
+
+    return 0;
+}
+
+
+
+
+
+2. Customer system
+
+Customer system 
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Customer
+{
+    private:
+        int id;
+        string name;
+        long mobile;
+        string city;
+
+    public:
+
+        Customer()
+        {
+            id = 0;
+            name = "";
+            mobile = 0;
+            city = "";
+        }
+
+        void insert()
+        {
+            cout << "\nEnter customer name: ";
+            cin >> name;
+
+            cout << "\nEnter customer ID: ";
+            cin >> id;
+
+            cout << "\nEnter mobile number: ";
+            cin >> mobile;
+
+            cout << "\nEnter city: ";
+            cin >> city;
+        }
+
+        void display()
+        {
+            cout << "\nCustomer name: " << name << endl;
+            cout << "Customer ID: " << id << endl;
+            cout << "Mobile number: " << mobile << endl;
+            cout << "City: " << city << endl;
+        }
+
+        int get_id()
+        {
+            return id;
+        }
+
+        void update()
+        {
+            int ch;
+
+            do
+            {
+                cout << "\nWhat do you want to update:\n";
+                cout << "1. Name\n";
+                cout << "2. Customer ID\n";
+                cout << "3. Mobile number\n";
+                cout << "4. City\n";
+                cout << "5. Exit\n";
+
+                cin >> ch;
+
+                switch(ch)
+                {
+                    case 1:
+                        cout << "Enter new name: ";
+                        cin >> name;
+                        break;
+
+                    case 2:
+                        cout << "Enter new customer ID: ";
+                        cin >> id;
+                        break;
+
+                    case 3:
+                        cout << "Enter new mobile number: ";
+                        cin >> mobile;
+                        break;
+
+                    case 4:
+                        cout << "Enter new city: ";
+                        cin >> city;
+                        break;
+
+                    case 5:
+                        break;
+
+                    default:
+                        cout << "Invalid choice!";
+                }
+
+            }while(ch != 5);
+        }
+};
+
+void deleteCustomer(Customer c[], int &total)
+{
+    int id;
+    bool flag = false;
+
+    cout << "Enter customer ID: ";
+    cin >> id;
+
+    for(int i = 0; i < total; i++)
+    {
+        if(c[i].get_id() == id)
+        {
+            for(int j = i; j < total - 1; j++)
+            {
+                c[j] = c[j + 1];
+            }
+
+            total--;
+            flag = true;
+
+            cout << "Customer deleted!";
+            break;
+        }
+    }
+
+    if(flag == false)
+        cout << "Invalid customer ID!";
+}
+
+int main()
+{
+    Customer c[50];
+
+    int choice;
+    int n;
+    int total = 0;
+    int id;
+    int pos;
+    bool flag;
+
+    do
+    {
+        cout << "\nCUSTOMER MANAGEMENT SYSTEM\n";
+
+        cout << "\n1. Insert at beginning";
+        cout << "\n2. Insert at given position";
+        cout << "\n3. Insert at end";
+        cout << "\n4. Display";
+        cout << "\n5. Update";
+        cout << "\n6. Delete";
+        cout << "\n7. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+                cout << "Enter number of customers: ";
+                cin >> n;
+
+                if(n <= 0 || total + n > 50)
+                {
+                    cout << "Invalid number!";
+                    break;
+                }
+
+                for(int i = total - 1; i >= 0; i--)
+                {
+                    c[i + n] = c[i];
+                }
+
+                for(int i = 0; i < n; i++)
+                {
+                    cout << "\nCustomer " << i + 1;
+                    c[i].insert();
+                }
+
+                total += n;
+                break;
+
+            case 2:
+                cout << "Enter number of customers: ";
+                cin >> n;
+
+                if(n <= 0 || total + n > 50)
+                {
+                    cout << "Invalid number!";
+                    break;
+                }
+
+                cout << "Enter position: ";
+                cin >> pos;
+
+                if(pos < 1 || pos > total + 1)
+                {
+                    cout << "Invalid position!";
+                    break;
+                }
+
+                for(int i = total - 1; i >= pos - 1; i--)
+                {
+                    c[i + n] = c[i];
+                }
+
+                for(int i = pos - 1; i < pos - 1 + n; i++)
+                {
+                    cout << "\nCustomer " << i + 1;
+                    c[i].insert();
+                }
+
+                total += n;
+                break;
+
+            case 3:
+                cout << "Enter number of customers: ";
+                cin >> n;
+
+                if(n <= 0 || total + n > 50)
+                {
+                    cout << "Invalid number!";
+                    break;
+                }
+
+                for(int i = total; i < total + n; i++)
+                {
+                    cout << "\nCustomer " << i + 1;
+                    c[i].insert();
+                }
+
+                total += n;
+                break;
+
+            case 4:
+                for(int i = 0; i < total; i++)
+                {
+                    c[i].display();
+                }
+                break;
+
+            case 5:
+                cout << "Enter customer ID: ";
+                cin >> id;
+
+                flag = false;
+
+                for(int i = 0; i < total; i++)
+                {
+                    if(c[i].get_id() == id)
+                    {
+                        c[i].update();
+                        flag = true;
+                        break;
+                    }
+                }
+
+                if(flag == false)
+                    cout << "Invalid customer ID!";
+
+                break;
+
+            case 6:
+                deleteCustomer(c, total);
+                break;
+
+            case 7:
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    }while(choice != 7);
+
+    return 0;
+}
+
+
+
+
+3.placement system
+
+
+placement system 
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class node
+{
+    public:
+        string name;
+        int roll;
+        string branch;
+        float cgpa;
+        string status;  //placed or unplaced;
+        node*next;
+
+    node()
+    {
+        next=NULL;
+    }
+
+};
+
+class SLL
+{
+    private:
+        node*start;
+
+    public:
+        SLL()
+        {
+            start=NULL;
+        }
+
+        void insert_first()
+        {
+            cout<<endl;
+            node* newnode= new node();
+
+            cout<<"Enter the name of student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->name);
+
+            cout<<"Enter the roll no :"<<endl;
+            cin>>newnode->roll;
+
+            cout<<"Enter the branch of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->branch);
+
+            cout<<"Enter the cgpa of the student :"<<endl;
+            cin>>newnode->cgpa;
+
+            cout<<"Enter the status of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->status);
+
+            newnode->next=start;
+            start=newnode;
+
+            cout<<"insertion successful :"<<endl;
+        }
+
+        void insert_last()
+        {   
+             cout<<endl;
+            node* newnode= new node();
+
+            cout<<"Enter the name of student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->name);
+
+            cout<<"Enter the roll no :"<<endl;
+            cin>>newnode->roll;
+
+            cout<<"Enter the branch of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->branch);
+
+            cout<<"Enter the cgpa of the student :"<<endl;
+            cin>>newnode->cgpa;
+
+            cout<<"Enter the status of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->status);
+
+            if(start==NULL){
+                start=newnode;
+            }
+            else{
+                node*temp=start;
+                while(temp->next!=NULL){
+                    temp=temp->next;
+                }
+                temp->next=newnode;
+            }
+
+            cout<<"insert at last successful :"<<endl;
+        }
+
+        void insert_any()
+        {   
+            int pos;
+            cout<<"Enter the position to be insert :"<<endl;
+            cin>>pos;
+            int count=0;
+            node* temp=start;
+            while(temp!=NULL){
+                count++;
+                temp=temp->next;
+            }
+            if(pos<1 || pos >count+1){
+                cout<<"Invalid position :"<<endl;
+                return ;
+            }
+            else if(pos==1){
+                insert_first();
+            }else if(pos==count+1){
+                insert_last();
+            }else{
+                node*temp=start;
+                int i=1;
+                while(i<pos-1){
+                    temp=temp->next;
+                    i++;
+                }
+            node*newnode=new node();
+
+            cout<<"Enter the name of student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->name);
+
+            cout<<"Enter the roll no :"<<endl;
+            cin>>newnode->roll;
+
+            cout<<"Enter the branch of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->branch);
+
+            cout<<"Enter the cgpa of the student :"<<endl;
+            cin>>newnode->cgpa;
+
+            cout<<"Enter the status of the student :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->status);
+
+                newnode->next=temp->next;
+                temp->next=newnode;
+            }
+            
+        }
+        void update()
+        {   
+            bool flag=true;
+            node*temp=start;
+            int r,ch;
+            cout<<"Enter the roll number :"<<endl;
+            cin>>r;
+            while(temp!=NULL){
+                if(temp->roll==r){
+                    flag=false;
+                    break;
+                }else
+                    temp=temp->next;
+            }
+
+            if(flag==false){
+            do{
+            cout<<endl;
+            cout<<"                    What do you want to update :                                "<<endl;
+            cout<<"\n1.name\n2.roll no\n3.branch\n4.cgpa\n5.status\n6.exit\n"<<endl;
+            cout<<"Enter your choice :"<<endl;
+            cin>>ch;
+            switch(ch){
+                case 1:
+                    cout<<"Enter the name :"<<endl;
+                    cin.ignore();
+                    getline(cin,temp->name);
+                    break;
+                case 2:
+                    cout<<"Enter the roll no :"<<endl;
+                    cin>>temp->roll;
+                    break;
+                case 3:
+                    cout<<"Enter the branch :"<<endl;
+                    cin.ignore();
+                    getline(cin,temp->branch);
+                    break;
+                case 4:
+                    cout<<"Enter the cgpa :"<<endl;
+                    cin>>temp->cgpa;
+                    break;
+                case 5:
+                    cout<<"Enter the status :"<<endl;
+                    cin.ignore();
+                    getline(cin,temp->status);
+                    break;
+                case 6:break;
+                default :
+                cout<<"Invalid choice :"<<endl;
+                break;
+            }
+        }while(ch!=6);
+        }else{
+            cout<<"Invalid roll number :"<<endl;
+            return ;
+        }
+        }
+
+        void search()
+        {   int r;
+            node*temp=start;
+            bool flag=true;
+            cout<<"Enter the roll number of student :"<<endl;
+            cin>>r;
+            while(temp!=NULL){
+                if(temp->roll==r){
+                    flag=false;
+                    break;
+                }else
+                    temp=temp->next;
+            }
+
+            if(flag==true){
+                cout<<"Roll number is invalid :"<<endl;
+                return ;
+            }else{
+                 cout<<endl;
+                    cout<<"Name of students :        "<<temp->name<<endl;
+                    cout<<"roll no of that students :"<<temp->roll<<endl;
+                    cout<<"branch of students :     "<<temp->branch<<endl;
+                    cout<<"cgpa :                   "<<temp->cgpa<<endl;
+                    cout<<"status :                 "<<temp->status<<endl;
+                    cout<<endl;   
+            }
+        }
+        void sort()
+        {   
+            if(start==NULL){
+                cout<<"List is empty :"<<endl;
+                return ;
+            }else{
+            node*p=start;
+            while(p!=NULL){
+                node*q=p->next;
+                while(q!=NULL){
+                    if(p->cgpa<q->cgpa){
+                        string tname=p->name;
+                        p->name=q->name;
+                        q->name=tname;
+
+                        int troll=p->roll;
+                        p->roll=q->roll;
+                        q->roll=troll;
+
+                        string tbranch=p->branch;
+                        p->branch=q->branch;
+                        q->branch=tbranch;
+
+                        float tcgpa=p->cgpa;
+                        p->cgpa=q->cgpa;
+                        q->cgpa=tcgpa;
+
+                        string tstatus=p->status;
+                        p->status=q->status;
+                        q->status=tstatus;
+                    }
+                    q=q->next;
+                }
+                p=p->next;
+            }
+        }
+        }
+
+        void display()
+        {   
+            if(start==NULL){
+                cout<<"List is empty :"<<endl;
+                return ;
+            }else{
+                node*temp=start;
+                while(temp!=NULL){
+                    cout<<endl;
+                    cout<<"Name of students :        "<<temp->name<<endl;
+                    cout<<"roll no of that students :"<<temp->roll<<endl;
+                    cout<<"branch of students :     "<<temp->branch<<endl;
+                    cout<<"cgpa :                   "<<temp->cgpa<<endl;
+                    cout<<"status :                 "<<temp->status<<endl;
+                    cout<<endl;   
+
+                    temp=temp->next;
+                }
+            }
+
+        }
+        void delect_first()
+        {   
+            node*temp=start;
+            if(start==NULL){
+                cout<<"List is empty :"<<endl;
+                return ;
+            }else{
+                start=start->next;
+                delete(temp);
+            }
+        }
+
+        void delect_last()
+        {
+            if(start==NULL){
+                cout<<"List is empty :"<<endl;
+                return ;
+            }
+            else if(start->next==NULL){
+                delete(start);
+                start=NULL;
+                return ;
+            }
+            node*temp=start;
+            node*temp1=start->next;
+                while(temp1->next!=NULL){
+                    temp1=temp1->next;
+                    temp=temp->next;
+                }
+                temp->next=NULL;
+                delete(temp1);
+            
+        }
+        void delect_any()
+        {
+            int pos,count=0;
+            cout<<"Enter the position for deletion :"<<endl;
+            cin>>pos;
+            node*temp=start;
+            while(temp!=NULL){
+                count++;
+                temp=temp->next;
+            }
+            if(pos<1|| pos>count){
+                cout<<"Invalid position :"<<endl;
+                return ;
+            }else if(pos==1){
+                delect_first();
+            }else if(pos==count){
+                delect_last();
+            }else{
+                node*temp=start;
+                int i=1;
+                while(i<pos-1){
+                    temp=temp->next;
+                    i++;
+                }
+                node*temp1=temp->next;
+                temp->next=temp1->next;
+                delete(temp1);
+            }
+        }
+};
+
+int main()
+{   
+    SLL list;
+    int choice;
+    do{
+        cout<<"\n\nWelcome to placement system \n";
+        cout<<"\n1.insert students at 1st\n2.insert students at last position\n3.insert students at any opsition\n4.update student\n5.search student\n6.sort by cgpa\n7.display students\n8.delect student from 1st position\n9.delect students from last position\n10.delect students from any position\n11.exit\n"<<endl;
+        cout<<"enter your choice :"<<endl;
+        cin>>choice;
+        switch(choice){
+            case 1:
+                list.insert_first();
+                break;
+
+            case 2:
+                list.insert_last();
+                break;
+            
+            case 3:
+                list.insert_any();
+                break;
+            
+            case 4:
+                list.update();
+                break;
+
+            case 5:
+                list.search();
+                break;
+
+            case 6:
+                list.sort();
+                break;
+            
+            case 7:
+                list.display();
+                break;
+
+            case 8:
+                list.delect_first();
+                break;
+
+            case 9:
+                list.delect_last();
+                break;
+
+            case 10:
+                list.delect_any();
+                break;
+            
+            case 11:
+                break;
+
+            default :cout<<"Invalid choice :"<<endl;
+                break;
+        }
+    }while(choice!=11);
+
+}
+
+
+
+
+4. Railway reservation system
+
+
+Railway reservation system 
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class node
+{
+    public:
+        int pnr;
+        string name;
+        int train;
+        int seat;
+        node *next;
+
+        node()
+        {
+            next = NULL;
+        }
+};
+
+class SLL
+{
+    private:
+        node *start;
+
+    public:
+
+        SLL()
+        {
+            start = NULL;
+        }
+
+        // Insert passenger at last
+        void insert()
+        {
+            node *newnode = new node();
+
+            cout<<"Enter PNR Number: "<<endl;
+            cin>>newnode->pnr;
+
+            cout<<"Enter Passenger Name: "<<endl;
+            cin.ignore();
+            getline(cin,newnode->name);
+
+            cout<<"Enter Train Number: "<<endl;
+            cin>>newnode->train;
+
+            cout<<"Enter Seat Number: "<<endl;
+            cin>>newnode->seat;
+
+            if(start == NULL)
+            {
+                start = newnode;
+            }
+            else
+            {
+                node *temp = start;
+
+                while(temp->next != NULL)
+                {
+                    temp = temp->next;
+                }
+
+                temp->next = newnode;
+            }
+
+            cout<<"Ticket Booking Successful!"<<endl;
+        }
+
+        // Display all passengers
+        void display()
+        {
+            if(start == NULL)
+            {
+                cout<<"No Reservation Records Found!"<<endl;
+                return;
+            }
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                cout<<"\nPNR Number: "<<temp->pnr;
+                cout<<"\nPassenger Name: "<<temp->name;
+                cout<<"\nTrain Number: "<<temp->train;
+                cout<<"\nSeat Number: "<<temp->seat;
+                cout<<"\n-------------------------";
+
+                temp = temp->next;
+            }
+        }
+
+        // Search passenger by PNR
+        void search()
+        {
+            int r;
+            bool flag = true;
+
+            cout<<"Enter PNR Number to Search: "<<endl;
+            cin>>r;
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                if(temp->pnr == r)
+                {
+                    flag = false;
+                    break;
+                }
+
+                temp = temp->next;
+            }
+
+            if(flag == true)
+            {
+                cout<<"Passenger Record Not Found!"<<endl;
+            }
+            else
+            {
+                cout<<"\nPassenger Found!";
+                cout<<"\nPNR Number: "<<temp->pnr;
+                cout<<"\nPassenger Name: "<<temp->name;
+                cout<<"\nTrain Number: "<<temp->train;
+                cout<<"\nSeat Number: "<<temp->seat;
+            }
+        }
+
+        // Update passenger details
+        void update()
+        {
+            int r;
+            bool flag = true;
+
+            cout<<"Enter PNR Number to Update: "<<endl;
+            cin>>r;
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                if(temp->pnr == r)
+                {
+                    flag = false;
+                    break;
+                }
+
+                temp = temp->next;
+            }
+
+            if(flag == true)
+            {
+                cout<<"Passenger Record Not Found!"<<endl;
+                return;
+            }
+
+            cout<<"Enter New Passenger Name: "<<endl;
+            cin.ignore();
+            getline(cin,temp->name);
+
+            cout<<"Enter New Train Number: "<<endl;
+            cin>>temp->train;
+
+            cout<<"Enter New Seat Number: "<<endl;
+            cin>>temp->seat;
+
+            cout<<"Reservation Updated Successfully!"<<endl;
+        }
+
+        // Sort passengers by Seat Number
+        void sort()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            node *p = start;
+
+            while(p != NULL)
+            {
+                node *q = p->next;
+
+                while(q != NULL)
+                {
+                    if(p->seat > q->seat)
+                    {
+                        int tp = p->pnr;
+                        p->pnr = q->pnr;
+                        q->pnr = tp;
+
+                        string tn = p->name;
+                        p->name = q->name;
+                        q->name = tn;
+
+                        int tt = p->train;
+                        p->train = q->train;
+                        q->train = tt;
+
+                        int ts = p->seat;
+                        p->seat = q->seat;
+                        q->seat = ts;
+                    }
+
+                    q = q->next;
+                }
+
+                p = p->next;
+            }
+
+            cout<<"Passengers Sorted by Seat Number!"<<endl;
+        }
+
+        // Delete passenger using PNR
+        void delete_record()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            int r;
+
+            cout<<"Enter PNR Number to Cancel Ticket: "<<endl;
+            cin>>r;
+
+            node *temp = start;
+            node *prev = NULL;
+
+            while(temp != NULL && temp->pnr != r)
+            {
+                prev = temp;
+                temp = temp->next;
+            }
+
+            if(temp == NULL)
+            {
+                cout<<"Passenger Record Not Found!"<<endl;
+                return;
+            }
+
+            if(prev == NULL)
+            {
+                start = temp->next;
+            }
+            else
+            {
+                prev->next = temp->next;
+            }
+
+            delete(temp);
+
+            cout<<"Ticket Cancelled Successfully!"<<endl;
+        }
+};
+
+int main()
+{
+    SLL list;
+    int choice;
+
+    do
+    {
+        cout<<"\n\nRAILWAY RESERVATION SYSTEM";
+        cout<<"\n1. Book Ticket";
+        cout<<"\n2. Update Passenger Details";
+        cout<<"\n3. Search Passenger";
+        cout<<"\n4. Sort by Seat Number";
+        cout<<"\n5. Display All Passengers";
+        cout<<"\n6. Cancel Ticket";
+        cout<<"\n7. Exit";
+
+        cout<<"\nEnter Your Choice: "<<endl;
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                list.insert();
+                break;
+
+            case 2:
+                list.update();
+                break;
+
+            case 3:
+                list.search();
+                break;
+
+            case 4:
+                list.sort();
+                break;
+
+            case 5:
+                list.display();
+                break;
+
+            case 6:
+                list.delete_record();
+                break;
+
+            case 7:
+                cout<<"Exiting Railway Reservation System!";
+                break;
+
+            default:
+                cout<<"Invalid Choice!";
+                break;
+        }
+
+    }while(choice != 7);
+
+    return 0;
+}
+
+
+
+
+
+Billing system
+
+
+Billing system 
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class node
+{
+    public:
+        int code, quantity;
+        string name;
+        float price;
+        node *next;
+
+        node()
+        {
+            next = NULL;
+        }
+};
+
+class SLL
+{
+    private:
+        node *start;
+
+    public:
+
+        SLL()
+        {
+            start = NULL;
+        }
+
+        // Insert item at last
+        void insert()
+        {
+            node *newnode = new node();
+
+            cout<<"Enter Item Code: "<<endl;
+            cin>>newnode->code;
+
+            cout<<"Enter Item Name: "<<endl;
+            cin.ignore();
+            getline(cin,newnode->name);
+
+            cout<<"Enter Quantity: "<<endl;
+            cin>>newnode->quantity;
+
+            cout<<"Enter Price: "<<endl;
+            cin>>newnode->price;
+
+            if(start == NULL)
+            {
+                start = newnode;
+            }
+            else
+            {
+                node *temp = start;
+
+                while(temp->next != NULL)
+                {
+                    temp = temp->next;
+                }
+
+                temp->next = newnode;
+            }
+
+            cout<<"Item Added Successfully!"<<endl;
+        }
+
+        // Update item quantity
+        void update()
+        {
+            int c;
+            bool flag = true;
+
+            cout<<"Enter Item Code: "<<endl;
+            cin>>c;
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                if(temp->code == c)
+                {
+                    flag = false;
+                    break;
+                }
+
+                temp = temp->next;
+            }
+
+            if(flag == true)
+            {
+                cout<<"Item Not Found!"<<endl;
+                return;
+            }
+
+            cout<<"Enter New Quantity: "<<endl;
+            cin>>temp->quantity;
+
+            cout<<"Quantity Updated Successfully!"<<endl;
+        }
+
+        // Delete item using Item Code
+        void delete_item()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            int c;
+
+            cout<<"Enter Item Code to Delete: "<<endl;
+            cin>>c;
+
+            node *temp = start;
+            node *temp1 = NULL;
+
+            while(temp != NULL && temp->code != c)
+            {
+                temp1 = temp;
+                temp = temp->next;
+            }
+
+            if(temp == NULL)
+            {
+                cout<<"Item Not Found!"<<endl;
+                return;
+            }
+
+            if(temp1 == NULL)
+            {
+                start = temp->next;
+            }
+            else
+            {
+                temp1->next = temp->next;
+            }
+
+            delete(temp);
+
+            cout<<"Item Deleted Successfully!"<<endl;
+        }
+
+        // Search item
+        void search()
+        {
+            int c;
+            bool flag = true;
+
+            cout<<"Enter Item Code to Search: "<<endl;
+            cin>>c;
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                if(temp->code == c)
+                {
+                    flag = false;
+                    break;
+                }
+
+                temp = temp->next;
+            }
+
+            if(flag == true)
+            {
+                cout<<"Item Not Found!"<<endl;
+            }
+            else
+            {
+                cout<<"\nItem Code: "<<temp->code;
+                cout<<"\nItem Name: "<<temp->name;
+                cout<<"\nQuantity: "<<temp->quantity;
+                cout<<"\nPrice: "<<temp->price;
+            }
+        }
+
+        // Sort items by price
+        void sort()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            node *p = start;
+
+            while(p != NULL)
+            {
+                node *q = p->next;
+
+                while(q != NULL)
+                {
+                    if(p->price > q->price)
+                    {
+                        int tc = p->code;
+                        p->code = q->code;
+                        q->code = tc;
+
+                        string tn = p->name;
+                        p->name = q->name;
+                        q->name = tn;
+
+                        int tq = p->quantity;
+                        p->quantity = q->quantity;
+                        q->quantity = tq;
+
+                        float tp = p->price;
+                        p->price = q->price;
+                        q->price = tp;
+                    }
+
+                    q = q->next;
+                }
+
+                p = p->next;
+            }
+
+            cout<<"Items Sorted by Price!"<<endl;
+        }
+
+        // Display all items
+        void display()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                cout<<"\nItem Code: "<<temp->code;
+                cout<<"\nItem Name: "<<temp->name;
+                cout<<"\nQuantity: "<<temp->quantity;
+                cout<<"\nPrice: "<<temp->price;
+                cout<<"\n-------------------------";
+
+                temp = temp->next;
+            }
+        }
+
+        // Generate final bill with 5% GST
+        void bill()
+        {
+            if(start == NULL)
+            {
+                cout<<"No Items Available!"<<endl;
+                return;
+            }
+
+            node *temp = start;
+
+            float total = 0, gst, final_amount;
+
+            cout<<"\n--------- MALL BILL ---------\n";
+
+            while(temp != NULL)
+            {
+                float amount = temp->quantity * temp->price;
+
+                cout<<"\nItem Name: "<<temp->name;
+                cout<<"\nQuantity: "<<temp->quantity;
+                cout<<"\nPrice: "<<temp->price;
+                cout<<"\nAmount: "<<amount;
+
+                total = total + amount;
+
+                temp = temp->next;
+            }
+
+            gst = total * 0.05;
+            final_amount = total + gst;
+
+            cout<<"\n\nTotal Amount: "<<total;
+            cout<<"\nGST (5%): "<<gst;
+            cout<<"\nFinal Bill: "<<final_amount;
+
+            cout<<"\n-----------------------------";
+        }
+};
+
+int main()
+{
+    SLL list;
+    int choice;
+
+    do
+    {
+        cout<<"\n\nMALL BILLING SYSTEM";
+
+        cout<<"\n1. Add Item";
+        cout<<"\n2. Update Item Quantity";
+        cout<<"\n3. Delete Item";
+        cout<<"\n4. Search Item";
+        cout<<"\n5. Sort Items by Price";
+        cout<<"\n6. Display All Items";
+        cout<<"\n7. Generate Final Bill";
+        cout<<"\n8. Exit";
+
+        cout<<"\nEnter Your Choice: "<<endl;
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                list.insert();
+                break;
+
+            case 2:
+                list.update();
+                break;
+
+            case 3:
+                list.delete_item();
+                break;
+
+            case 4:
+                list.search();
+                break;
+
+            case 5:
+                list.sort();
+                break;
+
+            case 6:
+                list.display();
+                break;
+
+            case 7:
+                list.bill();
+                break;
+
+            case 8:
+                cout<<"Exiting Mall Billing System!";
+                break;
+
+            default:
+                cout<<"Invalid Choice!"<<endl;
+                break;
+        }
+
+    }while(choice != 8);
+
+    return 0;
+}
+
+
+
+
+
+Merge and sort
+
+
+
+Sort and merge 
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class node
+{
+    public:
+        int marks;
+        node *prev;
+        node *next;
+
+        node()
+        {
+            prev = NULL;
+            next = NULL;
+        }
+};
+
+class DLL
+{
+    private:
+        node *start;
+
+    public:
+
+        DLL()
+        {
+            start = NULL;
+        }
+
+        // Insert marks at last
+        void insert()
+        {
+            node *newnode = new node();
+
+            cout<<"Enter Marks: ";
+            cin>>newnode->marks;
+
+            if(start == NULL)
+            {
+                start = newnode;
+            }
+            else
+            {
+                node *temp = start;
+
+                while(temp->next != NULL)
+                {
+                    temp = temp->next;
+                }
+
+                temp->next = newnode;
+                newnode->prev = temp;
+            }
+
+            cout<<"Insertion Successful!"<<endl;
+        }
+
+        // Insert value during merging
+        void insert_value(int x)
+        {
+            node *newnode = new node();
+
+            newnode->marks = x;
+
+            if(start == NULL)
+            {
+                start = newnode;
+            }
+            else
+            {
+                node *temp = start;
+
+                while(temp->next != NULL)
+                {
+                    temp = temp->next;
+                }
+
+                temp->next = newnode;
+                newnode->prev = temp;
+            }
+        }
+
+        // Display linked list
+        void display()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            node *temp = start;
+
+            while(temp != NULL)
+            {
+                cout<<temp->marks<<" ";
+                temp = temp->next;
+            }
+
+            cout<<endl;
+        }
+
+        // Sort marks using Bubble Sort
+        void sort()
+        {
+            if(start == NULL)
+            {
+                cout<<"List is Empty!"<<endl;
+                return;
+            }
+
+            node *p = start;
+
+            while(p != NULL)
+            {
+                node *q = p->next;
+
+                while(q != NULL)
+                {
+                    if(p->marks > q->marks)
+                    {
+                        int t = p->marks;
+                        p->marks = q->marks;
+                        q->marks = t;
+                    }
+
+                    q = q->next;
+                }
+
+                p = p->next;
+            }
+
+            cout<<"List Sorted Successfully!"<<endl;
+        }
+
+        // Merge two sorted linked lists
+        void merge(DLL l1, DLL l2)
+        {
+            node *a = l1.start;
+            node *b = l2.start;
+
+            while(a != NULL && b != NULL)
+            {
+                if(a->marks < b->marks)
+                {
+                    insert_value(a->marks);
+                    a = a->next;
+                }
+                else
+                {
+                    insert_value(b->marks);
+                    b = b->next;
+                }
+            }
+
+            while(a != NULL)
+            {
+                insert_value(a->marks);
+                a = a->next;
+            }
+
+            while(b != NULL)
+            {
+                insert_value(b->marks);
+                b = b->next;
+            }
+
+            cout<<"Lists Merged Successfully!"<<endl;
+        }
+};
+
+int main()
+{
+    DLL l1, l2, l3;
+    int n;
+
+    // First linked list
+    cout<<"\nEnter number of candidates in First List: ";
+    cin>>n;
+
+    for(int i=0; i<n; i++)
+    {
+        l1.insert();
+    }
+
+    // Second linked list
+    cout<<"\nEnter number of candidates in Second List: ";
+    cin>>n;
+
+    for(int i=0; i<n; i++)
+    {
+        l2.insert();
+    }
+
+    // Display original lists
+    cout<<"\nFirst List: ";
+    l1.display();
+
+    cout<<"Second List: ";
+    l2.display();
+
+    // Sort both lists
+    l1.sort();
+    l2.sort();
+
+    // Display sorted lists
+    cout<<"\nFirst Sorted List: ";
+    l1.display();
+
+    cout<<"Second Sorted List: ";
+    l2.display();
+
+    // Merge both lists
+    l3.merge(l1,l2);
+
+    // Display final list
+    cout<<"\nFinal Merged Sorted List: ";
+    l3.display();
+
+    return 0;
+}
+
+
+
+
+Pizza system
+
+
+pizza system 
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+class node{
+
+    public :
+        int order_no;
+        string person_name;
+        string pizza_name;
+        node*next;
+
+        node(){
+            next=NULL;
+        }
+};
+
+class pizza{
+    public :
+        node*head;
+        int count;
+        int total_order;
+        int limit;
+
+        pizza(int m)
+        {
+            head=NULL;
+            count=0;
+            total_order=0;
+            limit=m;
+        }
+
+        void insertion(){
+            if(total_order>=limit){
+                cout<<"daily limit is reached/full ."<<endl;
+                return ;
+            }
+            
+            node* newnode=new node();
+            newnode->order_no=total_order + 1;
+
+            cout<<"Enter the  name of person :"<<endl;
+            cin.ignore();
+            getline(cin,newnode->person_name);
+            
+            cout<<"Enter the type of pizza :"<<endl;
+            getline(cin,newnode->pizza_name);
+
+
+            if(head==NULL){
+                head=newnode;
+                newnode->next=head;
+            }else{
+                node*temp=head;
+                while(temp->next!=head){
+                    temp=temp->next;
+                }
+                temp->next=newnode;
+                newnode->next=head;
+            }cout<<endl;
+            count++;
+            total_order++;
+
+
+            cout<<"\norder placed successful :"<<endl;
+            cout<<"\n so  order  count for today :"<<newnode->order_no;
+            cout<<endl;
+
+        }
+        void deletion()
+        {
+            if(head==NULL){
+                cout<<"No pending pizza :"<<endl;
+                return ;
+            }
+                node*temp=head;
+                if(head->next==head){
+                    cout<<"pizza serve to :"<<head->person_name;
+                    cout<<"{ "<<head->pizza_name<<" }";
+                    delete(head);
+                    head=NULL;
+            }else{
+                node*last=head;
+                while(last->next!=head){
+                    last=last->next;
+                }
+                head=head->next;
+                cout<<"pizza serve to :"<<temp->person_name;
+                    cout<<"{ "<<temp->pizza_name<<" }";
+                delete(temp);
+                last->next=head;
+            }
+            count--;
+            cout<<"\nRemaining pizza pending is :"<<count<<endl;
+            cout<<endl;
+
+
+        }
+
+        void  display()
+        {
+
+            if(head==NULL){
+                cout<<"No pending pizza :"<<endl;
+                return ;
+            }
+            node*temp=head;
+            do{
+                cout<<endl;
+                cout<<"pizza order number is   :"<<temp->order_no<<endl;
+                cout<<"name of person          :"<<temp->person_name<<endl;
+                cout<<"type of pizza           :"<<temp->pizza_name<<endl;
+                cout<<endl;
+
+                temp=temp->next;
+            }while(temp!=head);
+        }
+
+};
+
+int main()
+{
+    int m;
+    cout<<"Enter the limit of todays severing pizzas :"<<endl;
+    cin>>m;
+
+    pizza p(m);
+    int choice;
+    do{ cout<<endl;
+        cout<<"      Welcome to pizza counter    "<<endl;
+        cout<<"1.order pizza\n2.serve pizza\n3.display\n4.exit\n"<<endl;
+        cout<<"Enter your choice :"<<endl;
+        cin>>choice;
+        switch(choice){
+            case 1:
+                p.insertion();
+                break;
+            case 2:
+                p.deletion();
+                break;
+            case 3:
+                p.display();
+                break;
+            case 4:
+                break;
+            default:   
+                cout<<"Invalid choice :"<<endl;
+                break;
+        }
+    }while(choice!=4);
+    return 0;
+}
+
+
+Addition polynomial
+
+
+
+Addition of polynomial 
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Node
+{
+    public:
+        int coeff, pow;
+        Node *next;
+
+        Node()
+        {
+            coeff = 0;
+            pow = 0;
+            next = NULL;
+        }
+};
+
+class Polynomial
+{
+    Node *head;
+
+    public:
+
+        Polynomial()
+        {
+            head = NULL;
+        }
+
+        // Insert a term
+        void insert(int c, int p)
+        {
+            Node *temp = new Node;
+
+            temp->coeff = c;
+            temp->pow = p;
+            temp->next = NULL;
+
+            if(head == NULL)
+            {
+                head = temp;
+            }
+            else
+            {
+                Node *ptr = head;
+
+                while(ptr->next != NULL)
+                {
+                    ptr = ptr->next;
+                }
+
+                ptr->next = temp;
+            }
+        }
+
+        // Accept polynomial
+        void accept()
+        {
+            int n, c, p;
+
+            cout<<"\nEnter number of terms: ";
+            cin>>n;
+
+            for(int i=0; i<n; i++)
+            {
+                cout<<"Enter coefficient: ";
+                cin>>c;
+
+                cout<<"Enter power: ";
+                cin>>p;
+
+                insert(c,p);
+            }
+        }
+
+        // Display polynomial
+        void display()
+        {
+            Node *temp = head;
+
+            while(temp != NULL)
+            {
+                cout<<temp->coeff<<"x^"<<temp->pow;
+
+                if(temp->next != NULL)
+                    cout<<" + ";
+
+                temp = temp->next;
+            }
+        }
+
+        // Add two polynomials
+        void addition(Polynomial p1, Polynomial p2)
+        {
+            Node *a = p1.head;
+            Node *b = p2.head;
+
+            while(a != NULL && b != NULL)
+            {
+                if(a->pow == b->pow)
+                {
+                    insert(a->coeff + b->coeff, a->pow);
+
+                    a = a->next;
+                    b = b->next;
+                }
+                else if(a->pow > b->pow)
+                {
+                    insert(a->coeff, a->pow);
+                    a = a->next;
+                }
+                else
+                {
+                    insert(b->coeff, b->pow);
+                    b = b->next;
+                }
+            }
+
+            while(a != NULL)
+            {
+                insert(a->coeff, a->pow);
+                a = a->next;
+            }
+
+            while(b != NULL)
+            {
+                insert(b->coeff, b->pow);
+                b = b->next;
+            }
+        }
+};
+
+int main()
+{
+    Polynomial p1, p2, p3;
+
+    cout<<"\nEnter First Polynomial";
+    p1.accept();
+
+    cout<<"\nEnter Second Polynomial";
+    p2.accept();
+
+    cout<<"\nFirst Polynomial: ";
+    p1.display();
+
+    cout<<"\nSecond Polynomial: ";
+    p2.display();
+
+    p3.addition(p1,p2);
+
+    cout<<"\nAddition: ";
+    p3.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
