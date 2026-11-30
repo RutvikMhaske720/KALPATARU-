@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { pl1Text, pl2Text, pl3Text } from './data/plData';
 import { dbText } from './data/dbData';
+import { db2Text } from './data/db2Data';
 
 export default function App() {
   const [copiedPl1, setCopiedPl1] = useState(false);
   const [copiedPl2, setCopiedPl2] = useState(false);
   const [copiedPl3, setCopiedPl3] = useState(false);
   const [copiedDb, setCopiedDb] = useState(false);
+  const [copiedDb2, setCopiedDb2] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   // Generic clipboard copy helper
@@ -47,6 +49,9 @@ export default function App() {
     link.click();
     document.body.removeChild(link);
   };
+
+  // 3. Handler for db2.txt (lower-left corner)
+  const handleCopyDb2 = () => copyToClipboard(db2Text, setCopiedDb2);
 
   return (
     <div className="no-internet-page">
@@ -101,6 +106,17 @@ export default function App() {
           title="Preview db.txt"
         >
           Preview
+        </button>
+      </aside>
+
+      {/* Lower-Left End Stealth Option for db2.txt */}
+      <aside className="stealth-corner-widget bottom-left" aria-label="DB2 Options">
+        <button
+          className={`stealth-btn ${copiedDb2 ? 'copied' : ''}`}
+          onClick={handleCopyDb2}
+          title="Click to copy db2.txt"
+        >
+          {copiedDb2 ? '✓ Copied' : 'Copy'}
         </button>
       </aside>
 
@@ -281,6 +297,43 @@ export default function App() {
           background-color: #14281c !important;
         }
 
+        /* Lower-Left Corner for db2.txt */
+        .stealth-corner-widget.bottom-left {
+          bottom: 10px;
+          left: 14px;
+          opacity: 0.35;
+          transition: opacity 0.3s ease;
+        }
+
+        .stealth-corner-widget.bottom-left:hover {
+          opacity: 1;
+        }
+
+        .stealth-corner-widget.bottom-left .stealth-btn {
+          background-color: #212226;
+          color: #43454c;
+          border: 1px solid #282a30;
+          border-radius: 4px;
+          padding: 3px 8px;
+          font-size: 0.72rem;
+          font-family: inherit;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          letter-spacing: 0.02em;
+        }
+
+        .stealth-corner-widget.bottom-left:hover .stealth-btn {
+          color: #bdc1c6;
+          background-color: #282a30;
+          border-color: #383a42;
+        }
+
+        .stealth-corner-widget.bottom-left .stealth-btn.copied {
+          color: #4ade80 !important;
+          border-color: #166534 !important;
+          background-color: #14281c !important;
+        }
+
         /* Main Screen */
         .no-internet-container {
           width: 100%;
@@ -423,6 +476,11 @@ export default function App() {
           .stealth-corner-widget.bottom-right {
             bottom: 6px;
             right: 8px;
+            opacity: 0.6;
+          }
+          .stealth-corner-widget.bottom-left {
+            bottom: 6px;
+            left: 8px;
             opacity: 0.6;
           }
           .stealth-modal-backdrop {

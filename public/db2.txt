@@ -1,0 +1,2067 @@
+1.	Rotation
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class rotation
+{
+    int arr[100], n, k;
+
+public:
+    rotation()
+    {
+        n = 0;
+        k = 0;
+
+        for(int i = 0; i < 100; i++)
+        {
+            arr[i] = 0;
+        }
+    }
+
+    void input()
+    {
+        cout<<"Enter the size of array :"<<endl;
+        cin>>n;
+
+        if(n <= 0 || n > 100)
+        {
+            cout<<"Invalid array size"<<endl;
+            n = 0;
+            return;
+        }
+
+        cout<<"Enter the elements :"<<endl;
+        for(int i = 0; i < n; i++)
+        {
+            cin>>arr[i];
+        }
+
+        cout<<"Enter the elements for rotation :"<<endl;
+        cin>>k;
+
+        if(k < 0)
+        {
+            cout<<"Invalid rotation count"<<endl;
+            k = 0;
+        }
+
+        k = k % n;
+    }
+
+    void display()
+    {
+        for(int i = 0; i < n; i++)
+        {
+            cout<<arr[i]<<" ";
+        }
+        cout<<endl;
+    }
+
+    void leftR()
+    {
+        if(n == 0)
+            return;
+        for(int i = 0; i < k; i++)
+        {
+            int temp = arr[0];
+
+            for(int j = 0; j < n-1; j++)
+            {
+                arr[j] = arr[j+1];
+            }
+
+            arr[n-1] = temp;
+        }
+        display();
+    }
+
+    void rightR()
+    {
+        if(n == 0)
+            return;
+        for(int i = 0; i < k; i++)
+        {
+            int temp = arr[n-1];
+
+            for(int j = n-1; j > 0; j--)
+            {
+                arr[j] = arr[j-1];
+            }
+
+            arr[0] = temp;
+        }
+        display();
+    }
+};
+
+int main()
+{
+    rotation s;
+    int choice;
+    do
+    {
+        cout<<"\n1. Left Rotation";
+        cout<<"\n2. Right Rotation";
+        cout<<"\n3. Exit"<<endl;
+
+        cout<<"Enter your choice :";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                s.input();
+                s.leftR();
+                break;
+
+            case 2:
+                s.input();
+                s.rightR();
+                break;
+
+            case 3:
+                break;
+
+            default:
+                cout<<"Invalid choice"<<endl;
+                break;
+        }
+
+    }while(choice != 3);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+2 matrix
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class arr
+{
+    int a[10][10], r, c;
+
+public:
+
+    arr()
+    {
+        r = 0;
+        c = 0;
+    }
+
+    void input()
+    {
+        cout<<"Enter the number of rows :"<<endl;
+        cin>>r;
+
+        cout<<"Enter the number of columns :"<<endl;
+        cin>>c;
+
+        if(r <= 0 || r > 10 || c <= 0 || c > 10)
+        {
+            cout<<"Invalid matrix size"<<endl;
+            r = 0;
+            c = 0;
+            return;
+        }
+
+        cout<<"Enter the elements :"<<endl;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                cin>>a[i][j];
+            }
+        }
+    }
+
+    void display()
+    {
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                cout<<a[i][j]<<" ";
+            }
+            cout<<endl;
+        }
+        cout<<endl;
+    }
+
+    void addition(arr m1, arr m2)
+    {
+        if(m1.r == 0 || m2.r == 0)
+        {
+            cout<<"Invalid matrix"<<endl;
+            return;
+        }
+
+        if(m1.r != m2.r || m1.c != m2.c)
+        {
+            cout<<"Invalid matrix for addition"<<endl;
+            return;
+        }
+
+        r = m1.r;
+        c = m1.c;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                a[i][j] = m1.a[i][j] + m2.a[i][j];
+            }
+        }
+
+        display();
+    }
+
+    void mul(arr m1, arr m2)
+    {
+        if(m1.r == 0 || m2.r == 0)
+        {
+            cout<<"Invalid matrix"<<endl;
+            return;
+        }
+
+        if(m1.c != m2.r)
+        {
+            cout<<"Invalid matrix for multiplication"<<endl;
+            return;
+        }
+
+        r = m1.r;
+        c = m2.c;
+
+        for(int i = 0; i < r; i++)
+        {
+            for(int j = 0; j < c; j++)
+            {
+                a[i][j] = 0;
+
+                for(int k = 0; k < m1.c; k++)
+                {
+                    a[i][j] += m1.a[i][k] * m2.a[k][j];
+                }
+            }
+        }
+
+        display();
+    }
+};
+
+int main()
+{
+    arr m1, m2, result;
+    int choice;
+
+    do
+    {
+        cout<<"\n1. Addition";
+        cout<<"\n2. Multiplication";
+        cout<<"\n3. Exit"<<endl;
+
+        cout<<"Enter your choice :";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                cout<<"Enter the 1st matrix :"<<endl;
+                m1.input();
+
+                cout<<"Enter the 2nd matrix :"<<endl;
+                m2.input();
+
+                result.addition(m1, m2);
+                break;
+            case 2:
+                cout<<"Enter the 1st matrix :"<<endl;
+                m1.input();
+
+                cout<<"Enter the 2nd matrix :"<<endl;
+                m2.input();
+
+                result.mul(m1, m2);
+                break;
+            case 3:
+                break;
+
+            default:
+                cout<<"Invalid choice"<<endl;
+        }
+
+    }while(choice != 3);
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+3 polynomial
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class node
+{
+public:
+    int coeff, pow;
+    node *next;
+
+    node(int c, int p)
+    {
+        coeff = c;
+        pow = p;
+        next = NULL;
+    }
+};
+
+class Polynomial
+{
+    node *head;
+
+public:
+
+    Polynomial()
+    {
+        head = NULL;
+    }
+
+    void insert(int c, int p)
+    {
+        node *temp = new node(c,p);
+
+        if(head == NULL)
+            head = temp;
+        else
+        {
+            node *t = head;
+
+            while(t->next != NULL)
+                t = t->next;
+
+            t->next = temp;
+        }
+    }
+
+    void input()
+    {
+        int n,c,p;
+
+        cout<<"Enter number of terms: ";
+        cin>>n;
+
+        for(int i=0; i<n; i++)
+        {
+            cout<<"Enter coefficient and power: ";
+            cin>>c>>p;
+            insert(c,p);
+        }
+    }
+
+    void add(Polynomial p1, Polynomial p2)
+    {
+        node *a = p1.head;
+        node *b = p2.head;
+
+        while(a != NULL && b != NULL)
+        {
+            if(a->pow == b->pow)
+            {
+                insert(a->coeff + b->coeff, a->pow);
+                a = a->next;
+                b = b->next;
+            }
+            else if(a->pow > b->pow)
+            {
+                insert(a->coeff, a->pow);
+                a = a->next;
+            }
+            else
+            {
+                insert(b->coeff, b->pow);
+                b = b->next;
+            }
+        }
+
+        while(a != NULL)
+        {
+            insert(a->coeff, a->pow);
+            a = a->next;
+        }
+
+        while(b != NULL)
+        {
+            insert(b->coeff, b->pow);
+            b = b->next;
+        }
+    }
+
+    void display()
+    {
+        node *t = head;
+
+        while(t != NULL)
+        {
+            cout<<t->coeff<<"x^"<<t->pow;
+
+            if(t->next != NULL)
+                cout<<" + ";
+
+            t = t->next;
+        }
+
+        cout<<endl;
+    }
+};
+
+int main()
+{
+    Polynomial p1,p2,p3;
+
+    cout<<"Enter first polynomial:\n";
+    p1.input();
+
+    cout<<"Enter second polynomial:\n";
+    p2.input();
+
+    cout<<"\nFirst polynomial: ";
+    p1.display();
+
+    cout<<"Second polynomial: ";
+    p2.display();
+
+    p3.add(p1,p2);
+
+    cout<<"Addition: ";
+    p3.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+4 merge and sort linked list
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class node
+{
+public:
+    int data;
+    node *prev, *next;
+
+    node(int x)
+    {
+        data = x;
+        prev = next = NULL;
+    }
+};
+
+class DLL
+{
+    node *head;
+
+public:
+
+    DLL()
+    {
+        head = NULL;
+    }
+
+    void insert(int x)
+    {
+        node *temp = new node(x);
+
+        if(head == NULL)
+            head = temp;
+        else
+        {
+            node *t = head;
+
+            while(t->next != NULL)
+                t = t->next;
+
+            t->next = temp;
+            temp->prev = t;
+        }
+    }
+
+    void input()
+    {
+        int n, x;
+
+        cout<<"Enter number of nodes: ";
+        cin>>n;
+
+        for(int i=0; i<n; i++)
+        {
+            cout<<"Enter data: ";
+            cin>>x;
+            insert(x);
+        }
+    }
+
+    void merge(DLL l1, DLL l2)
+    {
+        node *a = l1.head;
+        node *b = l2.head;
+
+        while(a != NULL || b != NULL)
+        {
+            if(a != NULL)
+            {
+                insert(a->data);
+                a = a->next;
+            }
+
+            if(b != NULL)
+            {
+                insert(b->data);
+                b = b->next;
+            }
+        }
+    }
+
+    void sort()
+    {
+        node *i, *j;
+        int temp;
+
+        for(i = head; i != NULL; i = i->next)
+        {
+            for(j = i->next; j != NULL; j = j->next)
+            {
+                if(i->data > j->data)
+                {
+                    temp = i->data;
+                    i->data = j->data;
+                    j->data = temp;
+                }
+            }
+        }
+    }
+
+    void display()
+    {
+        node *t = head;
+
+        while(t != NULL)
+        {
+            cout<<t->data<<" ";
+            t = t->next;
+        }
+
+        cout<<endl;
+    }
+};
+
+int main()
+{
+    DLL l1, l2, l3;
+
+    cout<<"Enter first linked list:\n";
+    l1.input();
+
+    cout<<"Enter second linked list:\n";
+    l2.input();
+
+    cout<<"\nFirst linked list: ";
+    l1.display();
+
+    cout<<"Second linked list: ";
+    l2.display();
+
+    l3.merge(l1,l2);
+
+    cout<<"\nAfter alternate merging: ";
+    l3.display();
+
+    l3.sort();
+
+    cout<<"After sorting: ";
+    l3.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+5 railway reservation
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int seat;
+    string name;
+    Node *next;
+
+    Node(int s, string n)
+    {
+        seat = s;
+        name = n;
+        next = NULL;
+    }
+};
+
+class Railway
+{
+    Node *head;
+    int count;
+
+public:
+
+    Railway()
+    {
+        head = NULL;
+        count = 0;
+    }
+
+    // Book Ticket
+    void book(int s, string n)
+    {
+        if(count == 5)
+        {
+            cout<<"All seats booked!"<<endl;
+            return;
+        }
+
+        Node *temp = head;
+
+        if(head != NULL)
+        {
+            do
+            {
+                if(temp->seat == s)
+                {
+                    cout<<"Seat already booked!"<<endl;
+                    return;
+                }
+
+                temp = temp->next;
+
+            }while(temp != head);
+        }
+
+        Node *newNode = new Node(s,n);
+
+        if(head == NULL)
+        {
+            head = newNode;
+            newNode->next = head;
+        }
+        else
+        {
+            temp = head;
+
+            while(temp->next != head)
+                temp = temp->next;
+
+            temp->next = newNode;
+            newNode->next = head;
+        }
+
+        count++;
+
+        cout<<"Ticket booked!"<<endl;
+    }
+
+    // Cancel Ticket
+    void cancel()
+    {
+        if(head == NULL)
+        {
+            cout<<"No tickets booked!"<<endl;
+            return;
+        }
+
+        int s;
+        cout<<"Enter seat number: ";
+        cin>>s;
+
+        Node *temp = head;
+        Node *prev = NULL;
+
+        do
+        {
+            if(temp->seat == s)
+            {
+                if(temp == head)
+                {
+                    if(head->next == head)
+                        head = NULL;
+                    else
+                    {
+                        Node *last = head;
+
+                        while(last->next != head)
+                            last = last->next;
+
+                        head = head->next;
+                        last->next = head;
+                    }
+                }
+                else
+                    prev->next = temp->next;
+
+                delete temp;
+                count--;
+
+                cout<<"Ticket cancelled!"<<endl;
+                return;
+            }
+
+            prev = temp;
+            temp = temp->next;
+
+        }while(temp != head);
+
+        cout<<"Seat not found!"<<endl;
+    }
+
+    // Display Tickets
+    void display()
+    {
+        if(head == NULL)
+        {
+            cout<<"No tickets booked!"<<endl;
+            return;
+        }
+
+        Node *temp = head;
+
+        cout<<"\nBooked Tickets:\n";
+
+        do
+        {
+            cout<<temp->seat<<"  "<<temp->name<<endl;
+            temp = temp->next;
+
+        }while(temp != head);
+    }
+};
+
+int main()
+{
+    Railway r;
+
+    int n, s, choice;
+    string name;
+
+    cout<<"Enter number of passengers (1-5): ";
+    cin>>n;
+
+    if(n < 1 || n > 5)
+    {
+        cout<<"Invalid number!";
+        return 0;
+    }
+
+    for(int i = 0; i < n; i++)
+    {
+        cout<<"Enter seat number: ";
+        cin>>s;
+
+        cout<<"Enter passenger name: ";
+        cin>>name;
+
+        r.book(s,name);
+    }
+
+    do
+    {
+        cout<<"\n1. Cancel Ticket";
+        cout<<"\n2. Display Tickets";
+        cout<<"\n3. Exit";
+
+        cout<<"\nEnter choice: ";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                r.cancel();
+                break;
+
+            case 2:
+                r.display();
+                break;
+
+            case 3:
+                cout<<"Thank You!";
+                break;
+
+            default:
+                cout<<"Invalid choice!";
+        }
+
+    }while(choice != 3);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6  8 queens 
+
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<cstdlib>
+using namespace std;
+
+class Stack
+{
+    int a[8], top;
+
+public:
+
+    Stack()
+    {
+        top = -1;
+    }
+
+    void push(int x)
+    {
+        if(top == 7)
+            cout<<"Stack Overflow";
+        else
+            a[++top] = x;
+    }
+
+    void pop()
+    {
+        if(top == -1)
+            cout<<"Stack Underflow";
+        else
+            top--;
+    }
+
+    int peek()
+    {
+        if(top == -1)
+            return -1;
+        else
+            return a[top];
+    }
+
+    bool safe(int row, int col)
+    {
+        for(int i=0; i<row; i++)
+        {
+            if(a[i] == col ||
+               abs(a[i]-col) == abs(i-row))
+                return false;
+        }
+
+        return true;
+    }
+
+    bool solve(int row)
+    {
+        if(row == 8)
+            return true;
+        else
+        {
+            for(int col=0; col<8; col++)
+            {
+                if(safe(row,col))
+                {
+                    push(col);
+
+                    if(solve(row+1))
+                        return true;
+                    else
+                        pop();
+                }
+            }
+        }
+
+        return false;
+    }
+
+    void display()
+    {
+        for(int i=0; i<8; i++)
+        {
+            for(int j=0; j<8; j++)
+            {
+                if(a[i] == j)
+                    cout<<"Q ";
+                else
+                    cout<<". ";
+            }
+
+            cout<<endl;
+        }
+    }
+};
+
+int main()
+{
+    Stack s;
+
+    if(s.solve(0))
+    {
+        cout<<"Solution of 8 Queens:\n";
+        cout<<"Stack top element: "<<s.peek()<<endl;
+        s.display();
+    }
+    else
+        cout<<"No solution found!";
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+7 tower of hanoi
+
+
+
+#include <iostream>
+using namespace std;
+
+class Tower
+{
+public:
+    Tower()
+    {
+    }
+
+    void solve(int n, char source, char aux, char dest)
+    {
+        if(n == 1)
+        {
+            cout << "Move disk 1 from " << source << " to " << dest << endl;
+            return;
+        }
+
+        solve(n-1, source, dest, aux);
+
+        cout << "Move disk " << n << " from "
+             << source << " to " << dest << endl;
+
+        solve(n-1, aux, source, dest);
+    }
+};
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of disks: ";
+    cin >> n;
+
+    if(n <= 0)
+    {
+        cout << "Invalid number of disks";
+        return 0;
+    }
+
+    Tower t;
+    t.solve(n, 'A', 'B', 'C');
+
+    return 0;
+}
+
+
+
+
+
+
+
+8 priority queue
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class PriorityQueue
+{
+    int id[5], priority[5], n;
+    string name[5];
+
+public:
+    PriorityQueue()
+    {
+        n = 0;
+    }
+
+    void enqueue(int x, string s, int p)
+    {
+        if(n == 5)
+            cout<<"Queue Overflow"<<endl;
+
+        else
+        {
+            int i = n-1;
+
+            while(i >= 0 && priority[i] > p)
+            {
+                id[i+1] = id[i];
+                name[i+1] = name[i];
+                priority[i+1] = priority[i];
+                i--;
+            }
+
+            id[i+1] = x;
+            name[i+1] = s;
+            priority[i+1] = p;
+
+            n++;
+
+            cout<<"Patient Added Successfully"<<endl;
+        }
+    }
+
+    void dequeue()
+    {
+        if(n == 0)
+            cout<<"Queue Underflow"<<endl;
+
+        else
+        {
+            cout<<"Treated Patient: "<<name[0]<<endl;
+            cout<<"Patient ID: "<<id[0]<<endl;
+
+            for(int i = 0; i < n-1; i++)
+            {
+                id[i] = id[i+1];
+                name[i] = name[i+1];
+                priority[i] = priority[i+1];
+            }
+
+            n--;
+        }
+    }
+
+    void peek()
+    {
+        if(n == 0)
+            cout<<"Queue is Empty"<<endl;
+
+        else
+        {
+            cout<<"Next Patient: "<<name[0]<<endl;
+            cout<<"Patient ID: "<<id[0]<<endl;
+            cout<<"Priority: "<<priority[0]<<endl;
+        }
+    }
+
+    void display()
+    {
+        if(n == 0)
+            cout<<"Queue is Empty"<<endl;
+
+        else
+        {
+            cout<<"Patient ID\tName\t\tPriority"<<endl;
+
+            for(int i = 0; i < n; i++)
+            {
+                cout<<id[i]<<"\t\t";
+                cout<<name[i]<<"\t\t";
+                cout<<priority[i]<<endl;
+            }
+        }
+    }
+};
+
+int main()
+{
+    PriorityQueue q;
+    int ch, id, p;
+    string name;
+
+    do
+    {
+        cout<<"\n1. Enqueue";
+        cout<<"\n2. Dequeue";
+        cout<<"\n3. Peek";
+        cout<<"\n4. Display";
+        cout<<"\n5. Exit";
+
+        cout<<"\nEnter Choice: ";
+        cin>>ch;
+
+        switch(ch)
+        {
+            case 1:
+                cout<<"Enter Patient ID: ";
+                cin>>id;
+
+                cout<<"Enter Patient Name: ";
+                cin>>name;
+
+                cout<<"Enter Priority: ";
+                cin>>p;
+
+                q.enqueue(id, name, p);
+                break;
+
+            case 2:
+                q.dequeue();
+                break;
+
+            case 3:
+                q.peek();
+                break;
+
+            case 4:
+                q.display();
+                break;
+
+            case 5:
+                cout<<"Program Ended";
+                break;
+
+            default:
+                cout<<"Invalid Choice";
+                break;
+        }
+
+    }while(ch != 5);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+9 fcfs and sjf
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Scheduling
+{
+    int bt[10], n;
+    int q[10], front, rear;
+
+public:
+
+    Scheduling()
+    {
+        n = 0;
+        front = -1;
+        rear = -1;
+    }
+
+    // Input
+    void input()
+    {
+        cout<<"Enter number of processes: ";
+        cin>>n;
+
+        if(n <= 0 || n > 10)
+        {
+            cout<<"Invalid number of processes!";
+            n = 0;
+            return;
+        }
+
+        for(int i = 0; i < n; i++)
+        {
+            cout<<"Enter burst time of P"<<i+1<<": ";
+            cin>>bt[i];
+
+            if(bt[i] <= 0)
+            {
+                cout<<"Invalid burst time!";
+                n = 0;
+                return;
+            }
+        }
+    }
+
+    // Enqueue
+    void enqueue(int x)
+    {
+        if(rear == 9)
+        {
+            cout<<"Queue Overflow!"<<endl;
+        }
+        else
+        {
+            if(front == -1)
+                front = 0;
+
+            rear++;
+            q[rear] = x;
+        }
+    }
+
+    // Dequeue
+    int dequeue()
+    {
+        if(front == -1 || front > rear)
+        {
+            cout<<"Queue Underflow!"<<endl;
+            return -1;
+        }
+
+        int x = q[front];
+
+        if(front == rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+        else
+        {
+            front++;
+        }
+
+        return x;
+    }
+
+    // FCFS Scheduling
+    void FCFS()
+    {
+        int wt[10], tat[10];
+        int time = 0;
+        int totalWT = 0, totalTAT = 0;
+
+        front = -1;
+        rear = -1;
+
+        for(int i = 0; i < n; i++)
+            enqueue(i);
+
+        cout<<"\n--- FCFS Scheduling ---\n";
+        cout<<"Process\tBT\tWT\tTAT\n";
+
+        while(front != -1)
+        {
+            int i = dequeue();
+
+            if(i == -1)
+                break;
+
+            wt[i] = time;
+            tat[i] = wt[i] + bt[i];
+
+            time = time + bt[i];
+
+            totalWT += wt[i];
+            totalTAT += tat[i];
+
+            cout<<"P"<<i+1<<"\t"
+                <<bt[i]<<"\t"
+                <<wt[i]<<"\t"
+                <<tat[i]<<endl;
+        }
+
+        cout<<"Average WT: "<<(float)totalWT/n<<endl;
+        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
+    }
+
+    // SJF Non-Preemptive
+    void SJF()
+    {
+        int b[10], p[10];
+        int wt[10], tat[10];
+
+        int time = 0;
+        int totalWT = 0, totalTAT = 0;
+
+        front = -1;
+        rear = -1;
+
+        // Copy data
+        for(int i = 0; i < n; i++)
+        {
+            b[i] = bt[i];
+            p[i] = i;
+        }
+
+        // Sort burst time
+        for(int i = 0; i < n-1; i++)
+        {
+            for(int j = 0; j < n-i-1; j++)
+            {
+                if(b[j] > b[j+1])
+                {
+                    int temp = b[j];
+                    b[j] = b[j+1];
+                    b[j+1] = temp;
+
+                    temp = p[j];
+                    p[j] = p[j+1];
+                    p[j+1] = temp;
+                }
+            }
+        }
+
+        // Insert sorted processes into queue
+        for(int i = 0; i < n; i++)
+            enqueue(p[i]);
+
+        cout<<"\n--- SJF Non-Preemptive ---\n";
+        cout<<"Process\tBT\tWT\tTAT\n";
+
+        while(front != -1)
+        {
+            int i = dequeue();
+
+            if(i == -1)
+                break;
+
+            wt[i] = time;
+            tat[i] = wt[i] + bt[i];
+
+            time = time + bt[i];
+
+            totalWT += wt[i];
+            totalTAT += tat[i];
+
+            cout<<"P"<<i+1<<"\t"
+                <<bt[i]<<"\t"
+                <<wt[i]<<"\t"
+                <<tat[i]<<endl;
+        }
+
+        cout<<"Average WT: "<<(float)totalWT/n<<endl;
+        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
+    }
+};
+
+int main()
+{
+    Scheduling s;
+
+    s.input();
+
+    if(s.input, true)
+    {
+        // No operation
+    }
+
+    s.FCFS();
+    s.SJF();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+10 palindrome
+
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Deque
+{
+    char a[100];
+    int front, rear;
+
+public:
+    Deque()
+    {
+        front = -1;
+        rear = -1;
+    }
+
+    void insertRear(char x)
+    {
+        if(rear == 99)
+        {
+            cout<<"Deque Overflow"<<endl;
+            return;
+        }
+        else
+        {
+            if(front == -1)
+                front = 0;
+
+            a[++rear] = x;
+        }
+    }
+
+    bool checkPalindrome(string s)
+    {
+        if(s.length() > 100)
+            return false;
+
+        if(s.length() == 0)
+            return true;    
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            insertRear(s[i]);
+        }
+
+        while(front < rear)
+        {
+            if(a[front] != a[rear])
+                return false;
+            else
+            {
+                front++;
+                rear--;
+            }
+        }
+
+        return true;
+    }
+};
+
+int main()
+{
+    Deque d;
+    string s;
+
+    cout<<"Enter a string: ";
+    cin>>s;
+
+    if(d.checkPalindrome(s))
+        cout<<"String is Palindrome";
+    else
+        cout<<"String is Not Palindrome";
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+11 sentinel search
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class PhoneBook
+{
+    string name[50], mobile[50];
+    int n;
+
+public:
+
+    PhoneBook()
+    {
+        n = 0;
+    }
+
+    int sentinelSearch(string key)
+    {
+        if(n == 0)
+            return -1;
+
+        string last = name[n-1];
+
+        name[n-1] = key;
+
+        int i = 0;
+
+        while(name[i] != key)
+        {
+            i++;
+        }
+
+        name[n-1] = last;
+
+        if(i < n-1 || last == key)
+            return i;
+        else
+            return -1;
+    }
+
+    void insertFriend(string x, string m)
+    {
+        if(n == 50)
+            cout<<"Phone Book is Full"<<endl;
+        else if(sentinelSearch(x) != -1)
+            cout<<"Friend Already Exists"<<endl;
+        else
+        {
+            int i = n-1;
+
+            while(i >= 0 && name[i] > x)
+            {
+                name[i+1] = name[i];
+                mobile[i+1] = mobile[i];
+                i--;
+            }
+
+            name[i+1] = x;
+            mobile[i+1] = m;
+
+            n++;
+
+            cout<<"Friend Added Successfully"<<endl;
+        }
+    }
+
+    void searchFriend(string x)
+    {
+        int pos = sentinelSearch(x);
+
+        if(pos == -1)
+            cout<<"Friend Not Found"<<endl;
+        else
+        {
+            cout<<"Friend Found"<<endl;
+            cout<<"Name: "<<name[pos]<<endl;
+            cout<<"Mobile: "<<mobile[pos]<<endl;
+        }
+    }
+
+    void display()
+    {
+        if(n == 0)
+            cout<<"Phone Book is Empty"<<endl;
+        else
+        {
+            cout<<"\nName\t\tMobile Number\n";
+
+            for(int i=0; i<n; i++)
+            {
+                cout<<name[i]<<"\t\t"<<mobile[i]<<endl;
+            }
+        }
+    }
+};
+
+int main()
+{
+    PhoneBook p;
+    int ch;
+    string x, m;
+
+    do
+    {
+        cout<<"\n1. Insert Friend";
+        cout<<"\n2. Search Friend";
+        cout<<"\n3. Display Phone Book";
+        cout<<"\n4. Exit";
+
+        cout<<"\nEnter Choice: ";
+        cin>>ch;
+
+        switch(ch)
+        {
+            case 1:
+                cout<<"Enter Friend Name: ";
+                cin>>x;
+
+                cout<<"Enter Mobile Number: ";
+                cin>>m;
+
+                p.insertFriend(x,m);
+                break;
+
+            case 2:
+                cout<<"Enter Name to Search: ";
+                cin>>x;
+
+                p.searchFriend(x);
+                break;
+
+            case 3:
+                p.display();
+                break;
+
+            case 4:
+                cout<<"Program Ended";
+                break;
+
+            default:
+                cout<<"Invalid Choice";
+        }
+
+    }while(ch != 4);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+12 merge sort
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class MergeSort
+{
+    float a[50], temp[50];
+    int n;
+public:
+
+    MergeSort()
+    {
+        n = 0;
+    }
+
+    void input()
+    {
+        cout<<"Enter number of students: ";
+        cin>>n;
+        if(n <= 0 || n > 50)
+        {
+            cout<<"Invalid number of students"<<endl;
+            n = 0;
+        }
+        else
+        {
+            for(int i=0; i<n; i++)
+            {
+                cout<<"Enter percentage of student "<<i+1<<": ";
+                cin>>a[i];
+            }
+        }
+    }
+
+    void merge(int low, int mid, int high)
+    {
+        int i = low;
+        int j = mid+1;
+        int k = low;
+
+        while(i <= mid && j <= high)
+        {
+            if(a[i] <= a[j])
+                temp[k++] = a[i++];
+            else
+                temp[k++] = a[j++];
+        }
+
+        while(i <= mid)
+            temp[k++] = a[i++];
+        while(j <= high)
+            temp[k++] = a[j++];
+        for(int i=low; i<=high; i++)
+            a[i] = temp[i];
+    }
+
+    void sort(int low, int high)
+    {
+        if(low < high)
+        {
+            int mid = (low+high)/2;
+            sort(low, mid);
+            sort(mid+1, high);
+            merge(low, mid, high);
+        }
+    }
+
+    void display()
+    {
+        if(n == 0)
+            cout<<"No data available"<<endl;
+        else
+        {
+            cout<<"\nPercentages in Ascending Order:\n";
+            for(int i=0; i<n; i++)
+                cout<<a[i]<<" "; 
+            cout<<endl;
+        }
+    }
+
+    void performSort()
+    {
+        if(n > 0)
+            sort(0, n-1);
+    }
+};
+
+int main()
+{
+    MergeSort m;
+
+    m.input();
+
+    m.performSort();
+
+    m.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+13 hash linked list 
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int data;
+    Node *next;
+
+    Node()
+    {
+        data = 0;
+        next = NULL;
+    }
+};
+
+class HashTable
+{
+    Node *table[12];
+
+public:
+
+    // Default Constructor
+    HashTable()
+    {
+        for(int i = 0; i < 12; i++)
+        {
+            table[i] = NULL;
+        }
+    }
+
+    void insert(int key)
+    {
+        int index = key % 12;
+
+        Node *newNode = new Node;
+        newNode->data = key;
+
+        // Insert at beginning
+        newNode->next = table[index];
+        table[index] = newNode;
+    }
+
+    void display()
+    {
+        cout<<"\nHash Table:\n";
+
+        for(int i = 0; i < 12; i++)
+        {
+            cout<<i<<" -> ";
+
+            Node *temp = table[i];
+
+            while(temp != NULL)
+            {
+                cout<<temp->data<<" -> ";
+                temp = temp->next;
+            }
+
+            cout<<"NULL"<<endl;
+        }
+    }
+};
+
+int main()
+{
+    HashTable h;
+
+    int a[12] = {10, 5, 4, 14, 15, 20,
+                 1, 11, 6, 16, 36, 28};
+
+    for(int i = 0; i < 12; i++)
+    {
+        h.insert(a[i]);
+    }
+
+    h.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+14 hash linear probing
+
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class HashTable
+{
+    int a[9];
+
+public:
+
+    HashTable()
+    {
+        for(int i = 0; i < 9; i++)
+        {
+            a[i] = -1;
+        }
+    }
+
+    void insert(int key)
+    {
+        int index = key % 9;
+        int i = index;
+
+        while(a[i] != -1)
+        {
+            i = (i + 1) % 9;
+
+            if(i == index)
+            {
+                cout << "Hash Table is Full!" << endl;
+                return;
+            }
+        }
+
+        a[i] = key;
+    }
+
+    void display()
+    {
+        cout << "\nHash Table:\n";
+
+        for(int i = 0; i < 9; i++)
+        {
+            cout << i << " -> ";
+
+            if(a[i] == -1)
+                cout << "EMPTY";
+            else
+                cout << a[i];
+
+            cout << endl;
+        }
+    }
+};
+
+int main()
+{
+    HashTable h;
+    int n, key;
+
+    cout << "Enter number of medicines: ";
+    cin >> n;
+
+    if(n < 1 || n > 9)
+    {
+        cout << "Invalid number";
+        return 0;
+    }
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << "Enter medicine key: ";
+        cin >> key;
+
+        if(key < 0)
+        {
+            cout << "Enter non-negative key" << endl;
+            i--;
+        }
+        else
+        {
+            h.insert(key);
+        }
+    }
+
+    h.display();
+
+    return 0;
+}
+
+
+
+
+
