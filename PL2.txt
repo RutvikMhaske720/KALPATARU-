@@ -1456,3 +1456,171 @@ int main()
 
 
 
+
+
+
+
+Fibonacci search
+
+
+
+
+
+
+
+
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Student
+{
+public:
+    int roll;
+    string name, dept;
+    float sgpa;
+
+    Student()
+    {
+        roll=0;
+        name="";
+        dept="";
+        sgpa=0;
+    }
+
+    void accept()
+    {
+        cout<<"\nEnter Roll No: ";
+        cin>>roll;
+
+        cout<<"Enter Name: ";
+        cin.ignore();
+        getline(cin,name);
+
+        cout<<"Enter SGPA: ";
+        cin>>sgpa;
+
+        cout<<"Enter Department: ";
+        cin.ignore();
+        getline(cin,dept);
+    }
+
+    void display()
+    {
+        cout<<"\nRoll No: "<<roll;
+        cout<<"\nName: "<<name;
+        cout<<"\nSGPA: "<<sgpa;
+        cout<<"\nDepartment: "<<dept;
+    }
+
+    int fibonacci_search(Student s[], int n)
+    {
+        string key="Computer";
+
+        int fib2=0, fib1=1;
+        int fib=fib2+fib1;
+
+        while(fib<n)
+        {
+            fib2=fib1;
+            fib1=fib;
+            fib=fib2+fib1;
+        }
+
+        int offset=-1;
+
+        while(fib>1)
+        {
+            int i=offset+fib2;
+
+            if(i>=n)
+                i=n-1;
+
+            if(s[i].dept<key)
+            {
+                fib=fib1;
+                fib1=fib2;
+                fib2=fib-fib1;
+                offset=i;
+            }
+            else if(s[i].dept>key)
+            {
+                fib=fib2;
+                fib1=fib1-fib2;
+                fib2=fib-fib1;
+            }
+            else
+            {
+                return i;
+            }
+        }
+
+        if(fib1 && offset+1<n && s[offset+1].dept==key)
+            return offset+1;
+
+        return -1;
+    }
+};
+
+int main()
+{
+    Student s[50],temp;
+    int n, pos;
+
+    cout<<"Enter number of students (minimum 15): ";
+    cin>>n;
+
+    if(n<15 || n>50)
+    {
+        cout<<"Invalid number of students!";
+        return 0;
+    }
+
+    // Accept student details
+    for(int i=0;i<n;i++)
+    {
+        cout<<"\nEnter Student "<<i+1<<" Details:";
+        s[i].accept();
+    }
+
+    // Bubble Sort by Department
+    for(int i=0;i<n-1;i++)
+    {
+        for(int j=0;j<n-i-1;j++)
+        {
+            if(s[j].dept>s[j+1].dept)
+            {
+                temp=s[j];
+                s[j]=s[j+1];
+                s[j+1]=temp;
+            }
+        }
+    }
+
+    // Fibonacci Search
+    pos=s[0].fibonacci_search(s,n);
+
+    if(pos==-1)
+    {
+        cout<<"\nStudent does not belong to Computer Department!";
+    }
+    else
+    {
+        cout<<"\nStudent belongs to Computer Department!";
+        cout<<"\nStudent Details:";
+        s[pos].display();
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
