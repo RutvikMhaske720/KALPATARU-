@@ -1,1002 +1,118 @@
-1.	Rotation
+1. Bresenhem line 
 
 
 
 
 
+#include <GL/glut.h>
+#include <stdlib.h>
 
-
-
-#include<iostream>
-using namespace std;
-
-class rotation
+void draw_pixel(int x, int y)
 {
-    int arr[100], n, k;
-
-public:
-    rotation()
-    {
-        n = 0;
-        k = 0;
-
-        for(int i = 0; i < 100; i++)
-        {
-            arr[i] = 0;
-        }
-    }
-
-    void input()
-    {
-        cout<<"Enter the size of array :"<<endl;
-        cin>>n;
-
-        if(n <= 0 || n > 100)
-        {
-            cout<<"Invalid array size"<<endl;
-            n = 0;
-            return;
-        }
-
-        cout<<"Enter the elements :"<<endl;
-        for(int i = 0; i < n; i++)
-        {
-            cin>>arr[i];
-        }
-
-        cout<<"Enter the elements for rotation :"<<endl;
-        cin>>k;
-
-        if(k < 0)
-        {
-            cout<<"Invalid rotation count"<<endl;
-            k = 0;
-        }
-
-        k = k % n;
-    }
-
-    void display()
-    {
-        for(int i = 0; i < n; i++)
-        {
-            cout<<arr[i]<<" ";
-        }
-        cout<<endl;
-    }
-
-    void leftR()
-    {
-        if(n == 0)
-            return;
-        for(int i = 0; i < k; i++)
-        {
-            int temp = arr[0];
-
-            for(int j = 0; j < n-1; j++)
-            {
-                arr[j] = arr[j+1];
-            }
-
-            arr[n-1] = temp;
-        }
-        display();
-    }
-
-    void rightR()
-    {
-        if(n == 0)
-            return;
-        for(int i = 0; i < k; i++)
-        {
-            int temp = arr[n-1];
-
-            for(int j = n-1; j > 0; j--)
-            {
-                arr[j] = arr[j-1];
-            }
-
-            arr[0] = temp;
-        }
-        display();
-    }
-};
-
-int main()
-{
-    rotation s;
-    int choice;
-    do
-    {
-        cout<<"\n1. Left Rotation";
-        cout<<"\n2. Right Rotation";
-        cout<<"\n3. Exit"<<endl;
-
-        cout<<"Enter your choice :";
-        cin>>choice;
-
-        switch(choice)
-        {
-            case 1:
-                s.input();
-                s.leftR();
-                break;
-
-            case 2:
-                s.input();
-                s.rightR();
-                break;
-
-            case 3:
-                break;
-
-            default:
-                cout<<"Invalid choice"<<endl;
-                break;
-        }
-
-    }while(choice != 3);
-
-    return 0;
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+    glFlush();
 }
 
-
-
-
-
-
-
-
-
-2 matrix
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class arr
+void draw_line(int x1, int y1, int x2, int y2)
 {
-    int a[10][10], r, c;
+    int dx = abs(x2 - x1);
+    int dy = abs(y2 - y1);
+    int incx = 1, incy = 1;
+    int x = x1, y = y1;
+    int p, inc1, inc2, i;
 
-public:
+    if (x2 < x1)
+        incx = -1;
 
-    arr()
+    if (y2 < y1)
+        incy = -1;
+
+    if (dx > dy)
     {
-        r = 0;
-        c = 0;
-    }
+        p = 2 * dy - dx;
+        inc1 = 2 * (dy - dx);
+        inc2 = 2 * dy;
 
-    void input()
-    {
-        cout<<"Enter the number of rows :"<<endl;
-        cin>>r;
-
-        cout<<"Enter the number of columns :"<<endl;
-        cin>>c;
-
-        if(r <= 0 || r > 10 || c <= 0 || c > 10)
+        for (i = 0; i < dx; i++)
         {
-            cout<<"Invalid matrix size"<<endl;
-            r = 0;
-            c = 0;
-            return;
-        }
+            draw_pixel(x, y);
 
-        cout<<"Enter the elements :"<<endl;
-
-        for(int i = 0; i < r; i++)
-        {
-            for(int j = 0; j < c; j++)
+            if (p >= 0)
             {
-                cin>>a[i][j];
-            }
-        }
-    }
-
-    void display()
-    {
-        for(int i = 0; i < r; i++)
-        {
-            for(int j = 0; j < c; j++)
-            {
-                cout<<a[i][j]<<" ";
-            }
-            cout<<endl;
-        }
-        cout<<endl;
-    }
-
-    void addition(arr m1, arr m2)
-    {
-        if(m1.r == 0 || m2.r == 0)
-        {
-            cout<<"Invalid matrix"<<endl;
-            return;
-        }
-
-        if(m1.r != m2.r || m1.c != m2.c)
-        {
-            cout<<"Invalid matrix for addition"<<endl;
-            return;
-        }
-
-        r = m1.r;
-        c = m1.c;
-
-        for(int i = 0; i < r; i++)
-        {
-            for(int j = 0; j < c; j++)
-            {
-                a[i][j] = m1.a[i][j] + m2.a[i][j];
-            }
-        }
-
-        display();
-    }
-
-    void mul(arr m1, arr m2)
-    {
-        if(m1.r == 0 || m2.r == 0)
-        {
-            cout<<"Invalid matrix"<<endl;
-            return;
-        }
-
-        if(m1.c != m2.r)
-        {
-            cout<<"Invalid matrix for multiplication"<<endl;
-            return;
-        }
-
-        r = m1.r;
-        c = m2.c;
-
-        for(int i = 0; i < r; i++)
-        {
-            for(int j = 0; j < c; j++)
-            {
-                a[i][j] = 0;
-
-                for(int k = 0; k < m1.c; k++)
-                {
-                    a[i][j] += m1.a[i][k] * m2.a[k][j];
-                }
-            }
-        }
-
-        display();
-    }
-};
-
-int main()
-{
-    arr m1, m2, result;
-    int choice;
-
-    do
-    {
-        cout<<"\n1. Addition";
-        cout<<"\n2. Multiplication";
-        cout<<"\n3. Exit"<<endl;
-
-        cout<<"Enter your choice :";
-        cin>>choice;
-
-        switch(choice)
-        {
-            case 1:
-                cout<<"Enter the 1st matrix :"<<endl;
-                m1.input();
-
-                cout<<"Enter the 2nd matrix :"<<endl;
-                m2.input();
-
-                result.addition(m1, m2);
-                break;
-            case 2:
-                cout<<"Enter the 1st matrix :"<<endl;
-                m1.input();
-
-                cout<<"Enter the 2nd matrix :"<<endl;
-                m2.input();
-
-                result.mul(m1, m2);
-                break;
-            case 3:
-                break;
-
-            default:
-                cout<<"Invalid choice"<<endl;
-        }
-
-    }while(choice != 3);
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-3 polynomial
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class node
-{
-public:
-    int coeff, pow;
-    node *next;
-
-    node(int c, int p)
-    {
-        coeff = c;
-        pow = p;
-        next = NULL;
-    }
-};
-
-class Polynomial
-{
-    node *head;
-
-public:
-
-    Polynomial()
-    {
-        head = NULL;
-    }
-
-    void insert(int c, int p)
-    {
-        node *temp = new node(c,p);
-
-        if(head == NULL)
-            head = temp;
-        else
-        {
-            node *t = head;
-
-            while(t->next != NULL)
-                t = t->next;
-
-            t->next = temp;
-        }
-    }
-
-    void input()
-    {
-        int n,c,p;
-
-        cout<<"Enter number of terms: ";
-        cin>>n;
-
-        for(int i=0; i<n; i++)
-        {
-            cout<<"Enter coefficient and power: ";
-            cin>>c>>p;
-            insert(c,p);
-        }
-    }
-
-    void add(Polynomial p1, Polynomial p2)
-    {
-        node *a = p1.head;
-        node *b = p2.head;
-
-        while(a != NULL && b != NULL)
-        {
-            if(a->pow == b->pow)
-            {
-                insert(a->coeff + b->coeff, a->pow);
-                a = a->next;
-                b = b->next;
-            }
-            else if(a->pow > b->pow)
-            {
-                insert(a->coeff, a->pow);
-                a = a->next;
+                y = y + incy;
+                p = p + inc1;
             }
             else
             {
-                insert(b->coeff, b->pow);
-                b = b->next;
-            }
-        }
-
-        while(a != NULL)
-        {
-            insert(a->coeff, a->pow);
-            a = a->next;
-        }
-
-        while(b != NULL)
-        {
-            insert(b->coeff, b->pow);
-            b = b->next;
-        }
-    }
-
-    void display()
-    {
-        node *t = head;
-
-        while(t != NULL)
-        {
-            cout<<t->coeff<<"x^"<<t->pow;
-
-            if(t->next != NULL)
-                cout<<" + ";
-
-            t = t->next;
-        }
-
-        cout<<endl;
-    }
-};
-
-int main()
-{
-    Polynomial p1,p2,p3;
-
-    cout<<"Enter first polynomial:\n";
-    p1.input();
-
-    cout<<"Enter second polynomial:\n";
-    p2.input();
-
-    cout<<"\nFirst polynomial: ";
-    p1.display();
-
-    cout<<"Second polynomial: ";
-    p2.display();
-
-    p3.add(p1,p2);
-
-    cout<<"Addition: ";
-    p3.display();
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-4 merge and sort linked list
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class node
-{
-public:
-    int data;
-    node *prev, *next;
-
-    node(int x)
-    {
-        data = x;
-        prev = next = NULL;
-    }
-};
-
-class DLL
-{
-    node *head;
-
-public:
-
-    DLL()
-    {
-        head = NULL;
-    }
-
-    void insert(int x)
-    {
-        node *temp = new node(x);
-
-        if(head == NULL)
-            head = temp;
-        else
-        {
-            node *t = head;
-
-            while(t->next != NULL)
-                t = t->next;
-
-            t->next = temp;
-            temp->prev = t;
-        }
-    }
-
-    void input()
-    {
-        int n, x;
-
-        cout<<"Enter number of nodes: ";
-        cin>>n;
-
-        for(int i=0; i<n; i++)
-        {
-            cout<<"Enter data: ";
-            cin>>x;
-            insert(x);
-        }
-    }
-
-    void merge(DLL l1, DLL l2)
-    {
-        node *a = l1.head;
-        node *b = l2.head;
-
-        while(a != NULL || b != NULL)
-        {
-            if(a != NULL)
-            {
-                insert(a->data);
-                a = a->next;
+                p = p + inc2;
             }
 
-            if(b != NULL)
-            {
-                insert(b->data);
-                b = b->next;
-            }
-        }
-    }
-
-    void sort()
-    {
-        node *i, *j;
-        int temp;
-
-        for(i = head; i != NULL; i = i->next)
-        {
-            for(j = i->next; j != NULL; j = j->next)
-            {
-                if(i->data > j->data)
-                {
-                    temp = i->data;
-                    i->data = j->data;
-                    j->data = temp;
-                }
-            }
-        }
-    }
-
-    void display()
-    {
-        node *t = head;
-
-        while(t != NULL)
-        {
-            cout<<t->data<<" ";
-            t = t->next;
+            x = x + incx;
         }
 
-        cout<<endl;
-    }
-};
-
-int main()
-{
-    DLL l1, l2, l3;
-
-    cout<<"Enter first linked list:\n";
-    l1.input();
-
-    cout<<"Enter second linked list:\n";
-    l2.input();
-
-    cout<<"\nFirst linked list: ";
-    l1.display();
-
-    cout<<"Second linked list: ";
-    l2.display();
-
-    l3.merge(l1,l2);
-
-    cout<<"\nAfter alternate merging: ";
-    l3.display();
-
-    l3.sort();
-
-    cout<<"After sorting: ";
-    l3.display();
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-5 railway reservation
-
-
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class Node
-{
-public:
-    int seat;
-    string name;
-    Node *next;
-
-    Node(int s, string n)
-    {
-        seat = s;
-        name = n;
-        next = NULL;
-    }
-};
-
-class Railway
-{
-    Node *head;
-    int count;
-
-public:
-
-    Railway()
-    {
-        head = NULL;
-        count = 0;
-    }
-
-    // Book Ticket
-    void book(int s, string n)
-    {
-        if(count == 5)
-        {
-            cout<<"All seats booked!"<<endl;
-            return;
-        }
-
-        Node *temp = head;
-
-        if(head != NULL)
-        {
-            do
-            {
-                if(temp->seat == s)
-                {
-                    cout<<"Seat already booked!"<<endl;
-                    return;
-                }
-
-                temp = temp->next;
-
-            }while(temp != head);
-        }
-
-        Node *newNode = new Node(s,n);
-
-        if(head == NULL)
-        {
-            head = newNode;
-            newNode->next = head;
-        }
-        else
-        {
-            temp = head;
-
-            while(temp->next != head)
-                temp = temp->next;
-
-            temp->next = newNode;
-            newNode->next = head;
-        }
-
-        count++;
-
-        cout<<"Ticket booked!"<<endl;
-    }
-
-    // Cancel Ticket
-    void cancel()
-    {
-        if(head == NULL)
-        {
-            cout<<"No tickets booked!"<<endl;
-            return;
-        }
-
-        int s;
-        cout<<"Enter seat number: ";
-        cin>>s;
-
-        Node *temp = head;
-        Node *prev = NULL;
-
-        do
-        {
-            if(temp->seat == s)
-            {
-                if(temp == head)
-                {
-                    if(head->next == head)
-                        head = NULL;
-                    else
-                    {
-                        Node *last = head;
-
-                        while(last->next != head)
-                            last = last->next;
-
-                        head = head->next;
-                        last->next = head;
-                    }
-                }
-                else
-                    prev->next = temp->next;
-
-                delete temp;
-                count--;
-
-                cout<<"Ticket cancelled!"<<endl;
-                return;
-            }
-
-            prev = temp;
-            temp = temp->next;
-
-        }while(temp != head);
-
-        cout<<"Seat not found!"<<endl;
-    }
-
-    // Display Tickets
-    void display()
-    {
-        if(head == NULL)
-        {
-            cout<<"No tickets booked!"<<endl;
-            return;
-        }
-
-        Node *temp = head;
-
-        cout<<"\nBooked Tickets:\n";
-
-        do
-        {
-            cout<<temp->seat<<"  "<<temp->name<<endl;
-            temp = temp->next;
-
-        }while(temp != head);
-    }
-};
-
-int main()
-{
-    Railway r;
-
-    int n, s, choice;
-    string name;
-
-    cout<<"Enter number of passengers (1-5): ";
-    cin>>n;
-
-    if(n < 1 || n > 5)
-    {
-        cout<<"Invalid number!";
-        return 0;
-    }
-
-    for(int i = 0; i < n; i++)
-    {
-        cout<<"Enter seat number: ";
-        cin>>s;
-
-        cout<<"Enter passenger name: ";
-        cin>>name;
-
-        r.book(s,name);
-    }
-
-    do
-    {
-        cout<<"\n1. Cancel Ticket";
-        cout<<"\n2. Display Tickets";
-        cout<<"\n3. Exit";
-
-        cout<<"\nEnter choice: ";
-        cin>>choice;
-
-        switch(choice)
-        {
-            case 1:
-                r.cancel();
-                break;
-
-            case 2:
-                r.display();
-                break;
-
-            case 3:
-                cout<<"Thank You!";
-                break;
-
-            default:
-                cout<<"Invalid choice!";
-        }
-
-    }while(choice != 3);
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-6  8 queens 
-
-
-
-
-
-
-
-
-
-#include<iostream>
-#include<cstdlib>
-using namespace std;
-
-class Stack
-{
-    int a[8], top;
-
-public:
-
-    Stack()
-    {
-        top = -1;
-    }
-
-    void push(int x)
-    {
-        if(top == 7)
-            cout<<"Stack Overflow";
-        else
-            a[++top] = x;
-    }
-
-    void pop()
-    {
-        if(top == -1)
-            cout<<"Stack Underflow";
-        else
-            top--;
-    }
-
-    int peek()
-    {
-        if(top == -1)
-            return -1;
-        else
-            return a[top];
-    }
-
-    bool safe(int row, int col)
-    {
-        for(int i=0; i<row; i++)
-        {
-            if(a[i] == col ||
-               abs(a[i]-col) == abs(i-row))
-                return false;
-        }
-
-        return true;
-    }
-
-    bool solve(int row)
-    {
-        if(row == 8)
-            return true;
-        else
-        {
-            for(int col=0; col<8; col++)
-            {
-                if(safe(row,col))
-                {
-                    push(col);
-
-                    if(solve(row+1))
-                        return true;
-                    else
-                        pop();
-                }
-            }
-        }
-
-        return false;
-    }
-
-    void display()
-    {
-        for(int i=0; i<8; i++)
-        {
-            for(int j=0; j<8; j++)
-            {
-                if(a[i] == j)
-                    cout<<"Q ";
-                else
-                    cout<<". ";
-            }
-
-            cout<<endl;
-        }
-    }
-};
-
-int main()
-{
-    Stack s;
-
-    if(s.solve(0))
-    {
-        cout<<"Solution of 8 Queens:\n";
-        cout<<"Stack top element: "<<s.peek()<<endl;
-        s.display();
+        draw_pixel(x, y);
     }
     else
-        cout<<"No solution found!";
+    {
+        p = 2 * dx - dy;
+        inc1 = 2 * (dx - dy);
+        inc2 = 2 * dx;
+
+        for (i = 0; i < dy; i++)
+        {
+            draw_pixel(x, y);
+
+            if (p >= 0)
+            {
+                x = x + incx;
+                p = p + inc1;
+            }
+            else
+            {
+                p = p + inc2;
+            }
+
+            y = y + incy;
+        }
+
+        draw_pixel(x, y);
+    }
+}
+
+void display()
+{
+    // Change these coordinates for your object
+
+    // Example: Triangle
+    draw_line(-100, -100, 100, -100);
+    draw_line(100, -100, 0, 100);
+    draw_line(0, 100, -100, -100);
+}
+
+void myInit()
+{
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-250, 250, -250, 250, -1, 1);
+    glColor3f(1, 1, 1);
+    glPointSize(3);
+}
+
+int main(int argc, char **argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(0, 0);
+    glutCreateWindow("Bresenham Line Algorithm");
+
+    myInit();
+    glutDisplayFunc(display);
+    glutMainLoop();
 
     return 0;
 }
@@ -1009,1059 +125,1426 @@ int main()
 
 
 
-7 tower of hanoi
 
 
 
+
+
+
+
+
+2.DDA Line
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+#include <stdlib.h>
+
+void draw_pixel(int x, int y)
+{
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+    glFlush();
+}
+
+void draw_line(int x1, int y1, int x2, int y2)
+{
+    float dx = x2 - x1;
+    float dy = y2 - y1;
+    float steps, xinc, yinc;
+    float x = x1, y = y1;
+
+    if (abs(dx) > abs(dy))
+        steps = abs(dx);
+    else
+        steps = abs(dy);
+
+    if (steps == 0)
+    {
+        draw_pixel(x1, y1);
+        return;
+    }
+
+    xinc = dx / steps;
+    yinc = dy / steps;
+
+    for (int i = 0; i <= steps; i++)
+    {
+        draw_pixel((int)(x + 0.5), (int)(y + 0.5));
+        x = x + xinc;
+        y = y + yinc;
+    }
+}
+
+void display()
+{
+    // Example: Triangle
+    draw_line(-100, -100, 100, -100);
+    draw_line(100, -100, 0, 100);
+    draw_line(0, 100, -100, -100);
+}
+
+void myInit()
+{
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-250, 250, -250, 250, -1, 1);
+    glColor3f(1, 1, 1);
+    glPointSize(3);
+}
+
+int main(int argc, char **argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(0, 0);
+    glutCreateWindow("DDA Line Algorithm");
+
+    myInit();
+    glutDisplayFunc(display);
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3.Bresenhem circle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+void draw_pixel(int x, int y)
+{
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+}
+
+void draw_circle(int xc, int yc, int r)
+{
+    int x = 0;
+    int y = r;
+    int p = 3 - 2 * r;
+
+    while (x <= y)
+    {
+        draw_pixel(xc + x, yc + y);
+        draw_pixel(xc - x, yc + y);
+        draw_pixel(xc + x, yc - y);
+        draw_pixel(xc - x, yc - y);
+
+        draw_pixel(xc + y, yc + x);
+        draw_pixel(xc - y, yc + x);
+        draw_pixel(xc + y, yc - x);
+        draw_pixel(xc - y, yc - x);
+
+        if (p < 0)
+        {
+            p = p + 4 * x + 6;
+        }
+        else
+        {
+            p = p + 4 * (x - y) + 10;
+            y--;
+        }
+
+        x++;
+    }
+}
+
+void display()
+{
+    draw_circle(0, 0, 100);
+    glFlush();
+}
+
+void myInit()
+{
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-250, 250, -250, 250, -1, 1);
+    glColor3f(1, 1, 1);
+    glPointSize(3);
+}
+
+int main(int argc, char **argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutCreateWindow("Bresenham Circle");
+
+    myInit();
+    glutDisplayFunc(display);
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+4.Midpoint circle 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+void draw_pixel(int x, int y)
+{
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+}
+
+void draw_circle(int xc, int yc, int r)
+{
+    int x = 0;
+    int y = r;
+    int p = 1 - r;
+
+    while (x <= y)
+    {
+        draw_pixel(xc + x, yc + y);
+        draw_pixel(xc - x, yc + y);
+        draw_pixel(xc + x, yc - y);
+        draw_pixel(xc - x, yc - y);
+        draw_pixel(xc + y, yc + x);
+        draw_pixel(xc - y, yc + x);
+        draw_pixel(xc + y, yc - x);
+        draw_pixel(xc - y, yc - x);
+
+        if (p < 0)
+        {
+            p = p + 2 * x + 3;
+        }
+        else
+        {
+            p = p + 2 * (x - y) + 5;
+            y--;
+        }
+
+        x++;
+    }
+}
+
+void draw_half_circle(int xc, int yc, int r)
+{
+    int x = 0;
+    int y = r;
+    int p = 1 - r;
+
+    while (x <= y)
+    {
+        draw_pixel(xc + x, yc - y);
+        draw_pixel(xc - x, yc - y);
+        draw_pixel(xc + y, yc - x);
+        draw_pixel(xc - y, yc - x);
+
+        if (p < 0)
+        {
+            p = p + 2 * x + 3;
+        }
+        else
+        {
+            p = p + 2 * (x - y) + 5;
+            y--;
+        }
+
+        x++;
+    }
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Full circle
+    draw_circle(0, 0, 100);
+
+    // Lower half circle
+    draw_half_circle(0, 0, 100);
+
+    glFlush();
+}
+
+void myInit()
+{
+    glClearColor(0, 0, 0, 1);
+    glColor3f(1, 1, 1);
+    glPointSize(2);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-200, 200, -200, 200, -1, 1);
+}
+
+int main(int argc, char **argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("Midpoint Circle");
+
+    myInit();
+    glutDisplayFunc(display);
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+5.DDA Circle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+void draw_pixel(int x, int y)
+{
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+    glFlush();
+}
+
+void draw_circle(int xc, int yc, int r)
+{
+    float x = 0, y = r;
+
+    while (x <= y)
+    {
+        draw_pixel(xc + x, yc + y);
+        draw_pixel(xc - x, yc + y);
+        draw_pixel(xc + x, yc - y);
+        draw_pixel(xc - x, yc - y);
+
+        draw_pixel(xc + y, yc + x);
+        draw_pixel(xc - y, yc + x);
+        draw_pixel(xc + y, yc - x);
+        draw_pixel(xc - y, yc - x);
+
+        if (y == 0)
+            break;
+
+        float xinc = 1;
+        float yinc = -x / y;
+
+        x = x + xinc;
+        y = y + yinc;
+    }
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+    glColor3f(0, 0, 0.5);
+    glPointSize(2);
+
+    draw_circle(250, 250, 100);
+
+    glFlush();
+}
+
+void init()
+{
+    glClearColor(0, 0, 0, 1);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 500, 0, 500);
+}
+
+int main(int argc, char **argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutCreateWindow("DDA Circle");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6)  8 connected boundry fill
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+float fill_color[3] = {0.0, 0.0, 1.0};
+float boundary_color[3] = {1.0, 1.0, 1.0};
+
+void myInit()
+{
+    glClearColor(0.0, 0.0, 0.0, 1.0);
+    glColor3f(1.0, 1.0, 1.0);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 400, 0, 400);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+}
+
+void plotPixel(int x, int y, float fill_color[])
+{
+    glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+
+    glFlush();
+}
+
+void boundaryFill(int x, int y, float fill_color[],
+                  float boundary_color[])
+{
+    float current[3];
+
+    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+
+    if ((current[0] != boundary_color[0] ||
+         current[1] != boundary_color[1] ||
+         current[2] != boundary_color[2]) &&
+        (current[0] != fill_color[0] ||
+         current[1] != fill_color[1] ||
+         current[2] != fill_color[2]))
+    {
+        plotPixel(x, y, fill_color);
+
+        boundaryFill(x + 1, y, fill_color, boundary_color);
+        boundaryFill(x, y + 1, fill_color, boundary_color);
+        boundaryFill(x - 1, y, fill_color, boundary_color);
+        boundaryFill(x, y - 1, fill_color, boundary_color);
+
+        boundaryFill(x + 1, y + 1, fill_color, boundary_color);
+        boundaryFill(x - 1, y + 1, fill_color, boundary_color);
+        boundaryFill(x + 1, y - 1, fill_color, boundary_color);
+        boundaryFill(x - 1, y - 1, fill_color, boundary_color);
+    }
+}
+
+void polygonShape()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(1.0, 1.0, 1.0);
+
+    glBegin(GL_LINE_LOOP);
+
+    glVertex2i(150, 350);
+    glVertex2i(230, 350);
+    glVertex2i(230, 300);
+    glVertex2i(300, 300);
+    glVertex2i(300, 230);
+    glVertex2i(220, 230);
+    glVertex2i(220, 280);
+    glVertex2i(150, 280);
+
+    glEnd();
+
+    glFlush();
+
+    boundaryFill(190, 325, fill_color, boundary_color);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+
+    glutInitWindowSize(400, 400);
+    glutInitWindowPosition(400, 150);
+
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+
+    glutCreateWindow("8 Connected Boundary Fill");
+
+    myInit();
+
+    glutDisplayFunc(polygonShape);
+
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7)  4 connected boundry fill
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+float fill_color[3] = {0.0, 0.0, 1.0};
+float boundary_color[3] = {1.0, 1.0, 1.0};
+
+void myInit()
+{
+    glClearColor(0.0, 0.0, 0.0, 1.0);
+    glColor3f(1.0, 1.0, 1.0);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 400, 0, 400);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+}
+
+void plotPixel(int x, int y, float fill_color[])
+{
+    glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+
+    glFlush();
+}
+
+void boundaryFill(int x, int y, float fill_color[],
+                  float boundary_color[])
+{
+    float current[3];
+
+    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+
+    if ((current[0] != boundary_color[0] ||
+         current[1] != boundary_color[1] ||
+         current[2] != boundary_color[2]) &&
+        (current[0] != fill_color[0] ||
+         current[1] != fill_color[1] ||
+         current[2] != fill_color[2]))
+    {
+        plotPixel(x, y, fill_color);
+
+        boundaryFill(x + 1, y, fill_color, boundary_color);
+        boundaryFill(x, y + 1, fill_color, boundary_color);
+        boundaryFill(x - 1, y, fill_color, boundary_color);
+        boundaryFill(x, y - 1, fill_color, boundary_color);
+    }
+}
+
+void polygonShape()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(1.0, 1.0, 1.0);
+
+    glBegin(GL_LINE_LOOP);
+
+    glVertex2i(150, 350);
+    glVertex2i(230, 350);
+    glVertex2i(230, 300);
+    glVertex2i(300, 300);
+    glVertex2i(300, 230);
+    glVertex2i(220, 230);
+    glVertex2i(220, 280);
+    glVertex2i(150, 280);
+
+    glEnd();
+
+    glFlush();
+
+    boundaryFill(190, 325, fill_color, boundary_color);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+
+    glutInitWindowSize(400, 400);
+    glutInitWindowPosition(400, 150);
+
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+
+    glutCreateWindow("4 Connected Boundary Fill");
+
+    myInit();
+
+    glutDisplayFunc(polygonShape);
+
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8)     Flood fill 8 connected 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+float old_color[3] = {1.0, 1.0, 1.0};
+float fill_color[3] = {1.0, 0.0, 0.0};
+
+void myInit()
+{
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 500, 0, 500);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+}
+
+void plotPixel(int x, int y, float fill_color[])
+{
+    glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+
+    glFlush();
+}
+
+void floodFill8(int x, int y, float fill_color[],
+                float old_color[])
+{
+    float current[3];
+
+    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+
+    if (current[0] == old_color[0] &&
+        current[1] == old_color[1] &&
+        current[2] == old_color[2])
+    {
+        plotPixel(x, y, fill_color);
+
+        // 4-connected directions
+        floodFill8(x + 1, y, fill_color, old_color);
+        floodFill8(x, y + 1, fill_color, old_color);
+        floodFill8(x - 1, y, fill_color, old_color);
+        floodFill8(x, y - 1, fill_color, old_color);
+
+        // 4 diagonal directions
+        floodFill8(x + 1, y + 1, fill_color, old_color);
+        floodFill8(x - 1, y + 1, fill_color, old_color);
+        floodFill8(x + 1, y - 1, fill_color, old_color);
+        floodFill8(x - 1, y - 1, fill_color, old_color);
+    }
+}
+
+void polygonShape()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Draw white rectangle boundary
+    glColor3f(1.0, 1.0, 1.0);
+
+    glBegin(GL_LINE_LOOP);
+
+    glVertex2i(100, 100);
+    glVertex2i(250, 100);
+    glVertex2i(250, 300);
+    glVertex2i(100, 300);
+
+    glEnd();
+
+    glFlush();
+
+    // Starting point inside the rectangle
+    floodFill8(102, 102, fill_color, old_color);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(400, 150);
+
+    glutCreateWindow("Flood Fill 8-Connected");
+
+    myInit();
+
+    glutDisplayFunc(polygonShape);
+
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+9)   flood fill 4 connected
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+float old_color[3] = {1.0, 1.0, 1.0};
+float fill_color[3] = {1.0, 0.0, 0.0};
+
+void myInit()
+{
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 500, 0, 500);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+}
+
+void plotPixel(int x, int y, float fill_color[])
+{
+    glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+
+    glFlush();
+}
+
+void floodFill4(int x, int y, float fill_color[],
+                float old_color[])
+{
+    float current[3];
+
+    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+
+    if (current[0] == old_color[0] &&
+        current[1] == old_color[1] &&
+        current[2] == old_color[2])
+    {
+        plotPixel(x, y, fill_color);
+
+        // 4-connected directions
+        floodFill4(x + 1, y, fill_color, old_color);
+        floodFill4(x, y + 1, fill_color, old_color);
+        floodFill4(x - 1, y, fill_color, old_color);
+        floodFill4(x, y - 1, fill_color, old_color);
+    }
+}
+
+void polygonShape()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Draw white rectangle boundary
+    glColor3f(1.0, 1.0, 1.0);
+
+    glBegin(GL_LINE_LOOP);
+
+    glVertex2i(100, 100);
+    glVertex2i(250, 100);
+    glVertex2i(250, 300);
+    glVertex2i(100, 300);
+
+    glEnd();
+
+    glFlush();
+
+    // Starting point inside the rectangle
+    floodFill4(102, 102, fill_color, old_color);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(400, 150);
+
+    glutCreateWindow("Flood Fill 4-Connected");
+
+    myInit();
+
+    glutDisplayFunc(polygonShape);
+
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10.   CUBE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <GL/glut.h>
+
+float theta[3] = {0.0, 0.0, 0.0};
+int axis = 2;
+
+// Draw all six faces of the cube
+void colorcube()
+{
+    glBegin(GL_QUADS);
+
+    // Front face
+    glColor3f(0, 1, 1);
+    glVertex3f(-1, -1, 1);
+
+    glColor3f(1, 0, 1);
+    glVertex3f(1, -1, 1);
+
+    glColor3f(0, 0, 1);
+    glVertex3f(1, 1, 1);
+
+    glColor3f(1, 0.5, 0.8);
+    glVertex3f(-1, 1, 1);
+
+    // Back face
+    glColor3f(1, 0, 0);
+    glVertex3f(-1, -1, -1);
+
+    glColor3f(1, 1, 0);
+    glVertex3f(-1, 1, -1);
+
+    glColor3f(0, 1, 0);
+    glVertex3f(1, 1, -1);
+
+    glColor3f(0, 0, 1);
+    glVertex3f(1, -1, -1);
+
+    // Left face
+    glColor3f(0, 1, 1);
+    glVertex3f(-1, -1, -1);
+
+    glColor3f(0, 0, 1);
+    glVertex3f(-1, -1, 1);
+
+    glColor3f(1, 0, 1);
+    glVertex3f(-1, 1, 1);
+
+    glColor3f(0, 1, 0);
+    glVertex3f(-1, 1, -1);
+
+    // Right face
+    glColor3f(1, 0, 0);
+    glVertex3f(1, -1, -1);
+
+    glColor3f(1, 1, 0);
+    glVertex3f(1, 1, -1);
+
+    glColor3f(0, 1, 1);
+    glVertex3f(1, 1, 1);
+
+    glColor3f(0, 0, 1);
+    glVertex3f(1, -1, 1);
+
+    // Top face
+    glColor3f(0, 1, 1);
+    glVertex3f(-1, 1, -1);
+
+    glColor3f(1, 0, 1);
+    glVertex3f(-1, 1, 1);
+
+    glColor3f(1, 1, 0);
+    glVertex3f(1, 1, 1);
+
+    glColor3f(0, 1, 0);
+    glVertex3f(1, 1, -1);
+
+    // Bottom face
+    glColor3f(1, 0, 1);
+    glVertex3f(-1, -1, -1);
+
+    glColor3f(0, 0, 1);
+    glVertex3f(1, -1, -1);
+
+    glColor3f(0, 1, 1);
+    glVertex3f(1, -1, 1);
+
+    glColor3f(1, 0, 0);
+    glVertex3f(-1, -1, 1);
+
+    glEnd();
+}
+
+// Display and rotate cube
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glLoadIdentity();
+
+    glTranslatef(0, 0, -5);
+
+    glRotatef(theta[0], 1, 0, 0);
+    glRotatef(theta[1], 0, 1, 0);
+    glRotatef(theta[2], 0, 0, 1);
+
+    colorcube();
+
+    glutSwapBuffers();
+}
+
+// Update rotation angle
+void spinCube()
+{
+    theta[axis] += 0.5;
+
+    if (theta[axis] >= 360)
+        theta[axis] -= 360;
+
+    glutPostRedisplay();
+}
+
+// Select rotation axis using mouse
+void mouse(int btn, int state, int x, int y)
+{
+    if (btn == GLUT_LEFT_BUTTON && state == GLUT_DOWN)
+        axis = 0;
+
+    if (btn == GLUT_MIDDLE_BUTTON && state == GLUT_DOWN)
+        axis = 1;
+
+    if (btn == GLUT_RIGHT_BUTTON && state == GLUT_DOWN)
+        axis = 2;
+}
+
+// Initialize OpenGL
+void init()
+{
+    glClearColor(0, 0, 0, 1);
+
+    glEnable(GL_DEPTH_TEST);
+
+    glShadeModel(GL_SMOOTH);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+
+    gluPerspective(45, 1, 1, 100);
+
+    glMatrixMode(GL_MODELVIEW);
+}
+
+// Timer function
+void timer(int value)
+{
+    spinCube();
+
+    glutTimerFunc(16, timer, 0);
+}
+
+// Main function
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+
+    glutInitWindowSize(500, 500);
+    glutInitWindowPosition(100, 100);
+
+    glutCreateWindow("3D Gradient Rotating Cube");
+
+    init();
+
+    glutDisplayFunc(display);
+    glutMouseFunc(mouse);
+
+    glutTimerFunc(0, timer, 0);
+
+    glutMainLoop();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+11) line clipping
+
+
+
+
+
+
+
+
+
+
+COHEN SUTHERLAND-  LINE CLIPPING                                                                                                                                                                                                                
 #include <iostream>
+#include <GL/freeglut.h>
+#include <math.h>
+#include <stdio.h>
+#include <iostream>
+
 using namespace std;
 
-class Tower
+float xmin = -100;
+float ymin = -100;
+float xmax = 100;
+float ymax = 100;
+
+typedef struct points
 {
-public:
-    Tower()
-    {
-    }
+    float x, y;
+    int CODE[4];
+} PT;
 
-    void solve(int n, char source, char aux, char dest)
-    {
-        if(n == 1)
-        {
-            cout << "Move disk 1 from " << source << " to " << dest << endl;
-            return;
-        }
+PT p1, p2, p3, p4;
 
-        solve(n-1, source, dest, aux);
-
-        cout << "Move disk " << n << " from "
-             << source << " to " << dest << endl;
-
-        solve(n-1, aux, source, dest);
-    }
-};
-
-int main()
+void init(void)
 {
-    int n;
-
-    cout << "Enter number of disks: ";
-    cin >> n;
-
-    if(n <= 0)
-    {
-        cout << "Invalid number of disks";
-        return 0;
-    }
-
-    Tower t;
-    t.solve(n, 'A', 'B', 'C');
-
-    return 0;
+    glClearColor(0.0, 0.0, 0.0, 1.0);
+    glMatrixMode(GL_PROJECTION);
+    glPointSize(2.5);
+    gluOrtho2D(-300, 1024, -300, 768);
 }
 
-
-
-
-
-
-
-8 priority queue
-
-
-
-#include<iostream>
-#include<string>
-using namespace std;
-
-class PriorityQueue
+void setCode(PT &point)
 {
-    int id[5], priority[5], n;
-    string name[5];
-
-public:
-    PriorityQueue()
-    {
-        n = 0;
-    }
-
-    void enqueue(int x, string s, int p)
-    {
-        if(n == 5)
-            cout<<"Queue Overflow"<<endl;
-
-        else
-        {
-            int i = n-1;
-
-            while(i >= 0 && priority[i] > p)
-            {
-                id[i+1] = id[i];
-                name[i+1] = name[i];
-                priority[i+1] = priority[i];
-                i--;
-            }
-
-            id[i+1] = x;
-            name[i+1] = s;
-            priority[i+1] = p;
-
-            n++;
-
-            cout<<"Patient Added Successfully"<<endl;
-        }
-    }
-
-    void dequeue()
-    {
-        if(n == 0)
-            cout<<"Queue Underflow"<<endl;
-
-        else
-        {
-            cout<<"Treated Patient: "<<name[0]<<endl;
-            cout<<"Patient ID: "<<id[0]<<endl;
-
-            for(int i = 0; i < n-1; i++)
-            {
-                id[i] = id[i+1];
-                name[i] = name[i+1];
-                priority[i] = priority[i+1];
-            }
-
-            n--;
-        }
-    }
-
-    void peek()
-    {
-        if(n == 0)
-            cout<<"Queue is Empty"<<endl;
-
-        else
-        {
-            cout<<"Next Patient: "<<name[0]<<endl;
-            cout<<"Patient ID: "<<id[0]<<endl;
-            cout<<"Priority: "<<priority[0]<<endl;
-        }
-    }
-
-    void display()
-    {
-        if(n == 0)
-            cout<<"Queue is Empty"<<endl;
-
-        else
-        {
-            cout<<"Patient ID\tName\t\tPriority"<<endl;
-
-            for(int i = 0; i < n; i++)
-            {
-                cout<<id[i]<<"\t\t";
-                cout<<name[i]<<"\t\t";
-                cout<<priority[i]<<endl;
-            }
-        }
-    }
-};
-
-int main()
-{
-    PriorityQueue q;
-    int ch, id, p;
-    string name;
-
-    do
-    {
-        cout<<"\n1. Enqueue";
-        cout<<"\n2. Dequeue";
-        cout<<"\n3. Peek";
-        cout<<"\n4. Display";
-        cout<<"\n5. Exit";
-
-        cout<<"\nEnter Choice: ";
-        cin>>ch;
-
-        switch(ch)
-        {
-            case 1:
-                cout<<"Enter Patient ID: ";
-                cin>>id;
-
-                cout<<"Enter Patient Name: ";
-                cin>>name;
-
-                cout<<"Enter Priority: ";
-                cin>>p;
-
-                q.enqueue(id, name, p);
-                break;
-
-            case 2:
-                q.dequeue();
-                break;
-
-            case 3:
-                q.peek();
-                break;
-
-            case 4:
-                q.display();
-                break;
-
-            case 5:
-                cout<<"Program Ended";
-                break;
-
-            default:
-                cout<<"Invalid Choice";
-                break;
-        }
-
-    }while(ch != 5);
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-9 fcfs and sjf
-
-
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class Scheduling
-{
-    int bt[10], n;
-    int q[10], front, rear;
-
-public:
-
-    Scheduling()
-    {
-        n = 0;
-        front = -1;
-        rear = -1;
-    }
-
-    // Input
-    void input()
-    {
-        cout<<"Enter number of processes: ";
-        cin>>n;
-
-        if(n <= 0 || n > 10)
-        {
-            cout<<"Invalid number of processes!";
-            n = 0;
-            return;
-        }
-
-        for(int i = 0; i < n; i++)
-        {
-            cout<<"Enter burst time of P"<<i+1<<": ";
-            cin>>bt[i];
-
-            if(bt[i] <= 0)
-            {
-                cout<<"Invalid burst time!";
-                n = 0;
-                return;
-            }
-        }
-    }
-
-    // Enqueue
-    void enqueue(int x)
-    {
-        if(rear == 9)
-        {
-            cout<<"Queue Overflow!"<<endl;
-        }
-        else
-        {
-            if(front == -1)
-                front = 0;
-
-            rear++;
-            q[rear] = x;
-        }
-    }
-
-    // Dequeue
-    int dequeue()
-    {
-        if(front == -1 || front > rear)
-        {
-            cout<<"Queue Underflow!"<<endl;
-            return -1;
-        }
-
-        int x = q[front];
-
-        if(front == rear)
-        {
-            front = -1;
-            rear = -1;
-        }
-        else
-        {
-            front++;
-        }
-
-        return x;
-    }
-
-    // FCFS Scheduling
-    void FCFS()
-    {
-        int wt[10], tat[10];
-        int time = 0;
-        int totalWT = 0, totalTAT = 0;
-
-        front = -1;
-        rear = -1;
-
-        for(int i = 0; i < n; i++)
-            enqueue(i);
-
-        cout<<"\n--- FCFS Scheduling ---\n";
-        cout<<"Process\tBT\tWT\tTAT\n";
-
-        while(front != -1)
-        {
-            int i = dequeue();
-
-            if(i == -1)
-                break;
-
-            wt[i] = time;
-            tat[i] = wt[i] + bt[i];
-
-            time = time + bt[i];
-
-            totalWT += wt[i];
-            totalTAT += tat[i];
-
-            cout<<"P"<<i+1<<"\t"
-                <<bt[i]<<"\t"
-                <<wt[i]<<"\t"
-                <<tat[i]<<endl;
-        }
-
-        cout<<"Average WT: "<<(float)totalWT/n<<endl;
-        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
-    }
-
-    // SJF Non-Preemptive
-    void SJF()
-    {
-        int b[10], p[10];
-        int wt[10], tat[10];
-
-        int time = 0;
-        int totalWT = 0, totalTAT = 0;
-
-        front = -1;
-        rear = -1;
-
-        // Copy data
-        for(int i = 0; i < n; i++)
-        {
-            b[i] = bt[i];
-            p[i] = i;
-        }
-
-        // Sort burst time
-        for(int i = 0; i < n-1; i++)
-        {
-            for(int j = 0; j < n-i-1; j++)
-            {
-                if(b[j] > b[j+1])
-                {
-                    int temp = b[j];
-                    b[j] = b[j+1];
-                    b[j+1] = temp;
-
-                    temp = p[j];
-                    p[j] = p[j+1];
-                    p[j+1] = temp;
-                }
-            }
-        }
-
-        // Insert sorted processes into queue
-        for(int i = 0; i < n; i++)
-            enqueue(p[i]);
-
-        cout<<"\n--- SJF Non-Preemptive ---\n";
-        cout<<"Process\tBT\tWT\tTAT\n";
-
-        while(front != -1)
-        {
-            int i = dequeue();
-
-            if(i == -1)
-                break;
-
-            wt[i] = time;
-            tat[i] = wt[i] + bt[i];
-
-            time = time + bt[i];
-
-            totalWT += wt[i];
-            totalTAT += tat[i];
-
-            cout<<"P"<<i+1<<"\t"
-                <<bt[i]<<"\t"
-                <<wt[i]<<"\t"
-                <<tat[i]<<endl;
-        }
-
-        cout<<"Average WT: "<<(float)totalWT/n<<endl;
-        cout<<"Average TAT: "<<(float)totalTAT/n<<endl;
-    }
-};
-
-int main()
-{
-    Scheduling s;
-
-    s.input();
-
-    if(s.input, true)
-    {
-        // No operation
-    }
-
-    s.FCFS();
-    s.SJF();
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-10 palindrome
-
-
-
-
-
-
-
-
-
-#include<iostream>
-#include<string>
-using namespace std;
-
-class Deque
-{
-    char a[100];
-    int front, rear;
-
-public:
-    Deque()
-    {
-        front = -1;
-        rear = -1;
-    }
-
-    void insertRear(char x)
-    {
-        if(rear == 99)
-        {
-            cout<<"Deque Overflow"<<endl;
-            return;
-        }
-        else
-        {
-            if(front == -1)
-                front = 0;
-
-            a[++rear] = x;
-        }
-    }
-
-    bool checkPalindrome(string s)
-    {
-        if(s.length() > 100)
-            return false;
-
-        if(s.length() == 0)
-            return true;    
-
-        for(int i = 0; i < s.length(); i++)
-        {
-            insertRear(s[i]);
-        }
-
-        while(front < rear)
-        {
-            if(a[front] != a[rear])
-                return false;
-            else
-            {
-                front++;
-                rear--;
-            }
-        }
-
-        return true;
-    }
-};
-
-int main()
-{
-    Deque d;
-    string s;
-
-    cout<<"Enter a string: ";
-    cin>>s;
-
-    if(d.checkPalindrome(s))
-        cout<<"String is Palindrome";
+    if (point.x < xmin)
+        point.CODE[3] = 1;
     else
-        cout<<"String is Not Palindrome";
+        point.CODE[3] = 0;
 
-    return 0;
+    if (point.x > xmax)
+        point.CODE[2] = 1;
+    else
+        point.CODE[2] = 0;
+
+    if (point.y < ymin)
+        point.CODE[1] = 1;
+    else
+        point.CODE[1] = 0;
+
+    if (point.y > ymax)
+        point.CODE[0] = 1;
+    else
+        point.CODE[0] = 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-11 sentinel search
-
-
-
-
-
-
-
-
-#include<iostream>
-#include<string>
-using namespace std;
-
-class PhoneBook
+int setVisible(PT p1, PT p2)
 {
-    string name[50], mobile[50];
-    int n;
+    int flag = 1;
+    PT ptemp;
 
-public:
+    for (int i = 0; i < 4; i++)
+        if (p1.CODE[i] != 0 || p2.CODE[i] != 0)
+            flag = 0;
 
-    PhoneBook()
-    {
-        n = 0;
-    }
-
-    int sentinelSearch(string key)
-    {
-        if(n == 0)
-            return -1;
-
-        string last = name[n-1];
-
-        name[n-1] = key;
-
-        int i = 0;
-
-        while(name[i] != key)
-        {
-            i++;
-        }
-
-        name[n-1] = last;
-
-        if(i < n-1 || last == key)
-            return i;
-        else
-            return -1;
-    }
-
-    void insertFriend(string x, string m)
-    {
-        if(n == 50)
-            cout<<"Phone Book is Full"<<endl;
-        else if(sentinelSearch(x) != -1)
-            cout<<"Friend Already Exists"<<endl;
-        else
-        {
-            int i = n-1;
-
-            while(i >= 0 && name[i] > x)
-            {
-                name[i+1] = name[i];
-                mobile[i+1] = mobile[i];
-                i--;
-            }
-
-            name[i+1] = x;
-            mobile[i+1] = m;
-
-            n++;
-
-            cout<<"Friend Added Successfully"<<endl;
-        }
-    }
-
-    void searchFriend(string x)
-    {
-        int pos = sentinelSearch(x);
-
-        if(pos == -1)
-            cout<<"Friend Not Found"<<endl;
-        else
-        {
-            cout<<"Friend Found"<<endl;
-            cout<<"Name: "<<name[pos]<<endl;
-            cout<<"Mobile: "<<mobile[pos]<<endl;
-        }
-    }
-
-    void display()
-    {
-        if(n == 0)
-            cout<<"Phone Book is Empty"<<endl;
-        else
-        {
-            cout<<"\nName\t\tMobile Number\n";
-
-            for(int i=0; i<n; i++)
-            {
-                cout<<name[i]<<"\t\t"<<mobile[i]<<endl;
-            }
-        }
-    }
-};
-
-int main()
-{
-    PhoneBook p;
-    int ch;
-    string x, m;
-
-    do
-    {
-        cout<<"\n1. Insert Friend";
-        cout<<"\n2. Search Friend";
-        cout<<"\n3. Display Phone Book";
-        cout<<"\n4. Exit";
-
-        cout<<"\nEnter Choice: ";
-        cin>>ch;
-
-        switch(ch)
-        {
-            case 1:
-                cout<<"Enter Friend Name: ";
-                cin>>x;
-
-                cout<<"Enter Mobile Number: ";
-                cin>>m;
-
-                p.insertFriend(x,m);
-                break;
-
-            case 2:
-                cout<<"Enter Name to Search: ";
-                cin>>x;
-
-                p.searchFriend(x);
-                break;
-
-            case 3:
-                p.display();
-                break;
-
-            case 4:
-                cout<<"Program Ended";
-                break;
-
-            default:
-                cout<<"Invalid Choice";
-        }
-
-    }while(ch != 4);
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-12 merge sort
-
-
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class MergeSort
-{
-    float a[50], temp[50];
-    int n;
-public:
-
-    MergeSort()
-    {
-        n = 0;
-    }
-
-    void input()
-    {
-        cout<<"Enter number of students: ";
-        cin>>n;
-        if(n <= 0 || n > 50)
-        {
-            cout<<"Invalid number of students"<<endl;
-            n = 0;
-        }
-        else
-        {
-            for(int i=0; i<n; i++)
-            {
-                cout<<"Enter percentage of student "<<i+1<<": ";
-                cin>>a[i];
-            }
-        }
-    }
-
-    void merge(int low, int mid, int high)
-    {
-        int i = low;
-        int j = mid+1;
-        int k = low;
-
-        while(i <= mid && j <= high)
-        {
-            if(a[i] <= a[j])
-                temp[k++] = a[i++];
-            else
-                temp[k++] = a[j++];
-        }
-
-        while(i <= mid)
-            temp[k++] = a[i++];
-        while(j <= high)
-            temp[k++] = a[j++];
-        for(int i=low; i<=high; i++)
-            a[i] = temp[i];
-    }
-
-    void sort(int low, int high)
-    {
-        if(low < high)
-        {
-            int mid = (low+high)/2;
-            sort(low, mid);
-            sort(mid+1, high);
-            merge(low, mid, high);
-        }
-    }
-
-    void display()
-    {
-        if(n == 0)
-            cout<<"No data available"<<endl;
-        else
-        {
-            cout<<"\nPercentages in Ascending Order:\n";
-            for(int i=0; i<n; i++)
-                cout<<a[i]<<" "; 
-            cout<<endl;
-        }
-    }
-
-    void performSort()
-    {
-        if(n > 0)
-            sort(0, n-1);
-    }
-};
-
-int main()
-{
-    MergeSort m;
-
-    m.input();
-
-    m.performSort();
-
-    m.display();
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-13 hash linked list 
-
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class Node
-{
-public:
-    int data;
-    Node *next;
-
-    Node()
-    {
-        data = 0;
-        next = NULL;
-    }
-};
-
-class HashTable
-{
-    Node *table[12];
-
-public:
-
-    // Default Constructor
-    HashTable()
-    {
-        for(int i = 0; i < 12; i++)
-        {
-            table[i] = NULL;
-        }
-    }
-
-    void insert(int key)
-    {
-        int index = key % 12;
-
-        Node *newNode = new Node;
-        newNode->data = key;
-
-        // Insert at beginning
-        newNode->next = table[index];
-        table[index] = newNode;
-    }
-
-    void display()
-    {
-        cout<<"\nHash Table:\n";
-
-        for(int i = 0; i < 12; i++)
-        {
-            cout<<i<<" -> ";
-
-            Node *temp = table[i];
-
-            while(temp != NULL)
-            {
-                cout<<temp->data<<" -> ";
-                temp = temp->next;
-            }
-
-            cout<<"NULL"<<endl;
-        }
-    }
-};
-
-int main()
-{
-    HashTable h;
-
-    int a[12] = {10, 5, 4, 14, 15, 20,
-                 1, 11, 6, 16, 36, 28};
-
-    for(int i = 0; i < 12; i++)
-    {
-        h.insert(a[i]);
-    }
-
-    h.display();
-
-    return 0;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-14 hash linear probing
-
-
-
-
-
-
-
-
-
-
-
-#include<iostream>
-using namespace std;
-
-class HashTable
-{
-    int a[9];
-
-public:
-
-    HashTable()
-    {
-        for(int i = 0; i < 9; i++)
-        {
-            a[i] = -1;
-        }
-    }
-
-    void insert(int key)
-    {
-        int index = key % 9;
-        int i = index;
-
-        while(a[i] != -1)
-        {
-            i = (i + 1) % 9;
-
-            if(i == index)
-            {
-                cout << "Hash Table is Full!" << endl;
-                return;
-            }
-        }
-
-        a[i] = key;
-    }
-
-    void display()
-    {
-        cout << "\nHash Table:\n";
-
-        for(int i = 0; i < 9; i++)
-        {
-            cout << i << " -> ";
-
-            if(a[i] == -1)
-                cout << "EMPTY";
-            else
-                cout << a[i];
-
-            cout << endl;
-        }
-    }
-};
-
-int main()
-{
-    HashTable h;
-    int n, key;
-
-    cout << "Enter number of medicines: ";
-    cin >> n;
-
-    if(n < 1 || n > 9)
-    {
-        cout << "Invalid number";
+    if (flag)
         return 0;
-    }
-
-    for(int i = 0; i < n; i++)
+    else
     {
-        cout << "Enter medicine key: ";
-        cin >> key;
+        for (int i = 0; i < 4; i++)
+        {
+            if (p1.CODE[i] == 1 && p2.CODE[i] == 1)
+                ptemp.CODE[i] = 1;
+            else
+                ptemp.CODE[i] = 0;
+        }
 
-        if(key < 0)
+        for (int i = 0; i < 4; i++)
         {
-            cout << "Enter non-negative key" << endl;
-            i--;
+            if (ptemp.CODE[i] == 1)
+                flag = 1;
         }
+
+        if (flag)
+            return 1;
         else
-        {
-            h.insert(key);
-        }
+            return 2;
+    }
+}
+
+PT pointIntersetion(PT point, float m)
+{
+    float x, y;
+
+    x = point.x;
+    y = point.y;
+
+    if (point.CODE[3] == 1)
+    {
+        x = xmin;
+        y = m * (x - point.x) + point.y;
     }
 
-    h.display();
+    if (point.CODE[2] == 1)
+    {
+        x = xmax;
+        y = m * (x - point.x) + point.y;
+    }
+
+    if (point.CODE[1] == 1)
+    {
+        y = ymin;
+        x = point.x + (y - point.y) / m;
+    }
+
+    if (point.CODE[0] == 1)
+    {
+        y = ymax;
+        x = point.x + (y - point.y) / m;
+    }
+
+    point.x = x;
+    point.y = y;
+
+    return point;
+}
+
+void cohen_Line(PT p1, PT p2)
+{
+    PT ptemp;
+
+    setCode(p1);
+    setCode(p2);
+
+    switch (setVisible(p1, p2))
+    {
+        case 0:
+            glColor3f(0.0, 1.0, 0.0);
+            glBegin(GL_LINE_LOOP);
+
+            glVertex2f(xmin + 500, ymin + 500);
+            glVertex2f(xmin + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymin + 500);
+
+            glEnd();
+
+            glColor3f(1.0, 0.0, 0.0);
+            glBegin(GL_LINES);
+
+            glVertex2f(p1.x + 500, p1.y + 500);
+            glVertex2f(p2.x + 500, p2.y + 500);
+
+            glEnd();
+
+            glFlush();
+            break;
+
+        case 1:
+            glColor3f(0.0, 1.0, 0.0);
+            glBegin(GL_LINE_LOOP);
+
+            glVertex2f(xmin + 500, ymin + 500);
+            glVertex2f(xmin + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymin + 500);
+
+            glEnd();
+
+            glFlush();
+            break;
+
+        case 2:
+            glColor3f(0.0, 1.0, 0.0);
+            glBegin(GL_LINE_LOOP);
+
+            glVertex2f(xmin + 500, ymin + 500);
+            glVertex2f(xmin + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymax + 500);
+            glVertex2f(xmax + 500, ymin + 500);
+
+            glEnd();
+
+            float m;
+
+            m = (p1.y - p2.y) / (p1.x - p2.x);
+
+            glColor3f(1.0, 0.0, 0.0);
+
+            p1 = pointIntersetion(p1, m);
+            p2 = pointIntersetion(p2, m);
+
+            setCode(p1);
+            setCode(p2);
+
+            if (setVisible(p1, p2) == 0)
+            {
+                glBegin(GL_LINES);
+
+                glVertex2f(p1.x + 500, p1.y + 500);
+                glVertex2f(p2.x + 500, p2.y + 500);
+
+                glEnd();
+            }
+
+            glFlush();
+            break;
+    }
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(0.0, 1.0, 0.0);
+    glBegin(GL_LINE_LOOP);
+
+    glVertex2f(xmin, ymin);
+    glVertex2f(xmin, ymax);
+    glVertex2f(xmax, ymax);
+    glVertex2f(xmax, ymin);
+
+    glEnd();
+
+    glColor3f(1.0, 0.0, 0.0);
+    glBegin(GL_LINES);
+
+    glVertex2f(p1.x, p1.y);
+    glVertex2f(p2.x, p2.y);
+
+    glVertex2f(p3.x, p3.y);
+    glVertex2f(p4.x, p4.y);
+
+    glEnd();
+
+    cohen_Line(p1, p2);
+    cohen_Line(p3, p4);
+
+    glFlush();
+}
+
+int main(int argc, char **argv)
+{
+    printf("Enter line - 1 co-ordinates:");
+    cin >> p1.x >> p1.y >> p2.x >> p2.y;
+
+    printf("Enter line - 2 co-ordinates:");
+    cin >> p3.x >> p3.y >> p4.x >> p4.y;
+
+    glutInit(&argc, argv);
+
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+
+    glutInitWindowSize(600, 600);
+
+    glutInitWindowPosition(0, 0);
+
+    glutCreateWindow("Clipping");
+
+    glutDisplayFunc(display);
+
+    init();
+
+    glutMainLoop();
 
     return 0;
 }
-
-
-
 
 
